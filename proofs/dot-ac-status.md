@@ -2,6 +2,10 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
+## Scheduled continuation: exact finite-word Shifts localization
+
+- [Finite-word localization of a true one-row failure](dot-ac-shifts-local-rank-minimax.md#finite-exact-word-localization-not-just-an-affine-span): replaces the abstract affine span of a few complete stars by bounded-length simultaneous words in a few *small*, actual sampled star lists, retaining a physical subgraph of polynomial degree. It does not bound heights or yield the required general S-unit upper count.
+
 ## Sixth six-agent pass: heterogeneous local ranks and arithmetic limits
 
 - [Low-rank local stars by minimax](dot-ac-shifts-local-rank-minimax.md): establishes the full-moment Shifts threshold when a positive fraction of the row admits two-sided local low-rank covers, even with polynomially many pieces per center and no common rank restriction. These covers have not been forced from general failure.
