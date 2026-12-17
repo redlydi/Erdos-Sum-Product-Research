@@ -30,3 +30,13 @@ Form the bipartite graph on touched classes with those \(k\) lines as edges. On 
 If the touched graph has \(v\) vertices and \(c\) components, the probability of this particular template giving a collision is at most \(L^{-(v-c)}\): reveal all choices except those in an independent set of columns of that size, and the remaining system has at most one solution. In particular the cost is at most \(L^{-c}\).
 
 With \(N\) lines, let \(\Delta\) be the maximum degree of the full class incidence graph, counting parallel edges. The number of supports of \(k\) distinct edges with \(c\) components is \(O_m(N^c\max(1,\Delta)^{k-c})\): choose one starting edge per component, grow each component in the line graph of maximum degree at most \(2\Delta\), and charge the finitely many growth orders and coefficient patterns depending on \(m\). If \(L\ge N^{1+\epsilon}\) and \(\Delta=N^{o(1)}\), the union bound is \(o(1)\) for every fixed \(m\). More generally \(\Delta\le N^\gamma\) with \((2m-1)\gamma<\epsilon\) suffices. Thus there is a **full additive \(B_m\) transversal** through all \(N\) lines in this coded model. The geometric gap is the derivation of the class equations or of a sufficiently rich class-coded subfamily from the actual rational configuration; without such equations the bound does not apply.
+
+## 3. Neither the low-rank factor nor the bounded-height factor alone need describe the slopes
+
+Take \(0<\alpha<2\rho\), \(M=\lfloor N^\alpha\rfloor\), \(L=\lfloor N/M\rfloor\), distinct odd primes \(p_1,\dots,p_M\) of polynomial size, and selected slopes
+\[
+ r_{i,j}=p_i\,2^{K_Nj},\qquad 1\le i\le M,\quad 1\le j\le L,
+\]
+with \(K_N/\log N\to\infty\). Fill any remaining slopes arbitrarily. Any such slope set can be realized by rich lines with separately disjoint first and second coordinates by choosing disjoint abscissa blocks and translating ordinate blocks. The selected slopes' rank is at least \(M\), and their heights are not polynomially bounded. Nevertheless the hypotheses of §1 hold with a rank-one factor and polynomial-height odd primes as the remaining factor.
+
+On the selected family the slope-only \(m\)-product support has size at most \((mL+1)\binom{M+m-1}{m}\), because only the sum of the \(j\)'s and the prime multiset are needed. Consequently its slope-only energy is high for **every** law on the selected family when \(m\) is any sufficiently large fixed integer with \(\alpha m+1-\alpha<2\rho m\). The joint certificate from §1 nonetheless applies to this family. This distinguishes the hybrid argument from separately requiring low rank, low height, or low multiplicative energy of the original slopes.
