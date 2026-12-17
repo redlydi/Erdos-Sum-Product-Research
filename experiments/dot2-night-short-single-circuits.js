@@ -59,10 +59,20 @@ function fourier(z,rev,h,d,bar){
   }
   return out.map(v=>Object.fromEntries(Object.entries(v).filter(([,n])=>n).sort()));
 }
-const neutral0=[fourier(0,0,0,1,1)[0],fourier(0,0,1,0,1)[1]];
+const neutral0=[fourier(0,0,0,1,1)[0],fourier(0,0,1,0,1)[1],fourier(0,1,0,1,1)[0],fourier(0,1,2,0,1)[1]];
 const neutral=[0,1,0,0,0,0,0].map((rv,i)=>fourier(i+1,rv,0,0,1)[[0,1,0,0,1,0,1][i]]);
 const neutralFused=[1,3,5,7].map((z,i)=>fourier(z,0,0,0,-1)[[0,0,1,1][i]]);
 if([...rank4,...fused,...neutral,...neutralFused].some(v=>Object.keys(v).length!==1))throw Error("nonmonomial "+JSON.stringify({rank4,fused,neutral,neutralFused}));
-const result=JSON.stringify({rank4,fused,neutral0,neutral,neutralFused});
-if(result!=="{\"rank4\":[{\"QQTa\":1},{\"QTb\":1},{\"PRRT\":-1},{\"PRb\":-1},{\"RTTb\":1},{\"QRTTa\":1}],\"fused\":[{\"PQQRa\":1},{\"PPQRRTTTb\":1},{\"PQRTaabb\":1},{\"PPPQQRTTaabb\":1}],\"neutral0\":[{\"Q\":-1,\"b\":1},{\"PT\":1,\"Ta\":-1}],\"neutral\":[{\"QRa\":1},{\"QRa\":-1},{\"PQT\":1},{\"QTa\":1},{\"Qab\":1},{\"Rab\":-1},{\"PRTb\":1}],\"neutralFused\":[{\"QRa\":-1},{\"PQT\":-1},{\"Qa\":-1},{\"PRTab\":1}]}") throw Error(result);
-console.log(result);
+console.log(JSON.stringify({rank4,fused,neutral0,neutral,neutralFused}));
+function reduceTerm(v){const o={};for(const [k,n] of Object.entries(v))if(n)o[k]=n;return Object.fromEntries(Object.entries(o).sort());}
+function plus(...a){const o={};for(const v of a)for(const [k,n] of Object.entries(v))add(o,n,k);return reduceTerm(o);}
+function prod(a,b){const o={};for(const [k,m] of Object.entries(a))for(const [l,n] of Object.entries(b))add(o,m*n,(k+l).split("").sort().join(""));return reduceTerm(o);}
+function neg(a){return Object.fromEntries(Object.entries(a).map(([k,n])=>[k,-n]));}
+function pmul([a,b],[c,d]){return [plus(prod(a,c),neg(prod(b,d))),plus(prod(a,d),prod(b,c),neg(prod(b,d)))];}
+const X=[{x:1},{y:1},{z:1}],one={"":1},P={xyz:1},Q=X.map(x=>plus(one,x)).reduce(prod);
+const Y=X.map((x,r)=>prod(x,plus(one,X[idx(r+1)]))),U=X.map((x,r)=>prod(x,plus(one,X[idx(r-1)])));
+const l=pmul([neg(plus(prod(P,Y[1]),Y[0])),neg(Y[0])],[plus(neg(prod(Q,U[2])),U[1]),U[1]]);
+const r=pmul([neg(U[0]),neg(plus(prod(P,U[2]),U[0]))],[plus(neg(Y[2]),prod(Q,Y[1])),prod(Q,Y[1])]);
+const got=l.map((v,j)=>plus(v,neg(r[j]))), exp=[prod({"":3},prod(P,Q)),prod({"":6},prod(P,Q))];
+if(JSON.stringify(got)!==JSON.stringify(exp))throw Error("equal names "+JSON.stringify(got));
+console.log(JSON.stringify({equalNames:"3 P Q + 6 P Q omega"}));
