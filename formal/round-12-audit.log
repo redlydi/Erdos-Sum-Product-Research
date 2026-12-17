@@ -1,3 +1,20 @@
+===== initial root audit (recorded Lean stdout)
+--- ESQuantifiers.lean
+'SumProduct.mem_unique' depends on axioms: [propext, Quot.sound]
+'SumProduct.unique_nodup' depends on axioms: [propext, Quot.sound]
+'SumProduct.sumset_spec' depends on axioms: [propext, Quot.sound]
+'SumProduct.prodset_spec' depends on axioms: [propext, Quot.sound]
+'SumProduct.sumset_nodup' depends on axioms: [propext, Quot.sound]
+'SumProduct.prodset_nodup' depends on axioms: [propext, Quot.sound]
+'SumProduct.growth_pos' depends on axioms: [propext, Quot.sound]
+'SumProduct.uniform_from_large' depends on axioms: [propext, Quot.sound]
+QIU_AXIOM_AUDIT 24 local theorem/axiom declarations
+--- ESReal.lean
+'QiuES.one_le_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QiuES.global_from_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QiuES.global_from_no_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QIU_AXIOM_AUDIT 5 local theorem/axiom declarations
+PASS: 2 files; only standard Lean axioms
 ===== staged-audit.log
 --- QiuAlternant.lean
 'Qiu.Alternant.identity_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
