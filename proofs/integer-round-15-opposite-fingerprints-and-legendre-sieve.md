@@ -20,6 +20,16 @@ Define private numerator words U*,V* by restricting U,V outside K union I. Outsi
 ```
 Here H(X,Y|S)>=2log n-log|A+A|. This is a private-name witness on actual sum fibers, not a deduction from Shannon-entropy loss to small support. A typical-sum consequence follows by Markov on the nonnegative conditional loss if W0=o(log n): outside sum mass o(1) its conditional mean is o(log n), and the sums with fewer than n^(delta/2) representations have total mass <=n^(-delta/2).
 
+## 1a. Sparse correction even at large raw primitive cost
+
+Set Ld=d log_2(2+W0/d), taken as zero when d=0. One can improve H(F|S)=O(W0) to O(Ld). Indeed, outside I, the only missing entries of the default word [S]-C on K are a subset J where F=0 and [g]!=C. Every such prime belongs to D_X union D_Y, so E|J|<=2d. The entropy of a chosen subset of a known random menu K of mean length M and mean chosen size u is at most M h2(u/M)<=u log_2(eM/u) (including endpoints by continuity): condition on the menu then use subadditivity, concavity and the perspective of binary entropy. Here E|K|<=W0+2d. Revealing I and F on I costs O(d). Encoding J at its entropy cost gives the improved inequality, including the case M is comparable to d by the trivial menu-size bound.
+
+In fact |supp U|+|supp V| equals the Hamming distance of [X],[Y] exactly, since a and b are coprime. On the known set K union I the two disjoint supports can therefore be specified by one subset of mean cardinality <=d, plus orientation and nonzero residues at O(d) extra cost. Off this menu the two sets of private names suffice, again with O(d) extra bits for values. Encoding F by the tight bound and applying the matrix count in Section 2 yields
+```
+ H(supp U*,supp V* | S) >= H(X,Y | S)-O(1+k0+Ld).
+```
+This covers superlogarithmic W0 when operand dispersion d and the mean local descent nullity k0 are sufficiently small; it does not assert such hypotheses follow from a sum-support deficit. The conditional coding costs are for the deterministic private sets defined above, not for arbitrary chosen sets.
+
 ## 2. Local binary matrix instead of counting primes
 
 For B a nonzero rational, multiply by a rational fourth power so that B is an integer with valuations 0,1,2,3. Write E_B: Y^2=X^3+BX. The following explicit binary matrix bounds the dimension of its classical rational 2-isogeny squareclass image, including when many primes occur. Vector coordinates are sign, 2, and all odd primes dividing B. To a vector attach its signed squarefree product t. For an odd p|B put k=v_p(B), B_p=B/p^k, e=v_p(t) and t_p=t/p^e. Write chi_p for the multiplicative Legendre symbol and ell_p for its additive binary version (+1 -> 0). Impose the following linear equations on the vector:
