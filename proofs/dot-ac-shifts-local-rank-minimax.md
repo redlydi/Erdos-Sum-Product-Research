@@ -151,3 +151,74 @@ number 4m of anchoring centers alone does not bound its rank
 or the energy of the component. This conclusion is more
 specific than extracting a coset of a generic abstract
 approximate group.
+
+## Finite exact-word localization, not just an affine span
+
+Fix d=2m and ρ<t<1. Under failure, for any fixed ε>0 there is
+a real physical subgraph of minimum degree N^(2−2t−ε−o(1))
+whose normalized label differences from one fixed label are
+bounded-length words in within-list differences of at most
+2(d−1) actual center-star lists, each containing
+O_(B,m,t)(N^t log N) real edges. Word length is bounded solely
+in terms of B,m,t,ε. In particular these are finite sets of
+multiplicative words in the two coordinates simultaneously,
+not an arbitrary high-rank affine space.
+
+Write p=N^(−t), q=ceil(C_(B,m,t) p^(−1) log N). Now candidates
+are empirical laws on q edges sampled with replacement from
+one star. Tests T are negatives of signed Minkowski sums of
+j≤d−1 candidate supports (include {0} and both orientations).
+All |T|≤q^(d−1). For candidate A use payoff
+a(A,T)=max_z μ_A(z+T). If some mixture has expected payoff ≤p
+for every T, choose candidates iid before sampling edges.
+Conditioning on previously chosen candidates makes the actual
+partial-sum support a subset of a tested signed Minkowski sum.
+The conditional next sup-atom multiplier is at most the payoff
+against its reflected support cap, regardless of earlier actual
+edge choices. Averaging the multipliers sequentially gives
+E_m≤p^d, contradicting failure.
+
+Otherwise finite minimax gives a distribution of T with
+E_T a(A,T)>p for all empirical candidates. This implies a
+comparable expected payoff on the uniform law λ of any
+nonempty residual star. Indeed for any fixed T, at most
+|R||T|=N^(O_(B,m,t)(1)) translates meet the physical residual
+edge set R (choose an edge and a member of T). Sampling q
+iid λ-edges, the probability of empirical mass exceeding
+2λ(z+T)+p/8 on any such translate is at most p/8 for C
+large, by the binomial tail bound and a union bound.
+With the trivial bound one on the exceptional samples,
+E_emp a(emp,T)≤2a(λ,T)+p/4. Average over T to get
+E_T a(λ,T)≥3p/8. No uniformity over all residual sets at once
+is needed for the empirical draw.
+
+Draw K=O_(B,m,t)(p^(−1)log N) common independent T_i and peel
+each star by removing its largest remaining translate of
+T_i at step i. Stop when fewer than a tenth of its physical
+edges remain. Until stopping the expected shrink is at least
+a constant times p, so Markov and a union over ≤2b stars
+ensure some list covers them all. Keep the edges covered at
+both ends, preserving at least four fifths of the physical
+mass. Split a center into its removed pieces and color by
+test index. The sum of vertex counts over all color-pair
+components is ≤2bK², so one component has edge-to-vertex
+ratio N^(2−2t−o(1)); prune it to comparable minimum degree.
+
+Within this graph take balls from one root vertex. Some
+radius j≤ceil((B+2t+2)/ε) has growth factor ≤N^ε, since
+there are at most 2bK vertices. The larger ball contains
+all edges at the previous ball's vertices; counting at most
+twice gives edge-to-vertex ratio at least its minimum
+degree divided by 2N^ε. Prune again if needed. Fix an edge
+at the original root. Every edge in the ball can be reached
+from it through at most j+1 shared-vertex transitions, and
+two edges at a shared virtual vertex differ by an element
+of T_i−T_i or T_j−T_j for the component's two colors.
+Each such difference is a word in within-list differences
+from at most d−1 empirical star supports. This proves the
+finite-word version, including the asserted physical degree.
+
+The bounded-length representation is not by a fixed small
+rank group: each list may contain N^t distinct labels of
+unrestricted heights. Its availability alone gives no S-unit
+upper count that closes the unrestricted problem.
