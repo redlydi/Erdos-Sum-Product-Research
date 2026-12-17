@@ -47,3 +47,15 @@ For a concrete consequence, at one fixed shift with constant normalized ratio us
  M\ll_{m,\eta} b^{1+1/(2m)}|D_0|^{1/2} N^{\eta/(2m)} .
 \]
 For \(b\le N^B\), this excludes \(M\gg bN^2\) if \(|D_0|\le N^{4-\zeta}\) for a fixed \(\zeta>0\), by choosing a sufficiently large fixed moment then small fixed slack. It does not exclude arbitrary high-rank cores or arbitrary sets of increments.
+
+## 5. Residue correction sets instead of a common center residue
+
+The single-residue assumption in §2 can be replaced by a growth bound on the actual correction residues. Work in a quotient of the multiplicative group, for example \(\mathbb Q_p^\times/(1+p^L\mathbb Z_p)\). Choose any one law on edges and write the tested normalized projection as raw factor \(R\) divided by correction \(C\) in that quotient. Let \(U\) denote the set of correction residues that occur. A collision of the tested normalized products makes the ratio of the two raw products belong to \(U^{(m)}/U^{(m)}\). For any fixed residue multiplier \(w\), the probability that the raw products from the two lists differ by \(w\) is at most the ordinary raw-product collision probability, by Cauchy–Schwarz on the product law and its translate. Thus
+\[
+ E_m(\mathrm{joint})\le |U^{(m)}/U^{(m)}|\;E_m^\times(\text{raw factors modulo }1+p^L\mathbb Z_p).
+\]
+No independence of \(R,C\) is used. It suffices to count correction quotients also lying in the subgroup of possible raw product ratios.
+
+For the \(p\)-adic depth test in §2 the selected \(M\) raw residues have unique \(m\)-products up to permutation, so the raw energy for the uniform selection is at most \(m!M^{-m}\). Thus this enlargement still proves (AC) if \(M\ge N^\beta\) and \(|U^{(m)}/U^{(m)}|\le N^{\gamma m+o(1)}\) with \(\beta>\gamma+2\rho\). In particular when the correction quotient count stays below \(N^\kappa\) with \(\kappa\) independent of the moment, it suffices that \(\beta>2\rho\) and that the depth test works at arbitrarily large fixed moments. For example, if the correction residues are contained in a multiplicative progression with a bounded number of generators and integer parameter ranges bounded by powers of \(N\) independently of the moment, the count is at most the product of the expanded difference-range lengths and has this fixed-power form. This does not assert such residue control for arbitrary centers.
+
+The subexponential unit-equation consequence in §4 would also allow rank \(\omega(N)\log N\) for a suitably slowly diverging \(\omega\) (depending on the constants and fixed task parameters), by a diagonal choice of tolerances. For example one can require \(\log C(1/j^2)\le (\log N)/j\) before allowing rank \(j\log N\), up to a fixed block-size multiplier. This observation does not bridge the polynomial rank allowed by the general short-relation inverse.
