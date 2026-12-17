@@ -114,3 +114,68 @@ balanced subword shows generic irreducibility of the balance.
 Thus high codimension is not a property of each genuine
 word taken in isolation. Counts must use additional
 structure of the actual graph or of law-induced families.
+
+## Almost all trace words can be required to use distinct edges
+
+This is stronger than existence of a dictionary. On a dense
+residual and chosen degree cell put U=∫Tr|∑d_e|^(2m) and
+W=(∑_v deg(v)^m)^(1/(2m)). Let I be the all-physical-edge-distinct
+contribution to U. Partition inversion of the slot equality
+patterns and
+[Pisier, Sublemma 3.2](https://arxiv.org/pdf/math/9907063)
+give
+  |U−I| ≤ ∑_(π≠0) |μ(0,π)|(C_m W)^(2m−r_1(π)) U^(r_1(π)/(2m)),
+where r_1 is the number of singleton blocks and μ is the
+partition-lattice Möbius function. The sublemma bounds
+restricted sums even without assuming p-orthogonality; applying
+inversion before setting the injective part to zero gives the
+display. All non-discrete partitions have at most 2m−2
+singletons. The ratio (U−I)/U is therefore
+O_m((W/U^(1/(2m)))²) when the latter norm ratio is small.
+Under true failure, the same cell bounds above give
+  W²/U^(1/m) ≪_m N^(−2+2ρ+B/m+o(1)).
+Thus at all sufficiently large fixed m, almost all counted
+true trace words use distinct actual edges, in either
+orientation. They need not be simple cycles in the graph
+whose vertices are only the covering centers. This can
+be combined with the exceptional-locus count and edge
+peeling, because both deletions lose a negligible fraction
+of the lower count.
+
+## Dense positive example with genuine irreducible cycles at every edge
+
+Take q=t², N=t³, b=1 and a full row of q³=N² physical triples
+(i,j,k). Choose integer blocks A_i>B_j>C_k>0 and put
+  x_(i,j,k)=(A_i−B_j)/(B_j−C_k),   y=x+1=(A_i−C_k)/(B_j−C_k).
+Assign one fresh private prime to each named AB, AC or BC pair
+by CRT: at its modulus make precisely its two endpoints
+congruent and all other named integers pairwise separated
+from them and each other. Use sufficiently many residues,
+and choose positive lifts in the ordered blocks. The AB,
+respectively AC, prime marker distinguishes raw left from
+right values; AB and BC, respectively AC and BC, recover all
+three indices, so all physical endpoints are distinct.
+For uniform edges an x-product already specifies the AB and
+BC multisets, leaving at most (m!)² ordered matchings (pair
+within each B-index, then order). Thus true E_m≤(m!)²N^(−2m).
+
+Nevertheless choose two distinct A indices a,a', s≥2 distinct
+B indices b_j and s distinct C indices c_j cyclically.
+On the plus side use triangles (a,b_j,c_j),(a',b_j,c_(j+1));
+on the minus side use (a',b_j,c_j),(a,b_j,c_(j+1)).
+The three pair multisets AB, BC, AC match, hence both raw
+products balance exactly. The markers force a proper
+balanced subword to be closed under all three partner
+matchings: BC swaps rows, AB swaps the two cells at each B,
+and AC links successive B indices. Their union is connected.
+So the balance is irreducible despite the positive AC estimate.
+Every physical edge belongs to Ω_s(q^(2s−1)) choices of such
+4s words at fixed s, by choosing the other A and the remaining
+B,C indices (constants absorb ordering). In the center+group
+state lift the alternating word is a simple cycle, since
+a return at the same side/state would give a proper balanced
+subword. In the actual b=1 bipartite graph these are parallel
+edge walks, not simple cycles. Scale copies by generic distinct
+positive shifts for the full input, keeping one covering center.
+This example works at unbounded fixed multiples of four and
+does not rely on extrapolation from small order.
