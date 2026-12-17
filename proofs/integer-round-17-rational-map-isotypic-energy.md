@@ -58,3 +58,22 @@ The sum of weighted actual collisions is at most the sum, over templates, of \(\
 For completeness, on the finite nonzero support normalize the product as a probability law. The logarithm of its mass sum is the joint entropy plus the sum of expected \(\log f_i\). Shearer's inequality bounds the joint entropy by half the sum of the entropies of the slot projections; applying the entropy variational inequality to each \(f_i^2\) yields the claim. Zero total mass is trivial. Summing the boundedly many templates proves the weighted bound. No claim of independence of the various extensions or slot types was needed; only actual nonzero isotypic components and exact product relations.
 
 **Boundary.** The proof is multiplicative: additive isotypic projections of S-units are generally not S-units. Quadratic and irreducible cubic cases also admit an additive argument using their single standard component and unit counting per splitting field, but arbitrary fixed degree is not asserted additively. The theorem does not force low-index charts or bounded-degree index maps with adequate coverage under arbitrary sum–product deficits. It does give genuine arbitrary-fixed-moment control of a considerably wider supplied class than a single low-rank elliptic bin.
+
+
+## Upgrade after independent audit: the same weighted estimate holds additively
+
+There is a simpler counting principle that removes the additive limitation noted above. It was identified by the independent Round XVII auditor. Keep precisely the bounded-degree, S-unit specialization and collision-norm construction, now including all actual additive identities of order \(m\) among the equal-status tests. For a specialized root \(z\), write its additive vector (\(z\in L\)) as the sum of its rational \(G\)-isotypic components. Let \(I(z)\) be the list of **nonzero nontrivial component names**. Define
+\[
+ F_{I}=L^{\bigcap_{\chi\in I}\ker\chi},\qquad F_\varnothing=K .
+\]
+This is the compositum of the kernel fields of the indicated names. It depends only on the list, not on the values of the components. Each occurring name factors through the bounded quotient \(\operatorname{Gal}(L_s/K)\) of the root's own index splitting field, hence \(F_I\subseteq L_s\) and its absolute degree is at most the same fixed bound. Every automorphism in the indicated intersection fixes each nontrivial component and also the trivial component. Thus it fixes **the root itself** in the additive representation, and \(z\in F_I\).
+
+Now count roots, rather than trying to count additive component values as units: for a fixed occurring list \(I\), all specialized roots having that list are S-units of small logarithmic height in the *same* bounded-degree field \(F_I\). Unit status descends from the splitting field. The unit-scarcity lemma therefore bounds their whole population by \(D^{o(1)}\). Each root fixes its index and allows boundedly many original labels. This also covers the empty list.
+
+In an actual additive collision take the specialized root assignment supplied by its norm polynomial. The sum equality in the additive representation implies that every nontrivial name occurring at all has at least two slots (projecting a singleton would give a nonzero vector). Repeat exactly the weighted template/Shearer proof of Section 3, using the new list-fiber bound in place of its multiplicative component-value count. It follows that
+\[
+ E_m^+(\mu)\le D^{o_{d,k,m}(1)}\big(\sum_{x\in X}\mu(x)^2\big)^m .
+\]
+This is an arbitrary-degree assertion under the *same* hypotheses. It is valid although the individual additive components need not be S-units; only the full root in its name-list field is counted. Taking uniform weights gives the simultaneous local sum and product growth at every fixed moment.
+
+Even multiplicative counting can be simplified by this observation. Let \(I\) be the nonzero nontrivial isotypic names of the tensor class \([z]\). The same intersection of kernels fixes \([z]\), so each quotient \(\sigma(z)/z\) for such an automorphism is torsion in \(L_s\). Kill its bounded order by the universal exponent \(T\) from Section 2; then \(z^T\in F_I\), is an S-unit and has small height. Unit scarcity again bounds the whole population of roots, up to \(T\)-th root choices, directly, without estimating individual projected values. The previous multiplicative proof is also valid.
