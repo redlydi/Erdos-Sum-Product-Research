@@ -26,3 +26,6 @@ Two further verified results are [signed_flow](Flow.md) and [vector_energy_bound
 
 
 `lean formal/ResiduePeelingChecks.lean` checks three algebraic statements: the shifted-product congruence, the second-order term when multiplying two digits, and injectivity of the four singleton residue signatures. It does not formalize the graph entropy or affine cube theorems. Tested with Lean 4.19.0; only `propext` and `Quot.sound` are reported.
+
+
+Run `lean formal/MixedPrefixChecks.lean` to verify scaled-unit prefix correspondence used by the joint valuation code. Tested with Lean 4.19.0; only `propext` is reported. The entropy proof is not formalized.
