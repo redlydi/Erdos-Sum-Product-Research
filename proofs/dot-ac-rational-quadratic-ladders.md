@@ -50,3 +50,38 @@ For example rational Fibonacci ladders cannot mimic the exact
 small product supports of pure real golden-ratio eigenlengths,
 even with arbitrary rational starting approximations. The
 argument proves no selection theorem for general center graphs.
+
+## Uniform law and arbitrary additive gauge
+
+In the two-root real case the proof also bounds the *uniform* energy
+on all M positive indices by O_(m,roots)(M^(−m)). Partition both
+dominant tails into their finitely many residue classes modulo the
+chosen s, and put the O_(m,roots)(1) crossover points into singletons.
+Each class is order-m multiplicatively Sidon. If a class has M_j
+indices, its contribution as a subprobability to the Fourier
+L^(2m) norm is at most (m!)^(1/(2m)) sqrt(M_j)/M. Triangle inequality
+and the bounded number of classes give O_(m,roots)(M^(−1/2)) for the
+norm. For a finite set of distinct positive terms choose one index
+for each; at m=2 this shows its product set has size ≫M².
+
+The same applies after adding any fixed rational offset to a
+height-varying rational Fibonacci-type recurrence, uniformly in
+the offset. More generally add finitely many real exponential
+terms with fixed distinct nonzero absolute bases and at least
+two nonzero coefficients. Remove O_(m,bases)(1) indices in
+fixed-width neighborhoods of pairwise crossings of the log
+amplitudes, using sufficiently wide neighborhoods so every
+adjacent pair in the amplitude order differs by a large constant
+factor. On each of the finitely many remaining intervals the
+leading base θ and runner-up are fixed. The correction to
+log|a θ^n| has absolute value between one third and three times
+the second-to-first relative amplitude: all lower terms together
+are much smaller. That relative amplitude is geometric with
+fixed ratio. If |θ|≠1, first force agreement of sums of indices
+by making the correction sufficiently small; if |θ|=1 the
+leading exponent already makes no contribution. Thin into residue
+classes as before, now with sufficiently large fixed separation
+for the new constants. The same largest-term argument and
+partition bound apply. For the offset quadratic ladder the
+distinct absolute bases are |λ|,|μ| and 1, and its two genuine
+irrational root contributions stay nonzero by rationality.
