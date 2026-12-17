@@ -11,6 +11,8 @@
 
 - [Finite complete-graph collision-profile threshold](dot-ac-finite-collision-profile-mass.md): cutting the smoothing lift down to heavy atoms yields an explicit finite mass of estimates sufficient to rule out integer sum–product counterexamples at any specified δ. No sufficient arithmetic mass is known from these results.
 
+- [Exact dictionaries do not imply local raw witnesses](dot-ac-shifts-dictionaries-local-witness-obstruction.md): one valid dense row has power-many disjoint maximal palettes but cannot be covered densely by raw centered characteristic-zero homomorphisms with locally rare supports. A dimension decomposition and a cut count prove the obstruction; the row nevertheless has a near-minimal-energy law.
+
 **Full (AC) is still open.** No proof of the complete Erdős–Szemerédi conjecture follows.
 
 ## Previous checked pass: six internal Astra 6.2 Ultra agents
