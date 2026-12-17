@@ -64,3 +64,8 @@ In fact the disjoint-relations conclusion need not use the bounded-radius subgra
 N^{(2-t-2\rho)/(2m)-o(1)}
 \]
 pairwise disjoint nonzero simultaneous relations of length at most \(4m^2\) in these lists. This removes the ball radius and the extra parameter \(\epsilon\) from this one-star consequence. Bounded-radius localization remains useful when cross-center constraints are needed. For arbitrarily large fixed \(m\), this matching may still be a vanishing fraction of the palette and does not close AC.
+
+
+## Round XV cross-audit clarification: numerical deduplication
+
+The [reciprocal audit](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/300f6ff7a35b9ce325e0ba31452396d83c63b6f7/proofs/astra-cross-audit-round-15.md) correctly notes that a sampled palette may list identical numerical joint labels under different indices. Before Sections 3–4, replace the palette by its set of distinct nonidentity group elements, retaining one genuine physical edge for each such value; combine equal-value coefficients in all chosen words and delete the identity. Their \(\ell_1\) lengths do not increase, and the same translates and distinct target-star labels remain available. Sections 1–2 then apply verbatim to this smaller common dictionary. The same quantitative lower bound on disjoint relation supports holds in the deduplicated actual values. In particular these cannot be the single-index identity relation or a difference of two duplicate copies of a numerical label. Relations supported on several distinct numerical labels may of course still be simple (e.g. doubling) and need not imply significant rank reduction.
