@@ -265,3 +265,26 @@ column some Hamming ball of radius mD must contain at least
 N^((2−2ρ)m−o(1)) distinct attainable m-sums. These are local,
 actual center-sum lists; a large global rank alone would not meet
 this necessary condition.
+
+## Adaptive prime-coordinate moduli
+
+The L² pullback also works if each prime-coordinate uses its own
+modulus D_j, a multiple of 4, or uses exact integer valuations.
+The old raw quartic class is recoverable, so its geometric fiber
+bound still supplies bN^(2-o(1)) distinct raw lifts whenever the
+old quartic supports are sparse. In the new coordinates choose a
+common raw gauge and let s_j be the number of observed nonbaseline
+frequencies in coordinate j. The single-coordinate moment
+inequality needs a constant Q_(m,s_j) polynomial in s_j+1 for
+fixed m, independent of the ambient modulus: the mean-zero modes
+have sup norm at most sqrt(s_j) times their coefficient norm and
+their first-order contribution integrates to zero. This applies
+both on finite cyclic duals and the circle for exact valuations.
+Tensorizing shows the raw energy is ≤L^(−m)N^(o(1)) if the sum of
+log Q_(m,s_j) over each label's active coordinates is o(log N)
+uniformly. In the pullback use the exact list maximum
+max_t |Γ_m∩(mW−t)|, where W is the set of raw coordinate vectors,
+or any justified geometric upper bound for it. Thus large prime
+contents can be resolved coordinate by coordinate where the costs
+allow; neither an inexpensive chart nor a small center list is
+known to exist generally.
