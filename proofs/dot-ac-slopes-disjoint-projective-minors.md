@@ -99,3 +99,54 @@ bound). Thus the genuine mixed energy is ≤N^(−m+o_m(1)), well
 within (AC). Even covering every large directional restriction
 with numerical projective minor identities does not distinguish
 true mixed failure from this positive configuration.
+
+## Full square projective witnesses, without arbitrary column minors
+
+The generic-rank argument can select a square subsystem whose
+determinant itself is a GL₂ relative invariant. In a row family
+E let V be the rational span of its d-vectors, with dim V=j.
+Let V_0 be the rational span of all d-vectors of rows collapsed
+throughout the generic kernel (both of their linear coordinates
+vanish). Every kernel vector annihilates V_0 in both coordinates.
+If any surviving rows exist, choose one kernel vector preserving
+them all. Their scalar differences lie in each of two spaces of
+dimension at most q=dim V−dim V_0. Thus there are at most q²
+surviving slope directions by the monomial valuation argument.
+Remove these rows and work with the collapsed rows alone,
+recomputing the kernel on V_0. If there are still survivors,
+continue. The sum of squares of the positive dimension drops
+is at most j². Starting with more than k² rows therefore leaves
+a nonempty row subsystem whose generic kernel collapses every
+row even relative to that subsystem. On its span of dimension h,
+the (two-coordinate) incidence matrix has full rank 2h: both
+linear forms of any kernel vector vanish on spanning d-vectors.
+
+Choose 2h independent rows and express their d-vectors in h
+pivot coordinates of their common rational span. These vectors
+are still the integral coordinate restrictions of the original
+bounded short words, since projection onto the chosen coordinates
+is injective on the span. For homogeneous slopes (U_i:V_i) the
+square determinant of [diag(U_i)D | diag(V_i)D] is nonzero
+formally and zero numerically. Its relative GL₂ weight is h:
+acting on every homogeneous slope multiplies the full square
+column block by a block-scalar 2×2 operation of determinant
+(det G)^h. The actual row points provide a separating vector
+in the kernel at the numerical slopes. The same coefficient
+bound and disjoint packing apply, but these witnesses require
+neither extra reference rows nor choosing arbitrary columns.
+One may also select an inclusion-minimal nonempty tight row set
+|E|=2 rk(D_E) inside the independent square set. Every proper
+nonempty row subset then has strict inequality, since any
+independent set of rows has cardinality at most twice its
+d-vector span rank.
+
+Finally, the separation fixture above can be made fully
+product-independent at arbitrary heights without changing its
+additive geometry. Pick distinct primes p_i larger than all
+nonzero differences of the original integer r_i. Choose
+t≡−r_i mod p_i by CRT and shear the plane by y↦y+t x.
+For large positive t the global endpoint distinctions survive;
+the additive collision energies and projective rank obstructions
+are unchanged. The new slopes t+r_i have private primes p_i, so
+uniform slopes give joint energy ≤m!N^(−m). This strengthens the
+barrier to inferring mixed failure from projective identities alone.
