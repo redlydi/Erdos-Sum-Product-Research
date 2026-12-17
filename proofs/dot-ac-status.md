@@ -2,7 +2,15 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
-## Latest checked pass: arbitrary layer CRT and limits of finite residue observation
+## Latest checked pass: six internal Astra 6.2 Ultra agents
+
+- [Slopes with separated projective scales](dot-ac-slopes-separated-projective-scales.md): proves (AC) at every fixed moment for arbitrary rich fibers over geometric slopes, and more generally when sufficiently many slopes have distinct levels at one or a fixed number of places after projective re-centering. A finite-anchor inverse and additive independence pullback replace any progression or height bound on the fibers.
+- [Shifts is equivalent to a one-row problem up to the exponent](dot-ac-one-row-equivalence.md): copying a single shift into many disjoint rows preserves the normalized label set. An exact product formula for optimized energy handles even correlated laws. Separating shift values alone cannot address the unrestricted one-row case.
+- [A divergent dyadic collision profile suffices](dot-ac-divergent-dyadic-profile.md): the graph reduction only needs a divergent sum of normalized savings over moments 4^t; a uniform saving proportional to m/(log m log log m) would suffice for the integer conclusion. This is a weaker sufficient input for the graph reduction, not a proof of (AC) or of the weaker input.
+
+The unrestricted cases remain open. Next arithmetic targets: a one-row Shifts bound with arbitrary covering factors; and directions with no large separated projective-scale family in Slopes.
+
+## Earlier checked pass: arbitrary layer CRT and limits of finite residue observation
 
 - [Slopes affine origins and ordered lattice CRT](dot-ac-slopes-affine-origin-and-lattice-CRT.md) (`2c8a5d1`): every rational rich line can be indexed on its actual difference lattice. Joint collisions require an affine-origin/slope code to balance, then ordered lattice quotients control the conditional maximum residue mass. The resulting inverse produces a common actual anchor lattice with large coset mass on many lines, but does not bound index sizes or prevent that lattice from already being the full one. Explicit non-AP fixtures show both the power and the limits of the conditional residue test.
 - [Shifts mod-4 limits](dot-ac-shifts-power-residues-thue-mahler.md#5-two-exact-limits-of-finite-observed-residues) (`1935e70`): finite projected high energy does not imply a polynomially large sparse carrier, even after any injective re-encoding of the observed group. A separate dense CRT row shows centers can erase two raw observed coordinates; true joint energy remains low in both fixtures, so neither is a counterexample to (AC).
