@@ -2,7 +2,16 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
-## Latest checked pass: six internal Astra 6.2 Ultra agents
+## Six-agent second pass: mixed rank and exact dictionaries
+
+- [Exact joint short-word dictionaries](dot-ac-exact-short-word-dictionaries.md): true failure forces almost all labels into short words on a tiny set of actual labels. For Slopes the dictionary needs at most one point per anchor slope and covers every point on every other slope. This has not forced an arithmetic contradiction.
+- [Mixed Slopes torus deformation](dot-ac-slopes-mixed-torus-deformation.md): for generically evaluated multiplicative cubes, (AC) holds with arbitrary point fibers. For general failure, genuine mixed collision equations cause generic rank increase and collapse almost every rich line on the formal slope torus. Exceptional fibers remain unresolved.
+- [Shifts local trace witnesses](dot-ac-shifts-local-witness-trace.md): walk reversal replaces global tag rarity by rarity within each center. Sufficient tags have not been derived in arbitrary rows.
+- [A dense all-prime power-modulus obstruction](dot-ac-shifts-all-prime-power-obstruction.md): for every predetermined power modulus (or a finite list), some true Shifts inputs erase it simultaneously at every prime and under every law, yet satisfy the original unprojected (AC). Here the allowed center exponent grows with the modulus.
+
+**Full (AC) is still open.** No proof of the complete Erdős–Szemerédi conjecture follows.
+
+## Previous checked pass: six internal Astra 6.2 Ultra agents
 
 - [Slopes with separated projective scales](dot-ac-slopes-separated-projective-scales.md): proves (AC) at every fixed moment for arbitrary rich fibers over geometric slopes, and more generally when sufficiently many slopes have distinct levels at one or a fixed number of places after projective re-centering. A finite-anchor inverse and additive independence pullback replace any progression or height bound on the fibers.
 - [Shifts is equivalent to a one-row problem up to the exponent](dot-ac-one-row-equivalence.md): copying a single shift into many disjoint rows preserves the normalized label set. An exact product formula for optimized energy handles even correlated laws. Separating shift values alone cannot address the unrestricted one-row case.
