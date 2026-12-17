@@ -5,7 +5,7 @@ for every sufficiently large fixed m, then all sufficiently large N,
 the original unrestricted configurations admit a single iid law with
 
 - Slopes: E_m ≤ N^(−c log m/log log m);
-- Shifts: E_m ≤ N^(−c_B log m).
+- Shifts: E_m ≤ N^(−1−c_B log m), for the uniform law on all physical edges.
 
 These savings grow without bound in the fixed moment, but are
 sublinear in m. The bounds proved here neither give (AC), whose
@@ -69,7 +69,14 @@ l>2B and take t=ε_B J for sufficiently small absolute-in-N and
 m ε_B>0, depending on l and the bridge constants. Then M'≥bN^(3/2)
 for large N, while b^(1/l)<N^(1/2) and the exponential term in the
 display is ≪_l N^(1/2). This contradicts the walk bound. Absorbing
-the log base into c_B proves the claim.
+the log base into c_B proves the row estimate. For the uniform law on all physical edges in the
+original configuration, first condition on the complete tuple of
+2m row indices. Subject to additive shift balance, Fourier Hölder
+bounds conditional multiplicative balance by the geometric mean
+of the row order-m energies in those slots. The shift balance alone
+has probability ≤1/N because the last shift is determined; every row
+has the same number of physical edges. This supplies the additional
+factor N^(−1) without changing the law across moments.
 
 ## Slopes
 
