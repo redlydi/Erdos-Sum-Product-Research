@@ -24,7 +24,7 @@ def margins():
              (<= 1024 (* s g)) (<= (* s g) (+ 1024 g))
              (<= 2 (* k d)) (<= (* k d) 3)))
 (assert (not (and
-    (< (+ 4 (* 2 sig s) (* 5 s s sig)) (/ (* g s) 100))
+    (< (+ 4 (* 5 s s sig)) (/ (* g s) 100))
     (< g l) (< (* 24 g) (/ l 16))
     (<= (* 12 k g) (/ l 10000)) (<= (* 6 g) (/ l 100000))
     (< (* 4 l) d) (<= (+ 1 (* k (- (* 8 l) (* 2 d)))) (- 2)))))
@@ -78,7 +78,7 @@ def cubes():
                 hh = entropy(map(op, arrays))
                 out = [tuple(op(p) for p in zip(a[:m], a[m:])) for a in arrays]
                 b = conditional(list(map(op, left)), out)
-                assert b <= 2*h-hh+2*entropy(left)-entropy(arrays)+1e-10
+                assert b <= 2*h-hh+1e-10
                 prev = 0
                 for j in range(m):
                     R = [o[:j] for o in out]
