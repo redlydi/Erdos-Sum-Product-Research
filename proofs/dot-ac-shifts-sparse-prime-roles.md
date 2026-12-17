@@ -257,3 +257,11 @@ E_m≤N^(−2m+o(1)) at every fixed m. It works in any saturated
 linear coordinates, for example after dividing away a common
 power content. No such block chart has been forced from general
 mixed failure.
+
+Under actual all-law failure together with the raw residue sparsity,
+the same L² bound forces K_m≥b^m N^((2−2ρ)m−o(1)).
+As each opposite column has at most b^m center m-sums, in **each**
+column some Hamming ball of radius mD must contain at least
+N^((2−2ρ)m−o(1)) distinct attainable m-sums. These are local,
+actual center-sum lists; a large global rank alone would not meet
+this necessary condition.
