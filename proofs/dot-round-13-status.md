@@ -52,3 +52,14 @@ Exact executable checks were independently rerun: [anisotropic spectra](../exper
 The strongest new result is the near-minimal fixed-moment energy theorem for actual low-complexity rational carriers. An independent full proof would require a genuine passage from arbitrary physical Slopes to such a carrier or a new estimate for the complementary high-complexity case, plus unrestricted Shifts (or a complete direct integer argument). None of these missing implications is being treated as an established lemma.
 
 All proof notes and test code are saved in `research/sum-product-investigation`; neither `main` nor the Astra branch was merged or modified.
+
+## Commit index
+
+- Slopes: [f39ed38](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/f39ed384a5dd19144710a69fc4f0e242a3ad363a), [0341603](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/0341603e70697c654b5417913df930737eb7f3f2), [f1fc40c](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/f1fc40cf2a2ad365b26ae8d4356502729768053e).
+- Shifts: [daa771f](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/daa771f424565de027d532188c6c4f6fc0d2c629), [7fb9014](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/7fb90145cc01d7b5ce2027a4f07ed0c4171c51c9).
+- Direct sparse rational images: [253f6ca](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/253f6ca30768cf07c63c822b07b4bbd0b2056a2c).
+- Complementary rank and pinned rotation: [83efbf3](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/83efbf35bd1603cefed71becb28b2f3ed6ccd).
+- Adaptive inverse structure: [99e9c2f](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/99e9c2fe0274f32afe83cb14504346f48693cbd2), [f8af9ad](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/f8af9adeb0e45361d027e61814a36f673ee8bf99).
+- Audit and formal lemmas: [9c2cab2](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/9c2cab2c10bbaf1fed94efdf56619626d42ad12b), [1668f9f](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/1668f9f353ca5da5573f4dcc1637a06abec135f2), [f204566](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/f204566289862871006f3a459e8de780db752352).
+
+[Complete branch comparison](https://github.com/redlydi/Erdos-Sum-Product-Research/compare/b52e7c4025bfbb7f781bf215e07f4be9df365f13...research/sum-product-investigation). Every new file was re-fetched and compared to the exact verified content.
