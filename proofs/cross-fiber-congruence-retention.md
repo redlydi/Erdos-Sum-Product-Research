@@ -46,3 +46,21 @@ There is a complementary conclusion on the original complete graph \(A^2\), with
 Take \(r=\lfloor\alpha_\delta N\rfloor\) and a uniformly chosen \(r\)-subset \(P\subset Q\). By the [graph joint inverse theorem](mixed-prime-inverse.md#graph-density-up-to-the-additive-threshold), \(\alpha_\delta\) can be so small that every graph of density at least \(n^{-\delta/8}\) has conditional \(P\)-valuation entropy \(<\delta N/8\) under its uniform edge law. For each fixed \(P\), the event where the posterior mass of the sampled label given \(XY\) is below \(n^{-\delta/4}\) has density \(<n^{-\delta/8}\): otherwise conditioning on precisely this graph would retain entropy \(\ge \delta N/8\) by the relative entropy chain rule (conditioning costs at most \((\delta/8)N\)). Thus except for \(2n^{-\delta/8}\) of the pair mass, at least half the sampled subsets give posterior label mass \(\ge n^{-\delta/4}\).
 
 For such a pair, choose a uniform competitor from its product fiber. The mean probability of matching all sampled coordinates is at least \(n^{-\delta/4}/2\). But a competitor agreeing on fewer than \(\gamma_\delta |Q|\) coordinates matches the random subset with probability at most \(\gamma_\delta^r\); take \(\gamma_\delta=2^{-\delta/\alpha_\delta}\), so this is \(o(n^{-\delta/2})\). Thus at least a fraction \(n^{-\delta/4}/3\) of the fiber shares the stated amount of agreement. A typical original pair has product multiplicity at least \(n^{3\delta/4}\) (exceptions at most \(n^{-\delta/4}\) by counting the products). Removing the sampled representation proves the claim. This criterion is compatible with global valuation-distance spread, and rules out only models where competing representations have almost no overlap on a prescribed large collection of relevant primes.
+
+
+## A transversal bound on the number of unit residue classes
+
+There is also a support bound in the opposite direction, and the first operand need not be a unit. Retain the same \(b,M,g,M_0\). For any modulus \(D\) with \(B_D^\times=\{y\in B:(y,D)=1\}\ne\varnothing\), define \(G=\gcd(X,D)\) for uniform \(X\in A\). For \(h\mid D\) let \(R_h=|B_D^\times\bmod (D/h)|\). Then
+\[
+ \log_2 |AA|\ge
+ N+\mathbb E\log_2 R_G - H(X\bmod D\mid X\bmod M_0,G).
+ \tag{2}
+\]
+To prove it, for each \(h\) choose a transversal \(T_h\subseteq B_D^\times\) of the \(R_h\) residue classes modulo \(D/h\). For each class of \(X\bmod M_0\) among \(x\) with \((x,D)=h\), choose the largest subfiber modulo \(D\). Products of factors in that subfiber with \(T_h\) are all distinct: after dividing \(x\) by \(h\), its residue is a fixed unit modulo \(D/h\), so equality of products forces equal residues in \(T_h\), then equal second and first factors. Different \(h\)'s give disjoint product sets because the second factor is a unit modulo \(D\), so \(\gcd(xy,D)=h\). For the same \(h\), the classes of \(X\bmod M_0\) also give disjoint products because \(xy/g\bmod M_0\) determines the first factor's residue. If a conditional residue class of first factors has size \(s\) and its largest subfiber has relative mass \(p\), it contributes at least \(s p R_h\) products. Sum and apply Jensen to the logarithm; \(-\log p\) is at most the conditional Shannon entropy of the residue modulo \(D\) on that class. This proves (2).
+
+The core bound gives \(H(X\bmod D\mid X\bmod M_0,G)\le J+(8/\delta)\log(1/\beta_D)\), where \(\beta_D\) is the largest residue fraction in \(B\) modulo \(D\). In particular when \(J=o(N)\) and the probe is cheap, any simultaneous deficit forces
+\[
+ \mathbb E\log_2|B_D^\times\bmod(D/\gcd(X,D))|
+ \le (1-\delta)N+o(N).
+\]
+Thus cheap probes cannot distinguish too many **unit** residues of the core even after correcting for the part of the modulus absorbed by the first factor. Finding a probe with enough unit residue classes after this correction would contradict the original assumptions. The result is a bound on support, not just on marginal entropy.
