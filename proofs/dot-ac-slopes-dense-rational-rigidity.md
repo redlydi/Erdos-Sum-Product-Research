@@ -91,3 +91,45 @@ multisets by base-q^ℓ expansion. Uniform sampling on
 Thus no density trimming can guarantee a moving low-degree
 rational multiplicative observation merely from the rich
 rational geometry, despite excellent actual mixed energy.
+
+## On the whole grid, order nine generates every exact relation
+
+This is a separate assertion for the full input, not for each
+dense trimming. Take q=2 and let z_(i,k) be a free abelian
+symbol for each actual label. Its augmented actual group data
+(label together with the equal-length coordinate) is equivalent,
+by an injective rational linear change, to
+  (1, i, k 2^i, k 2^(−i)).
+In fact r-product records the sum of i, and subtracting A times
+that integer recovers the third and fourth coordinates from y,x.
+The kernel of the free group map consists exactly of signed
+equal-length true relations.
+
+The true 2:2 words in consecutive k give
+z_(i,k−1)−2z_(i,k)+z_(i,k+1)=0. After imposing them the
+group is free on U_i=2z_(i,1)−z_(i,2) and
+V_i=z_(i,2)−z_(i,1), with z_(i,k)=U_i+k V_i.
+There are further true words
+  U_i−2U_(i+1)+U_(i+2)=0  (at most 6 slots per side),
+  2V_i−5V_(i+1)+2V_(i+2)=0  (9 slots per side).
+The first holds for (1,i,0,0), and the second for
+(0,0,2^i,2^(−i)), since 2−5Z+2Z² has roots 2 and 1/2.
+Pad the words by identical entries to order 9 as needed.
+
+The U quotient is free rank two. The V relation matrix
+has N−2 rows, first N−2 column minor 2^(N−2), and full row
+rank modulo 2 since its middle entries are the only odd
+ones in distinct columns. Thus its quotient has rank two
+and no torsion (a prime dividing a nontrivial Smith invariant
+would divide that minor, and rank modulo 2 excludes 2).
+The combined quotient is free rank four. Its actual image
+spans rank four, so the remaining kernel is zero. In
+particular all true equal-length relations at every order
+are generated integrally by true order-nine words. Every
+assignment into an arbitrary abelian group that preserves
+those words therefore factors through the actual group and
+preserves all true relations, with no rational map
+assumption. The very low original optimum E_m still
+holds, illustrating that even a complete short-word
+calibration and small absolute group rank do not imply
+large optimized energy without a height or spread argument.
