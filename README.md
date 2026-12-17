@@ -6,6 +6,13 @@ Research on the Erdős–Szemerédi sum-product conjecture: proofs, computationa
 
 [Отчёт за 17 декабря 2026](reports/checkpoint.md) · [Литература и сравнение](literature/status.md) · [Воспроизведение вычислений](experiments/README.md) · [Lean 4](formal/README.md)
 
+## Атака на общий случай от `4c02a12`
+
+- [Совместное восстановление простых показателей](proofs/mixed-prime-inverse.md): стоимость для $r$ выбранных простых теперь $O_\delta(r\log(2+(\log n)/r))$. Следствие: показатель $2-o(1)$ при среднем $\omega=o(\log n)$, без прежнего знаменателя $\log\log n$. Гипотетический контрпример должен иметь $\Omega_\delta(\log n)$ сбалансированных простых даже после плотного извлечения.
+- [Конгруэнтное ядро](proofs/congruence-core-of-counterexamples.md) ограничивает условную информацию каждой пробы по величине потери мощности. [Сбалансированное ядро](proofs/balanced-multiplicative-core.md), [неприводимые классы](proofs/irreducible-product-partition.md) и [чередующиеся переходы](proofs/crossed-sum-product-walks.md) фиксируют дополнительную вынужденную структуру.
+- [Рассеяние разложений по показателям](proofs/hamming-spread-product-fibers.md), [энергия коротких отношений](proofs/positive-kernel-short-energy.md), [ограничение на адаптивные предсказатели](proofs/capped-kernel-popular-products.md). [Совпадающие локальные данные](proofs/local-shadow-obstruction.md) и [резкость ориентационного кода](proofs/support-orientation-sharpness.md) исключают несколько прямолинейных вариантов доказательства, не опровергая гипотезу.
+- [Точные проверки](experiments/full-attack-checks.py) и [вспомогательная лемма Lean](formal/MixedPrefixChecks.lean). Общая гипотеза не доказана: неизвестно, как исключить далёкие неоднозначные разложения в вынужденном конгруэнтном ядре.
+
 ## Продолжение от `928dbe7`
 
 - **Разреженные графы пар.** [Графовая обратная теорема](proofs/graph-valuation-inverse.md) связывает малый образ сумм с восстановлением сомножителей по рёбрам, даже если наборы аддитивных и мультипликативных рёбер различны. [Популярные пары](proofs/popular-pair-graphs.md): одновременно большие кратности суммы и произведения редки при малом числе простых делителей; дана также оценка аддитивной энергии через максимум энтропии цифры.
