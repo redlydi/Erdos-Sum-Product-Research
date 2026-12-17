@@ -23,3 +23,9 @@ For a birational pair \(F,G\) of nonconstant functions of degrees \(\le m\), the
  \ \le\ 2(2m-1)^2 .
 \]
 For the subfield test fix \(F_2\) or \(F_4\) and use the coset bound and then average. If more than \(4(2m-1)^2 K^2\) off-diagonal pins have \(\kappa_{ab}\ge1/K\), then \(I\le 2C_m K D\). Thus a genuinely abundant family of small effective defect supports would give a low original energy; no such family is yet forced from arbitrary physical Slopes.
+
+## One smooth formal arc through the original pin
+
+**PROVEN; independent B6 audit.** In the four-word setting, take *any one* smooth formal arc through \((0,\infty)\), in local coordinates \(a(t),1/b(t)\in t\overline{\mathbb Q}[[t]]\) with at least one of the two linear coefficients nonzero. Let \(J_k(F)\) be the unit \(F(a(t))/F(b(t))\bmod t^k\). Condition on original mixed collisions and let \(\kappa_k=\Pr(J_k(F_1)=J_k(F_2))\). For \(k>2(2m-1)^2\) one has \(\kappa_k\le C_m D/I\), irrespective of the degrees and heights of the formal jets.
+
+Indeed if two ratios of words match at order \(k\) along the arc, their residual pin equations in the local algebraic surface ring vanish after truncated evaluation. This evaluation surjects onto \(\overline{\mathbb Q}[t]/(t^k)\): a coordinate with nonzero linear term has an inverse polynomial mod \(t^k\). The intersection length must therefore be at least \(k\), impossible by the same global Bézout bound for a birational pair of degree at most \(2m\). All matching pairs are bad in the foregoing subfield sense. The pin-mass argument applies with 'pinned' replaced by 'matching jet': it gives \(\kappa_k^2\le C_m(D/I)\kappa_k\). Thus a single such jet of effective conditional support \(\le K\) implies \(I\le C_m KD\). The distinguished pin itself can be automatic; high-order jet agreement cannot be assumed from evaluation or first derivatives.
