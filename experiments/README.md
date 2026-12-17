@@ -152,3 +152,6 @@ Thus $M(A)\gg h^2m^3L$ as well.
 
 
 `python3 experiments/graph-residue-checks.py` reproduces 2,160 graph likelihood tests, 3,678 ordered residue cases, 207,886 affine pair/operation checks, 174,752 peeling pair/operation checks, and 48 exact product counts. These are finite checks, not proofs of the asymptotic statements.
+
+
+Run `python3 experiments/full-attack-checks.py` for 20,649 mixed-prime exact digit likelihood checks, 5,460 matched CRT pair checks, and 256 exact weighted cross-energy checks. These are finite checks, not formal proofs.
