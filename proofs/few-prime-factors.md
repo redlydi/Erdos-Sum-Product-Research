@@ -82,3 +82,34 @@ For every fixed \(m\ge2\) and fixed signs \(\sigma_i\in\{\pm1\}\), the integer a
 Here is the extension of the inverse argument. If the signed sumset has size at most \(n^{m-\delta}\), keep the same digit positions \(S_p\). Off \(S_p\) the aggregate loss on a subset of density at least \(N^{-2}\) is still \(O_m(N/\log N+\sqrt N)\), by [the fixed signed-sum entropy lemma](entropy-multipliers.md#fixed-signed-sums-and-an-obstruction-to-near-uniqueness). On \(S_p\) the loss is at most \((m-1)\sum_{j\in S_p}e_j(U)\): at each step the entropy of the conditional signed sum is at least that of any one of the independent digits. Thus the same cross-entropy contradiction shows \(D_p(X)\ge\delta N/(3m)\) except on a set of density \(<N^{-2}\).
 
 Put \(Z=\prod_{i=1}^m X_i\), with iid uniform factors. For each fixed product \(y\) of the other \(m-1\) factors, the same \(p\)-unit digit transfer and likelihood argument applies to \(yX_i\), now with error \(N^{-2}+2^{-\delta N/(12m)}\). The total product surprisal is at most \(mN\), so the shift lists have size \(O_m(N^4/\delta)\). For each \(i\) use the union bound conditional on the other factors over primes dividing their product, at most \((m-1)k\). Then for all but \(o(1)\) of the ordered tuples, each complementary valuation is either zero or is on the corresponding list. For a fixed \(z\), choosing these complementary valuations at the at most \(mk\) primes dividing \(z\) determines the first \(m-1\) factors by subtraction from \(v_p(z)\), hence determines all factors. The count per product is at most \((1+O_m(N^4/\delta))^{m(m-1)k}=n^{o(1)}\). This proves the claimed exponent. For rationals use the same coloring and denominator translation (now probe \(c^m z\), shifting complementary exponents by \(-(m-1)v_p(c)\)); the original signed supports are again contained in the product support.
+
+## 6. Quantitative sharpening using average prime support
+
+In the integer case write \(\bar k=\mathbb E\,\omega(Y)\), with \(Y\) uniform on \(A\). Under the same small signed sumset hypothesis, a stronger product bound is
+\[
+  \log_2 |AA|\ge 2N-\bar k\bigl(\log_2 N+O(1/\delta)\bigr).
+ \tag{3}
+\]
+Thus only the average number of distinct prime factors has to be \(o(N/\log N)\). For fixed \(\delta\) and maximum support size \(k\), (3) gives \( |AA|\ge n^2/(\,C_\delta\log_2 n\,)^k\).
+
+To prove this, fix a prime and abbreviate \(s_j(z)=-\log\Pr(Z_j=z_j\mid Z_{<j}=z_{<j})\). For \(z\in AA\) define the following nonnegative mass on candidate valuations \(t\ge0\):
+\[
+ w_p(z,t)=\frac{\sum_{j\ge0}e_j(X)s_{j+t}(z)}{4N^2}
+         +\frac{\mathbf 1_{t\in v_p(A)}}{2n}.
+\]
+It sums to at most one: the first term sums to at most \(N\cdot 2N/(4N^2)=1/2\), and the second to at most \(1/2\). Every actual valuation of an input has weight at least \(1/(2n)\).
+
+For a parameter \(2^{-\delta N/12}\le\gamma\le1\), redo Section 1 with \(S_p(\gamma)=\{j:e_j(X)\ge \gamma \tau_\delta\}\), where \(\tau_\delta=2^{-C/\delta}\) for a sufficiently large absolute constant \(C\). If the low-surprisal subset has density at least \(\gamma\), its off-set profile is at most \(\tau_\delta\), and (2) with \(\tau=\sqrt{\tau_\delta}\) bounds its off-set loss by at most \(\delta N/12\) by choosing \(C\) large. Its entropy is at least \(N+\log\gamma\ge N-\delta N/12\). The same contradiction works, since the total entropy loss is at most \(\delta N/3+\delta N/12\). The low-surprisal probability is therefore less than \(\gamma\). Section 2 then forces \(\sum_{j\in S_p(\gamma)}s_{j+t}(yX)\ge\delta N/4\), for each fixed \(y\in A\), \(t=v_p(y)\), except with probability at most \(\gamma+2^{-\delta N/12}\). On this event the weight is at least \(\gamma\tau_\delta\delta/(16N)\).
+
+Taking \(\gamma=2^{-u}\), the upper tail of \(-\log w_p(yX,t)\) above \(B=\log_2(16N/(\tau_\delta\delta))\) is at most \(2^{-u}+2^{-\delta N/12}\) for \(0\le u\le\delta N/12\). Beyond that interval the tail is at most \(2\cdot2^{-\delta N/12}\) and ends at \(N+1\) by the weight floor. Integrating gives \(\mathbb E_X[-\log w_p(yX,v_p(y))]\le \log_2 N+O(1/\delta)\), uniformly in \(p,y\), since \(N\,2^{-\delta N/12}=O(1/\delta)\).
+
+For a fixed \(z\), put subprobability
+\[
+ Q_z(y)=2^{-\omega(z)}\prod_{p\mid y} w_p(z,v_p(y))
+\]
+on positive divisors \(y\mid z\). To sum it, first choose the support of \(y\) from the primes dividing \(z\); for that support the sum over exponent choices is at most one by the normalization of each weight. There are \(2^{\omega(z)}\) supports. The conditional cross-entropy bound (also valid for a subprobability) gives
+\[
+ H(Y\mid Z)\le \mathbb E[-\log Q_Z(Y)]
+ \le 2\bar k+\bar k\bigl(\log_2 N+O(1/\delta)\bigr),
+\]
+since \(\omega(XY)\le\omega(X)+\omega(Y)\). Take the expectation over \(X\) for each fixed \(Y=y\) before summing the primes dividing \(y\). Finally \(H(Z)=2N-H(Y\mid Z)\le\log|AA|\), proving (3).
