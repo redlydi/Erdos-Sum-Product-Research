@@ -68,3 +68,35 @@ is assumed. Thus disjoint birational calibrations exist. This
 constraint is on the actual mixed collision patterns; it
 does not combine here with the separate additive rank
 constraints to exclude failure.
+
+## Quantitative exception and limitation
+
+Over an algebraic closure, after removing the diagonal factor,
+the equality F_v(a)=F_v(b) is a divisor of bidegree
+(deg(F_v)−1,deg(F_v)−1) on P¹×P¹. The residual divisors
+of the generating functions have no common curve, by birationality;
+the diagonal is not a common residual component by separability.
+Choose the first nonconstant residual and a generic linear
+combination of the others homogenized to bidegree (m−1,m−1),
+using generic auxiliary factors to avoid the finitely many
+components of the first residual. The intersection number bounds
+the finite common locus by 2(m−1)². If a function has degree one
+there is no off-diagonal exception at all.
+
+This calibration is not conversely a test for full-label failure.
+Take the Boolean cube of d rational prime generators (N=2^d)
+and designate one point per direction, with abscissa and ordinate
+both equal to the binary index. Every m-product equality among
+these slopes balances all bits by prime independence and hence
+also balances those two coordinates. The joint support of these
+designated labels is at most (m+1)^d. For sufficiently large fixed
+m every law on any large subset of this transversal has energy
+above the original threshold by this support bound, and therefore
+has birational calibrations using true mixed collisions. Nonetheless
+on each of the same original lines add an actual representative
+with m-Sidon abscissae, choosing a suitably separated power or
+an unused number outside the finite earlier collision equations;
+likewise avoid earlier ordinate coincidences. Fill to the required
+richness. Uniform sampling on the new representatives gives
+energy ≤m!N^(−m) on the full configuration. A calibration on a
+chosen transversal does not control all the other points.
