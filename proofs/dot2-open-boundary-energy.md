@@ -37,3 +37,17 @@ A simpler flat alternative without \(B_{2m}\) uses the positive semidefinite piv
         \Big(\sum_i P_{ii}/d_i\Big)^m
 \]
 for every \(d_i>0\). Indeed the sum of tensor entries restricted to \(F_z\) is bounded by the mass \(\sum_{F_z}\prod d_i\) times the weighted diagonal mass on the same fiber. Sum over fibers. This recovers a degree-saving whole-row bound for the flat fixture; the reduced-dictionary proof above counts twice as many powers of that saving. These results remain boundary tests, not proofs that arbitrary normalized rows have those boundary laws.
+
+## A necessary raw-dictionary consequence without boundary assumptions
+
+Consider any true Shifts row on \(M=bN^2\) actual edges, using \(J\le b\) right center indices. All raw \(y\)-values are distinct. Let \(R_k(t)\) count pairs of disjoint ordered \(k\)-lists (disjoint as sets across the signs; repetitions within each side allowed) of raw values with product ratio \(t\). Let \(T_k\) be the product ratio of two independent uniform \(k\)-lists of **actual center indices**, irrespective of their degrees. Cancel shared raw values in a true collision of normalized \(y\); they are the same physical edges, so their centers cancel too. If \(c=m-k\) cancellation pairs occur, the sum over their true values costs \(M^c\). On unmatched slots, drop the requirement that a raw element be at its assigned center after fixing the \(2k\) center indices. Thus, with a positional constant depending only on \(m\),
+\[
+ E_m(\text{normalized }y)\ll_m
+ \sum_{k=0}^m (J/M)^{2k}M^{-(m-k)}\mathbb E R_k(T_k).
+\]
+Under uniform-law joint failure the left side is \(\ge N^{-2\rho m}\). The original true contributions with \(c\ge\lfloor\rho m\rfloor+1\) are \(o(N^{-2\rho m})\) even after dropping their normalized-balance requirement (their shared raw slots cost \(M^{-c}\)). Therefore some \(k\ge m-\lfloor\rho m\rfloor\) satisfies
+\[
+ \mathbb E R_k(T_k)\gg_m N^{-2\rho m}(M/J)^{2k}M^{m-k}
+                   \ge N^{(4-2\rho)k}/C_m .
+\]
+The same argument applies separately to the other shore. This identifies a high raw multiplicity at ratios of actual centers; it does not identify a simultaneous coupled pair of raw representations or force a \(B_{2m}\) boundary.
