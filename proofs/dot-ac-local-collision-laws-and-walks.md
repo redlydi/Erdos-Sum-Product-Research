@@ -138,3 +138,38 @@ What is still needed is an upper bound on the number, or an
 incompatible arithmetic property, of these common-boundary
 synchronized good paths. The endpoint equations for isolated
 paths and the older single-terminal counts do not supply it.
+
+## On-line cross-star collision probabilities
+
+At a fixed core start, implement good-path selection by offering
+exactly D≥cN² available good outgoing physical edges at each of
+l steps, indexed by letters in [D]. Lists may depend on the whole
+preceding path. The exponential-in-l exclusions for good prefixes
+are a fixed constant here. Then D^l innovation strings give
+distinct paths, and at least D^l/b arrive at one terminal
+(use 2b if not starting in a fixed bipartition). Let λ be uniform
+on all strings reaching this chosen terminal. Apply the previous
+actual good-path Gibbs argument to λ. Under the resulting Q, an
+array of d=2m paths has true collision at every step. Its innovation
+array has
+  D_KL(Q || Unif[D]^(dl)) ≤ dρl log N+d log(2b),
+by the previous divergence bound and the cost of conditioning on
+this terminal.
+
+At a given step j, conditional on all past innovations under Q,
+let η_j be the probability of actual cross-star collision when
+the d next letters are instead sampled independently and
+uniformly in their own current lists. These lists may belong to
+different centers and may differ even at the same center.
+Since the Q conditional law is supported on this collision event,
+its divergence from independent innovations is at least
+−log η_j. The chain rule gives
+  sum_j E_Q[−log η_j] ≤ d(ρl log N+log(2b)).
+In particular, for l chosen large compared with B/ε, a positive
+fraction of layers and histories has η_j≥N^(−d(ρ+ε)); the
+fraction of bad ones is at most (ρ+B/l+o(1))/(ρ+ε).
+Lists can exclude sparse padding on-line before constructing
+any dictionaries. This reformulates the next arithmetic target
+as a uniform opposing upper bound for genuine collisions
+between current stars, rather than a bound on a one-marginal
+or abstract center-count surrogate.
