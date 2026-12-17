@@ -23,3 +23,6 @@ The development check used the official Linux Lean 4.19.0 binary, Mathlib v4.19.
 ## Vector energy
 
 Two further verified results are [signed_flow](Flow.md) and [vector_energy_bound](VectorEnergy.md). See the latter for the commands to check both additional modules. The vector theorem bounds all additive quadruples of any finite set of signed exponent vectors. Its divisor weights are slightly larger than those in the handwritten proof.
+
+
+`lean formal/ResiduePeelingChecks.lean` checks three algebraic statements: the shifted-product congruence, the second-order term when multiplying two digits, and injectivity of the four singleton residue signatures. It does not formalize the graph entropy or affine cube theorems. Tested with Lean 4.19.0; only `propext` and `Quot.sound` are reported.
