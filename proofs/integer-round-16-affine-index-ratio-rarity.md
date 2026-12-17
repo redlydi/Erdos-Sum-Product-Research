@@ -51,3 +51,36 @@ If the rows \((ut,u+t,1)\) of the occupied index pairs have rank less than three
 Otherwise select three independent rows. The unknown \(S_r,B,C\) are their unique solution in a rational linear system with integer coefficients of magnitude \(O(D^2)\); the right hand sides are the integers \(t^2+u^2=O(D^2)\), with harmless signs. Cramer's rule gives all three rational heights \(D^{O(1)}\), with absolute exponents. Since \(S_r>2\), the same is true of \(A_0=B/(2-S_r)\), and \(r\) has polynomial height by the reduced numerator-denominator identity \(r+r^{-1}=(A^2+B_0^2)/(AB_0)\) for \(r=A/B_0\). Solve for \(X=a/c,Y=P/(ca)\) as two linear functions of the translated indices, as before. Clearing the two common rational denominators of \(r,A_0\) by a single integer of size \(D^{O(1)}\) yields integers \(X',Y'\) of absolute size \(D^{O(1)}\) having **fixed nonzero integer product**. Again every divisor determines \(a\), so the divisor bound gives \(D^{o(1)}\). This proves the claimed extension and its energy consequences. The offset may depend arbitrarily on the product bin and need not be small in the original problem.
 
 The additional height implication is specific to repeated ratios *within* the translated chart: it is not a height bound on the original endpoints or on the common scale.
+
+
+## Two independently translated product charts
+
+There is a corresponding cross-ratio bound for two charts with possibly different products and scales, except for the unique homothetic ratio.
+
+Let \(V_P\) be a true endpoint subset for product \(P>0\) in a chart \(c(A_0+t)\), \(1\le t\le D\), and \(V_R\) for product \(R>0\) in a chart \(d(B_0+u)\), \(1\le u\le D\). All parameters are rational, \(c,d>0\). Fix a positive rational \(r\), and count \(a\in V_P\) with \(ra\in V_R\). Unless \(r^2=R/P\), this count is at most \(D^{o(1)}\) uniformly in all heights. (The homothetic exception corresponds exactly to multiplying *both* factors of the original product by \(r\).)
+
+Set \(X=a/c,\ Y=P/(ca)\), \(\alpha=cr/d,\ \beta=cR/(dPr)\). The actual index equations are
+\[
+ t+A_0=X+Y,\qquad u+B_0=\alpha X+\beta Y,
+\]
+and \(\alpha\ne\beta\) is exactly the stipulated nonhomothety. Eliminating \(X,Y\) gives the conic
+\[
+ [(u+B_0)-\alpha(t+A_0)][(u+B_0)-\beta(t+A_0)]
+ =-(\alpha-\beta)^2P/c^2.
+\]
+Its projective homogenization is nonsingular, by the invertible change to the original nonzero-product hyperbola. Expand into
+\[
+ u^2-Stu+T_0t^2+L_1u+L_2t+C=0
+\]
+where in this display \(S=\alpha+\beta,\ T_0=\alpha\beta\), \(L_1=2B_0-SA_0,\ L_2=2\alpha\beta A_0-SB_0\). If the rows \((tu,t^2,u,t,1)\) of the occupied index pairs have rank less than five, a second nonzero polynomial of degree at most two with no \(u^2\) term holds on them. It is not proportional to the irreducible conic. Bézout gives at most four index pairs.
+
+Otherwise Cramer's rule on five independent rows gives all five coefficients rational of height \(D^{O(1)}\). Thus the rational roots \(\alpha,\beta\) of the polynomial with their sum and product have heights \(D^{O(1)}\). The two linear equations for \(A_0,B_0\) from \(L_1,L_2\) have determinant \((\alpha-\beta)^2\ne0\); their heights are likewise polynomial in \(D\). Solving the original linear equations for \(X,Y\), then clearing the common denominators, yields two integers of size \(D^{O(1)}\) with fixed nonzero integer product. As before the divisor bound counts at most \(D^{o(1)}\) values. In either case each index pair determines the physical endpoint \(a\) uniquely. This proof includes the unshifted cross-chart case independently obtained via the centered-conic determinant.
+
+In particular
+\[
+ E_\times(V_P,V_R)=\sum_{r>0}\#\{a\in V_P:ra\in V_R\}^2
+ \le (1+D^{o(1)})|V_P||V_R|.
+\]
+For the possible exceptional \(r\), its squared contribution is at most \(\min(|V_P|,|V_R|)^2\le |V_P||V_R|\). The other contribution follows by summing their multiplicities. This is the cross multiplicative energy of two actual charted operand sets, so Cauchy--Schwarz yields \(|V_PV_R|\) and \(|V_P/V_R|\) at least \(|V_P||V_R|/D^{o(1)}\).
+
+For example if any pair of distinct positive dilation ratios \(r,s\) has \(\mathcal A_r=\{a\in A:ra\in A\}\), \(\mathcal A_s=\{b\in A:sb\in A\}\), and both full product fibers \(P,rsP\) lie in supplied short affine charts, then the actual pairs \(a\in\mathcal A_r,b\in\mathcal A_s\) with \(ab=P\) number at most \(D^{o(1)}\). Apply the two-chart result to \(a,ra\) with products \(P,rsP\); nonhomothety is \(r\ne s\). This is a genuine constraint on intersecting multiplicative grids, conditional on the supplied charts, not merely a bound on a sum of local energies.
