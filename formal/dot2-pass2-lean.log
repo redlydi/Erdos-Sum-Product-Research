@@ -1,0 +1,7 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Dot2Local.dvd_list_sum' depends on axioms: [propext, Quot.sound]
+'Dot2Local.one_nondivisible_term' depends on axioms: [propext, Quot.sound]
+'Dot2Local.three_path_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot2Local.three_path_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot2Local.three_path_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean check exit: 0
