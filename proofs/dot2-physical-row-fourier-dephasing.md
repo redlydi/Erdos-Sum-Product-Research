@@ -1,0 +1,34 @@
+# Dot-2: physical Slopes laws from Fourier-positive row envelopes
+
+**PROVEN.** A positive-definite envelope cancels arbitrary intercept phases with no square-root loss from a physical pair map. A quantitative negative-spectrum version accepts certain nonpositive rows. Independent audits checked both transports and the distinction between iid-difference and general positive-definite envelopes. No envelope with the needed budget is known for arbitrary rational rows.
+
+Fix \(M\) actual rows with uniform slope weight \(\pi_r=1/M\). Suppose a list of \(k\) projective-place valuation tests separates their slopes, in the sense of the [conditional-list model](dot2-intercept-syndrome-transport.md) without any intercept cost: in each coordinate change the valuation of the ratio of transformed secant legs distinguishes the slope in combination with the other tests. For row \(r\) choose a rational anchor \(a_r\) and a nonnegative probability \(\sigma_r\) on rational displacements with nonnegative real characteristic everywhere, and write \(X_r\) for the actual first coordinates. Assume
+\[
+  \alpha_r=\sigma_r(X_r-a_r)\ge\alpha>0,\quad
+  \sigma_r(0)\le\theta.
+\]
+Use the **one actual iid law** choosing the uniform row and then \(\sigma_r\) conditioned on \(a_r+d\in X_r\). Its true label has the form \((a_r+d,t_r+r(a_r+d),r)\). Then
+\[
+ E_m(\mu)^{1/(2m)}\le
+ \alpha^{-1}\big[B_m^{O(k)}M^{-1/2}+\theta E_m(\pi)^{1/(2m)}\big],
+ \qquad B_m=\binom{2m}{2},
+\]
+where \(E_m(\pi)\) is energy on the multiplicative slope group. In particular with subpolynomial \(\alpha^{-1}\), bounded or sublogarithmic \(k\), \(M\ge N^{2\rho+\varepsilon}\) and \(\theta\ll N^{-\rho-\varepsilon}\), this achieves the correct threshold at every fixed moment.
+
+To prove this, use the unconditioned translated model law as a coefficientwise envelope of \(\alpha\mu\). Expand its \(2m\)-energy first in the slope characters; only genuinely slope-balanced row words remain. Every within-row Fourier factor is then a phase from \((a_r,t_r+r a_r)\) times the nonnegative \(\widehat\sigma_r(\xi+r\eta)\). By triangle over the words and integration, dropping those phases only increases the energy. The dephased law is the same row weights on centered model labels \((d,rd,r)\). For \(d\ne0\) the two-leg repeated-minimum shell estimate at each local projective coordinate splits slopes, at squared-norm cost \(B_m^{O(k)}\). At the leaves the whole mass per row is at most \(1/M\), so the squared norm is at most \(B_m^{O(k)}/M\), without needing to identify within-row points. The atom \(d=0\) has norm at most \(\theta E_m(\pi)^{1/(2m)}\) by nonnegative coefficient domination on the slope group. Triangle adds these two norm terms. All auxiliary dephasing is in an energy bound; the sampling law remains on actual points in the original rows.
+
+## A weaker sufficient condition: small negative-spectrum defect on the actual rows
+
+Choose any actual within-row law with \(\mu_r(a_r)=0\), and set \(\psi_r(t)=\operatorname{Re}(e^{-i a_rt}\widehat\mu_r(t))\), \(g_r=(-\psi_r)_+\). Write \(\eta_m=\max_r\|g_r\|_{L^m}\) with normalized Haar measure of a common rational additive period. Then
+\[
+ E_m(\mu_{\rm true})^{1/(2m)}
+ \le C_m B_m^{O(k)} M^{-1/2}
+       +4\eta_m E_m(\pi)^{1/(2m)} .
+\]
+First dominate the actual law by twice its retranslated symmetric law. For the latter the balanced-row expansion is majorized by using \(|\psi_r|=\psi_r+2g_r\) and applying triangle to the two global Fourier polynomials. The \(\psi\)-law in the centered model is controlled by the shells. For the nonnegative \(g\) term, a \(2m\)-row word with no slope occurring more than \(m\) times can be matched into \(m\) pairs of distinct slopes (order the slots by slope and match the first and second halves). Two distinct rational linear arguments \(\xi+r\eta,\xi+r'\eta\), in common integral torus coordinates, have independent Haar images; Hölder across the \(m\) pairs bounds the integral by \(\prod_i\|g_{r_i}\|_m\). The exceptional row words have total probability \(O_m(M^{-m})\) and \(g_r\le1\). This yields the stated estimate. In particular all-law failure in the favorable profile regime forces a genuinely large negative-spectrum defect for every choice of such actual laws and anchors, unless the slope marginal already supplies the gain. No proof forces either alternative to yield a uniform estimate on arbitrary inputs.
+
+## Difference envelopes versus general Fourier-positive measures
+
+An iid-difference envelope is automatic from a real dense difference rectangle \(B-C+a\) hitting a row at density \(\delta\): for \(\nu=(U_B+U_C)/2\), the law \(\sigma=\nu*\tilde\nu\) has \(\alpha\ge\delta/4,\ \theta\le1/\min(|B|,|C|)\). This includes many product digit sets even when their own \(L E_2\) is small. But a Sidon row \(X\) imposes a uniform obstruction to **all** such iid differences: for every \(\nu,a\), \(\Pr(B-C\in X-a)\le4\sqrt{\sum\nu^2}\). The graph \(b-c\in X-a\) is rectangle-free by uniqueness of the nonzero ordered differences in \(X\). On two uniform prefixes of sizes \(n_1,n_2\) the bipartite rectangle-free bound gives density at most \(1/\sqrt{\max(n_1,n_2)}+1/\min(n_1,n_2)\). Decompose decreasing atom masses \(p_i\) into a mixture of uniform prefixes with weights \(j(p_j-p_{j+1})\). For two independent prefixes, the expectation of the inverse minimum is \(\le2p_1\le2\sqrt\theta\); the chance both prefix lengths are \(\le K\) is \(\le\min(1,K\theta)\) by Cauchy–Schwarz. Integrating gives expected inverse square root of the maximum at most \(2\sqrt\theta\). Thus the obstruction applies even with optimized anchor/positive iid source. It is not a lower bound for arbitrary Fourier-positive measures.
+
+For a concrete strict separation, take \(L\) independent samples from \(U-U'\), with \(U,U'\) uniform integers in \([L^6]\). With positive probability they are distinct Sidon points not including 0, and their empirical cosine transform is uniformly within \(\eta=O(\sqrt{\log L/L})\) of the nonnegative expected transform \(|\widehat U|^2\). The first assertion is the union bound on all nontrivial four-point equalities, conditioning on a variable with nonzero coefficient; the second is Hoeffding on a net of size polynomial in \(L\) and the uniform Lipschitz bound at this height. Then \(\sigma=(\tfrac12(\mu+\tilde\mu)+\eta\delta_0)/(1+\eta)\) is a genuinely nonnegative Fourier-positive law, has atom \(O(\eta)\) at zero and captures a fixed fraction of this Sidon row. The individual raw row pair-sum support at moment \(m\) is only polynomial in \(L\) even for large fixed \(m\) (bounded heights), so this is not obtained by assuming tiny single-row high moments. This example separates the two envelope classes as certificate formats; it does not prove that a suitable Fourier-positive envelope exists on every raw row.
