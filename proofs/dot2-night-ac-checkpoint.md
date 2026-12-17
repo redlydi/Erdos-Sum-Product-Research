@@ -35,3 +35,7 @@ The 01:00 wake launched six new actual GPT-6.2 Astra Ultra workers: algebraic sp
 5. **Status and tests.** Exact integer/rational enumeration and a finite exact rational reconstruction check; no new Lean run or AC/full independent Erdős–Szemerédi proof. The old full external paths were not used. Earlier maths in the read-only branches was used with stated hypotheses, not overwritten.
 
 **Next scheduled task:** close the actual missing factor at \(J\sim TF\) by charging the five-position remaining curve to a finite name/index catalogue, not by repeating the already verified hypersurface exclusion. Seek a genuine coupling of the separated-product core and aligned true sum transfers. For Slopes use the hidden-carrier/whole-label distinction: individual positive witnesses of every root are now known insufficient. Check any newly pushed Dot-1/Astra results and do not duplicate this pass. If a scheduled interval arrives after 08:00 local, do not start a new round.
+
+## Night pass 3 — active from 01:30 UTC+03
+
+All three HEADs checked at start: Dot-2 `aae0bb442386a7c7204acbc8ae70ffa3bd66ed87`, Dot-1 `fced0d38ef1a170fb7d1a21eb3e11cc36e908263`, Astra `605e7a0d0697427c77049e6c28ab3d9982fe3093`. Six actual GPT-6.2 Astra Ultra workers: Shifts cycles, polynomial/monomial atlas, Slopes algebra, spectral/minimax, direct integers, independent audit. Previous pass complete. Skip overlap while active; verify worker state if stale.
