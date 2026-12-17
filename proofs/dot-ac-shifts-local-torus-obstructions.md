@@ -87,3 +87,77 @@ scalar alphabets and number Ω_B(n²), as claimed. Shared prime
 factors among different alphabets are permitted. They are additive
 relations among multiplicative words; that alone does not control
 the mixed collision energy.
+
+## Keep logarithmically many multiplicative directions fixed
+
+The same bounded packing is possible relative to any prescribed
+saturated subgroup H⊂Γ of rank ≤c_B log n, for a sufficiently
+small c_B>0. Split Γ=H⊕F and interpret the H component as its
+actual rational coefficient, formalizing only the F component.
+Use the relative Laurent ring Q[F]. Here one can choose k>B,
+with constants depending on B.
+
+To prove this, a formally consistent connected graph has a formal
+solution specializing to its actual centers and raw endpoints.
+Solve along a spanning tree from one root variable. If some cycle
+gain differs from 1, the unique formal root is c/(1−G) for its gain
+monomial G (including its H coefficient). At actual evaluation,
+G≠1 because it is a nonidentity member of the actual multiplicative
+group Γ. So that root specializes without a pole, and must agree
+with the actual root by uniqueness. If every gain equals 1
+identically, consistency means all cycle translations vanish and
+the root is free, so take the actual rational root as a constant.
+In either case nonzero centers and all distinct endpoint
+inequalities hold formally because they held at the actual point.
+
+Take a generic integer cocharacter of F and substitute one t as
+before, preserving all the finitely many nonzero Laurent
+numerators and denominators that certify those inequalities.
+Then choose a positive rational t away from their zeros. The
+resulting normalized labels belong to H·<t> of rank ≤rk H+1.
+Physical endpoints may have either sign after this specialization;
+they are still nonzero and distinct, and the good-walk/ESS count
+does not require positivity of the raw endpoints or centers, only
+their nonvanishing and incident endpoint distinctness. It does
+require positive normalized values, which are preserved here.
+Apply the
+[rank-bounded center-walk estimate](dot-ac-unrestricted-growing-moment-savings.md#shifts)
+with any fixed l>4B+3. If the consistent graph has v vertices, its
+edge count is ≪_l v[2^l+v^(1/l) exp(C_l(rk H+2))], hence
+≪_B v n^(1/2) for sufficiently small c_B. As before a dense core
+would force a ball growing by ≫n^(3/2) per step, impossible by
+radius k>B. The same BFS certificate and deletion then give
+Ω_B(n²) disjoint relative certificates.
+
+As a result a third-party toric deformation that keeps the full
+center graph formally realizable must freeze more than c_B log n
+independent character directions: a subtorus has a saturated
+annihilator H of rank its codimension. This does not exclude
+nonlinear exceptional varieties. One can also greedily choose
+Ω_B(log n) short minimal numerical zero-sums on fresh label
+alphabets whose term ratios add independent multiplicative
+directions. At each step freeze the saturation of the directions
+chosen so far. The new nonzero relative certificate evaluates to
+zero. Partition its evaluated signed terms into minimal zero
+sums; at least one must contain two terms with exponents in
+different H cosets, or else all parts would cancel already in
+Q[F]. Select their ratio, which is outside saturated H, and
+delete the certificate's finite endpoint alphabet. This logarithmic
+rank conclusion does not contradict the polynomial-size exact
+dictionary bound.
+
+## Rigidity under real powering
+
+Even one of the absolute certificates implies that at most O_B(1)
+real values s can preserve the entire center incidence graph after
+sending every normalized value a to a^s. Its nonzero group-ring
+polynomial is a sum of a bounded number (depending only on k) of
+distinct monomials with nonzero coefficients; the BFS equations
+above bound that count by expanding their two paths and then the
+two-by-two elimination. Applying a↦a^s therefore gives a nonzero
+exponential polynomial in s with boundedly many distinct real
+bases. Such a sum has at most one fewer real zeros than terms:
+divide by one exponential, differentiate, and induct by Rolle's
+theorem. Every realizable s must be such a zero. The statement
+allows arbitrary real new centers (no positivity assumption), and
+includes s=0 and the actual s=1.
