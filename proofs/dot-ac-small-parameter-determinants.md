@@ -1,0 +1,88 @@
+# Small parameter determinants in rational multiplicative coordinates
+
+These are rational-specific estimates without numerator/denominator
+height bounds on the coefficients or on the parameters themselves.
+
+Let N grow and L≥2 satisfy log L=o(log N log log N).
+Use distinct primitive integer projective pairs (u_i,v_i) with
+0<|u_i v_j−u_j v_i|≤L for i≠j.
+
+## Fixed-form complexity cannot fill a low-rank coset
+
+Fix a number of primitive integral homogeneous forms f_j and fix
+an upper bound k on their degrees; their coefficients may vary
+arbitrarily. Exclude input zeros. Fix nonzero scalar c and integer
+exponents e_j, with no bound on these exponents. Among values
+  c∏_j f_j(u,v)^(e_j)
+that lie in a fixed multiplicative coset of rank O(log N), the
+number of distinct positive rational values is N^(o(1)).
+The bound is uniform over the forms, coset and parameter heights
+with the stated fixed complexity.
+
+Choose O(log N) pivot prime coordinates P whose valuation
+projection is injective on the direction group of that coset.
+There are N^(o(1)) positive P-smooth integers ≤L^C for any fixed C:
+the pivots p≤sqrt(log N) give exp(O(sqrt(log N) log(log L+2)))
+possible exponent vectors. For the other pivots the sum of the
+exponents is o(log N) by the logarithmic size bound; their
+number of nonnegative patterns in O(log N) coordinates is
+exp(o(log N)) by the stars-and-bars count.
+
+For a degree-j homogeneous form, the matrix of values of its
+j+1 degree-j monomials at j+1 distinct projective pairs has
+determinant of magnitude ∏_{i<i'}|u_i v_{i'}−u_{i'}v_i|.
+This is the homogeneous Vandermonde identity, hence nonzero
+and ≤L^(j(j+1)/2). If an integer divides the polynomial values
+at all these inputs, adjugate multiplication and primitivity
+of the coefficient vector show it divides that determinant.
+Fix K=max(2,L^(k(k+1)/2)). For each pivot p, at most k parameters
+can have p-order whose individual p-power exceeds K.
+Remove these O(k|P|) exceptions. If a form at a remaining
+parameter has total P-part greater than K, multiply its
+nonempty individual p-powers until first crossing K. This
+gives a P-smooth divisor in (K,K²], each such divisor occurring
+on at most k parameters by the same determinant argument.
+As their count is subpower, discard that many further
+exceptions. Across the fixed number of forms all remaining
+P-parts are at most K and have N^(o(1)) choices. Their tuple
+determines the projected valuations of the rational value,
+even with arbitrary exponents e_j. Injectivity on the coset
+and the individually bounded number of discarded parameters
+give the assertion.
+
+In particular an arbitrarily shifted rational AP of at most L
+steps has at most N^(o(1)) positive values in any one
+multiplicative coset of rank O(log N): choose (u,v)=(i,1)
+and a primitive degree-one polynomial after scalar factoring.
+For a reverse translation graph with both vertex pools covered
+by K_X,K_Y APs of a common rational step and ≤L steps, its
+positive lengths lie in at most K_X K_Y APs of ≤2L steps.
+A single such low-rank coset of length labels then supplies at
+most K_X K_Y N^(o(1)) neighbors for each left vertex. In particular with t total vertices
+there are at most t K_X K_Y N^(o(1)) edges, so when
+K_X K_Y≤N^(3−ε) it cannot reach the reverse requirement 3tN³.
+
+## One linear form gives full moments without a rank assumption
+
+Suppose a multiplicative coordinate of actual labels contains
+M distinct values c|a u_i+b v_i|^e, with gcd(a,b)=1 and nonzero
+integer e (possibly growing). Let n_i=|a u_i+b v_i|>0.
+For i≠j, a common divisor of n_i,n_j divides their projective
+determinant by the two elementary linear combinations and
+gcd(a,b)=1. Thus gcd(n_i,n_j)≤L.
+
+In an equality of two m-products cancel matching indices on
+the two sides. Each residual n_i divides the product of the
+at most m opposite terms, each with a different index from i.
+It is then at most the product of their pairwise gcds with
+n_i, and hence at most L^m. Therefore the entries >L^m must
+match by permutation. Given the first original list, the small
+part of its product is ≤L^(m²), with ordered factorizations
+at most exp(O_m(log(2L)/log log(3L)))=N^(o(1)) by the fixed-order
+divisor bound. Choosing where large entries go costs just
+O_m(1). Since taking a nonzero common power and scale preserves
+product equalities, the uniform law on one real label per
+coordinate value has joint E_m≤M^(−m)N^(o(1)).
+In particular M≥N^(2ρ+ε) proves the AC threshold for every
+fixed m in this class. No theorem here forces such charts in
+the unrestricted configurations.
