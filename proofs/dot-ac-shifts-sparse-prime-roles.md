@@ -111,3 +111,57 @@ m-lists are supported on ≤2mD primes, and equal the corresponding
 center product ratios. Applying the forbidden-role thinning yields
 the raw joint bound in this setting. Neither sparsity after one gauge
 nor center-product separation has been deduced from general failure.
+
+## One low-rank center side permits many arbitrary prime powers
+
+Fix a prime d>B+3. Suppose a positive fraction of a row has only
+D=o(log N) nonzero prime-coordinate valuations in its pair of raw
+classes (x/h,(x+h)/h) modulo d-th powers. One can count support
+either in primes or prime-coordinates, changing D by at most two.
+Assume only one of the two assigned center-side class sets has
+linear span of rank ≤K log N in the mod-d valuation space, with
+fixed K. The other center side is unrestricted. Then there is a
+law with
+  E_m ≤ N^(K log d − (2−(B+2)/d)m + o(1))
+for each fixed m (natural logarithms in the rank bound).
+This implies the target for all sufficiently large fixed m.
+
+By the [diagonal-curve fiber bound](dot-ac-shifts-power-residues-thue-mahler.md#4-quartic-and-prime-power-fibers-without-any-smoothness-assumption),
+one raw class pair has at most H_d^(D+1) physical preimages.
+Choose one edge per raw class, independently allow exactly one
+nonzero residue per coordinate, and retain edges with no other
+nonzero residue. Some choice retains L=bN^(2-o(1)) edges. Scale
+coordinates by their chosen nonzero residue inverse, so raw
+class vectors on the retained set are 0/1.
+
+A fixed m-fold sum z of these vectors has at most
+L^(m/d) exp(O_m(D)) ordered representations. First fix every
+slot membership for the at most mD coordinates visible in z;
+there are exp(O_m(D)) choices. All other occupied coordinates
+have slot incidence size divisible by d, hence at least d.
+For each nonempty slot set I of such size let U_I be the block
+of these hidden coordinates with that incidence. If slot i's
+vector is fixed, the blocks it sees (I containing i) are subsets
+partitioning its remaining support, so at most exp(O_m(D))
+choices. Its projection onto these blocks thus has at most
+L exp(O_m(D)) possibilities over all slot vectors. Each block
+is seen in at least d projections; Shearer's entropy inequality
+on the uniform set of admissible block tuples bounds their
+number by (L exp(O_m(D)))^(m/d). Including the visible
+incidences proves the claimed representation bound. When m<d
+there are no hidden blocks, which is also consistent with it.
+
+Under uniform sampling the maximum raw atom is thus at most
+L^(−(1−1/d)m) N^(o(1)). The m-sum of normalized residue vectors
+is obtained by subtracting an m-sum of assigned center class
+pairs, and adding a fixed gauge shift if needed to account for h.
+Without assuming independence, the mass of any normalized atom
+is at most |Γ_m| times the maximum raw atom, by a union over all
+possible center sums Γ_m. On one side there are at most
+d^(K log N) total sums from the rank bound, and on the other
+side at most b^m ordered choices, so |Γ_m|≤d^(K log N)b^m.
+Multiplying and using b≤N^B proves the exponent.
+The exact normalized collision event is contained in the
+residue collision event, which in turn has energy ≤maximum
+atom of the residue sum law. This result is independent of
+the size of prime powers whose exponents are multiples of d.
