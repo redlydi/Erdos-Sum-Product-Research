@@ -58,3 +58,22 @@ There is a different sufficient criterion that applies to the **given** edge law
 If not, use \(R=\lceil(\log N)^2\rceil\) in the odd-walk filter and let \(L=(2j+1)m\). Take two independent collided pairs of path lists, and require their same \(4m\) endpoint indices in order. This event has probability at least \(E_m(\eta_j)^2/b^{4m}\) by Cauchy–Schwarz across endpoint profile, where \(\eta_j\) is the true odd-path law. The difference of their signed lists makes every scalar test balance, since actual collisions annihilate \(\ell_e\) and matching endpoints telescope each test's own potentials. If some position had no symmetric neighbor, its contribution to its own test has magnitude one while all \(4L-1\) other contributions are at most \(N^{-2\rho-\kappa}\), totaling \(o(1)\). Impossible. In forward or reversed chronological order at least \(2L\) of the \(4L\) positions therefore have an earlier neighbor. Both orders are valid stationary sampling with the opposite walks reversed, and both star hypotheses apply. A union bound gives probability at most \(2\binom{4L}{2L}(4L\delta)^{2L}\). Taking the \(1/(2L)\)-root of the lower bound and using the filter estimate gives at least a constant times \(j/J\): the \(b^{-O(m/L)}\) endpoint price tends to one, and the factor \(N^{-\rho}\) at starting power costs only \(N^{-O(1/j)}\). Thus \(\delta\gg_m1/J\asymp N^{-2\rho}/\log^2N\), contrary to \(\epsilon>0\). This is a true fixed-law statement; it is not automatic from low rank or from closeness of unlabelled endpoint laws.
 
 The weighted rank certificate, binomial-filter and approximate witness comparison were independently checked. In a separate exact Wolfram enumeration of tiny lifted matrices with cubes or parallel edges, computed optimal prices matched the sharp rank-plus-entropy examples. No part of the proof relies on those finite computations.
+
+## Independent-set norm estimate on the original law
+
+Write \(x_e=w_e/\delta_e\) for edges marked by the local tests and \(H=H_2(\pi)\) as in the preceding weighted rank certificate. Applying its deletion proof in any edge subset \(A\), keeping the original masses, gives \(x(A)\le\operatorname{rk}(g(A))+H\). Maximize total mass of \(0\le y\le x\) in the matroid independence polytope on the rational vectors \(g_e\). Every coordinate with \(y_e<x_e\) belongs to a tight rank constraint. Tight sets are closed under unions by submodularity, so their union accounts for all the discarded mass and \(\sum(x_e-y_e)\le H\). Decompose \(y\) into a convex combination of independent-set indicators by the matroid greedy theorem. For each independent set \(I\) the \(m\)-fold sums agree only for identical multiplicity vectors; the multinomial bound gives
+\[
+ \left\|\sum_{e\in I}\delta_e\chi(g_e)\right\|_{2m}
+ \le (m!)^{1/(2m)}\left(\sum_{e\in I}\delta_e^2\right)^{1/2}.
+\]
+Minkowski and Jensen give the same estimate with \(\sum_e y_e\delta_e^2\) for the retained measure. The residual norm is at most \(H\max\delta_e\), or \((H\sum_e\delta_e^2(x_e-y_e))^{1/2}\) by Cauchy–Schwarz. Thus for the **fixed** i.i.d. law with all positive-mass edges marked,
+\[
+ E_m(w)^{1/(2m)}
+ \le (m!)^{1/(2m)}\sqrt{\sum_e w_e\delta_e}+H\max_e\delta_e,
+ \qquad
+ E_m(w)^{1/(2m)}
+ \le \sqrt{\big((m!)^{1/m}+H\big)\sum_e w_e\delta_e}.
+\]
+Add the unmarked mass to the right if only part of the law is marked. There is no optimization over new sampling laws in this estimate. Independently checked; existence of suitably sparse tests on unrestricted Shifts remains open.
+
+**Prior work distinction.** The other team's [true collision laws](dot-ac-local-collision-laws-and-walks.md) and [one-row equivalence](dot-ac-one-row-equivalence.md) already give exact tensorization of the minimum energy. In an all-law failure this yields synchronous position-by-position lower bounds for correlated paths too. The odd-path filter here gives a different transfer from high energy of **one fixed law**, which is not the all-law hypothesis. The repeat-count and arithmetic circulation conclusions use actual edges, not merely endpoint laws.
