@@ -2,6 +2,15 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
+## Fifth six-agent pass: shared-center constraints and arithmetic windows
+
+- [Synchronized actual Shifts walks](dot-ac-local-collision-laws-and-walks.md): true failure yields simultaneous mixed collisions on physically nondegenerate paths with the same actual start and terminal centers, and gives a lower bound on genuine cross-star collision probabilities along the path. An opposing arithmetic upper count is not proved.
+- [Local center sum lists](dot-ac-shifts-sparse-prime-roles.md#replace-global-center-rank-by-a-local-list-of-actual-center-sums): under raw residue sparsity, control only the nearby achievable center-sum classes, not the ranks of the full code. Both center ranks can be large in the proved case.
+- [Rational deformation rigidity](dot-ac-mixed-rational-deformation-rigidity.md): a genuinely varying bounded-degree family preserving true mixed slope products would prove Slopes, so failure forces isolated deformations; rich point layers alone do not ensure such a family.
+- [Rational projective windows](dot-ac-projective-window-products.md): restricted product bound for two independently projected bounded-height windows, without height bounds on their Möbius maps. No theorem forces this structure from small sumset and product set.
+- [Small parameter determinants](dot-ac-small-parameter-determinants.md): rational arithmetic gives near-diagonal fixed moments for a multiplicative coordinate modeled by an arbitrary linear form on parameters with small pair determinants; no coefficient height or low-rank assumption.
+- [Fractional multi-witness trace](dot-ac-shifts-local-witness-trace.md#fractional-multi-witness-trace): many weak raw tests can combine into one energy certificate without a single rare prime. Such local marker dependencies are not yet controlled in unrestricted rows.
+
 ## Fourth six-agent pass: rational arithmetic and limits of exact transfer
 
 - [Sparse prime roles in Shifts](dot-ac-shifts-sparse-prime-roles.md): establishes full-moment energy in new unbounded-height classes, one of them for arbitrary center budget. It does not derive prime sparsity and small multiplicity from general failure.
