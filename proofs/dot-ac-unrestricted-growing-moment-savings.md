@@ -21,7 +21,7 @@ by Fourier monotonicity of the unrooted moments of |μ̂|≤1.
 If E_m(μ)≥N^(−t), telescoping from ||ν_0||₂≤1 shows some i<J
 has ||ν_i*ν_i||₂≥||ν_i||₂/K, K=N^(t/(2J)).
 The standard [L² flattening lemma](https://terrytao.wordpress.com/2012/01/13/254b-notes-4-the-bourgain-gamburd-expansion-machine/)
-for symmetric probabilities gives a translate of a K^O(1)-approximate
+for symmetric probabilities (apply it with 2K to obtain strict non-flattening if equality occurs) gives a translate of a K^O(1)-approximate
 group H carrying ν_i mass ≫K^(−O(1)). Since ν_i is μ convolved
 with another probability, some translate of H already carries this
 much μ mass.
