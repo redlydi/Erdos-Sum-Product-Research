@@ -253,3 +253,71 @@ and the tensor difference lift costs a square root of
 energy. This dichotomy allows arbitrary signs and exceptional
 numerical dependencies **inside the supplied chart**. It
 does not extract any such chart from an unrestricted input.
+
+## Additive energies: two-stage entropy without transversality
+
+For **any** sparse Laurent rational f=P/Q, including arbitrary
+signs and unbounded values, take M distinct outputs with one input
+witness each from G of rank r. For each fixed m, their unnormalized
+additive m-energy is at most exp(O_(m,s)(1+r)) M^m. This has no
+exceptional torus-coset case. In particular |f(S)+f(S)| is at least
+M² exp(−O_s(1+r)) by Cauchy–Schwarz. This is a direct conditional
+case of the original sum-product exponent when A (or a sufficiently
+large subset of it) already has this sparse parameter chart.
+
+Clear denominators in ∑ε_i f(x_i)=0, expanding at most
+2m s^(2m) terms. The same unit-equation argument partitions its
+true solutions into exp(O_(m,s)(1+r)) positive binomial strata,
+on each of which the rational sum identity holds. Trivial
+constant-output cases give M≤1. For a stratum cH retain only data
+tuples at which the original denominators are nonzero. As above let
+W_i be the slot i character span on H. For each reduced f_i, any
+nonunit irreducible pole factor must also occur as a pole at some
+other slot; otherwise its unique negative valuation would survive
+the sum. Its exponent differences lie in both of their W_i.
+Choose an independent integral character basis B0 of the span of
+those shared exponent-difference spaces. Each basis value can be
+read from at least two slots.
+
+Fix the values of B0 at any actual data tuple within the stratum.
+This defines a translate of the connected saturated kernel H0
+on positive points. On it each reduced pole factor collapses to a
+Laurent monomial times a nonzero constant: the factor's exponent
+differences vanish as characters on H0, and the factor is nonzero
+at the chosen actual tuple. Thus the f_i on that fiber are Laurent
+polynomials. Every nonconstant live monomial character occurs in
+at least two slots, since their signed polynomial sum is zero.
+It can be read from either such slot (with the fiber fixed):
+f_i is invariant under the connected kernel of the slot projection
+on H0, so its live characters are in that slot's rational character
+span. On each B0 fiber choose an integral basis B1 from these
+shared live characters. Its values determine all f_i, hence all
+actual input witnesses on the fiber. Its locally read subsets
+again cover each basis value twice.
+
+Let X be a uniform tuple on the finite solutions in one stratum,
+with slots X_i. Shearer at the first stage gives
+  2H(B0) ≤ ∑_i I(X_i; B0),
+because the subset of B0 visible at each slot is a deterministic
+function of both X_i and B0. On each B0 fiber the shared B1
+basis determines the tuple, and Shearer gives
+  2H(X | B0) ≤ ∑_i H(X_i | B0).
+Adding avoids double counting and yields
+  2H(X)≤∑_i H(X_i)≤2m log M.
+Thus at most M^m solutions occur per stratum. Independently
+audited using saturated positive kernels, nonvanishing pole
+factors at the chosen tuple, and both entropy inequalities.
+
+For implicit curves the additive variant is simpler: in the
+tensor-algebra determinant use multiplication by ∑ε_i Y_i
+instead. On the resulting stratum an algebraic branch sum
+identity cannot have an unpaired nonzero coordinate direction.
+Differentiate first to eliminate constants and then kill the
+other directions as before; this yields θ^k ξ_i=0 and hence a
+constant branch, impossible on a nonhorizontal irreducible
+curve. The dimension count ≤m now also applies to nontoric
+and toric nonvertical/nonhorizontal sparse irreducible curves
+of bounded vertical degree. These bounds handle one shift
+coordinate directly if many actual shifts lie in the stated
+input chart (take one physical edge per shift). They do not
+force such a chart for arbitrary configurations.
