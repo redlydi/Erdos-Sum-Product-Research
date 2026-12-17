@@ -11,6 +11,11 @@
 - [Small parameter determinants](dot-ac-small-parameter-determinants.md): rational arithmetic gives near-diagonal fixed moments for a multiplicative coordinate modeled by an arbitrary linear form on parameters with small pair determinants; no coefficient height or low-rank assumption.
 - [Fractional multi-witness trace](dot-ac-shifts-local-witness-trace.md#fractional-multi-witness-trace): many weak raw tests can combine into one energy certificate without a single rare prime. Such local marker dependencies are not yet controlled in unrestricted rows.
 
+- [L² center-sum transfer](dot-ac-shifts-sparse-prime-roles.md#l²-transfer-removes-the-finite-modulus-atom-loss): removes the raw maximum-atom loss and permits a single fixed residue modulus. Under raw sparsity, true failure requires exponentially many actual nearby center sums on both sides.
+- [Integer spectral cusp obstruction](dot-ac-projective-spectral-cusp.md): the unrestricted Möbius walk spectral radius is too large even for real sums and products of one integer set. Positive censored walks avoid that obstruction, but lack the required arithmetic upper count.
+
+**Next tests:** in Shifts, bound cross-star collision probabilities along the fixed-boundary nondegenerate paths, or derive control of actual local center-sum lists without a sparsity assumption. In Slopes, bound how many short true relation spans can be realized over random actual transversals, rather than assuming a common calibration or a nonconstant rational deformation. No unconditional full (AC) or Erdős–Szemerédi proof is claimed.
+
 ## Fourth six-agent pass: rational arithmetic and limits of exact transfer
 
 - [Sparse prime roles in Shifts](dot-ac-shifts-sparse-prime-roles.md): establishes full-moment energy in new unbounded-height classes, one of them for arbitrary center budget. It does not derive prime sparsity and small multiplicity from general failure.
