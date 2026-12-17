@@ -86,3 +86,45 @@ coordinate value has joint E_m≤M^(−m)N^(o(1)).
 In particular M≥N^(2ρ+ε) proves the AC threshold for every
 fixed m in this class. No theorem here forces such charts in
 the unrestricted configurations.
+
+## Fixed-rank additive progressions with arbitrary steps
+
+More generally let a rational generalized additive progression of
+fixed dimension t have parameters 0≤i_j≤L, with no properness,
+height bounds, or restrictions on its rational steps. Its positive
+intersection with any multiplicative coset of rank O(log N) has
+N^(o(1)) distinct values at the same log L=o(log N log log N) scale.
+
+Induct on t, allowing absolute values of the underlying linear
+forms. Choose one parameter vector v=(1,i_1,…,i_t) per distinct
+value and rescale the form to a primitive integral vector c; the
+positive integers are |c·v|. Use valuation pivot primes for the
+scaled coset. Put K=(t+1)! max(1,L)^t. The vectors v with
+D dividing c·v, for any D>K, cannot span dimension t+1: otherwise
+an invertible square integer matrix of their rows has nonzero
+determinant of magnitude ≤K, divisible by D by the adjugate and
+primitivity. Their parameter vectors are therefore in an affine
+subspace of dimension at most t−1.
+
+There are only subpower many D needed to capture the values with
+pivot-prime part above K. If an individual pivot power exceeds K,
+take the first power of that prime above K (one option per prime).
+Otherwise take a pivot-smooth divisor in (K,K²] by successive
+multiplication until crossing. The previous smooth-count estimate
+bounds the number of these D by N^(o(1)). Points with pivot part
+at most K already have only N^(o(1)) distinct values by
+injectivity on the coset. In each exceptional affine subspace
+project to at most t−1 of the original parameter coordinates
+that are injective on the affine span. The form becomes a rational
+affine form in those still bounded coordinates, inside the same
+multiplicative coset. Apply induction and sum over the subpower
+number of D.
+
+In the reverse graph application the left and right covers may
+therefore use arbitrary independent steps, and more generally
+fixed-dimensional rational additive progressions. A difference of
+one progression from another has at most the sum of their
+parameter dimensions and the same side-length bound. The same
+count gives at most K_X K_Y N^(o(1)) distinct allowed lengths
+from one low-rank coset. It still does not obtain these
+progression covers in a general configuration.
