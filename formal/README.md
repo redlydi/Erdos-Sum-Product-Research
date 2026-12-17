@@ -1,31 +1,52 @@
-# Lean scope and reproduction
+# Formal verification
 
-**FORMALLY VERIFIED** for the following standalone finite inequalities.
+This directory separates a published complete Lean certificate from the project's own independent formalization work. A checked implication is not a proof of its assumptions.
 
-* `GraphCS.lean`, theorem `SumProduct.network_sq_le`. The square of the weighted sum over the six edge labels of a tetrahedron is at most the product of the four sums of squared vertex weights. All labels range over the same arbitrary finite set and the weights are natural numbers. The application uses indicator weights, with signs incorporated inside each indicator.
-* `Counting.lean`, theorem `SumProduct.sum_product_cover`. Given a family of subsets of ordered pairs in A² covering all pairs that have a second representation of their sum up to swapping, if each subset has product energy at most D times its size and each product occurs in at most K subsets, then |A|² ≤ 2|A+A| + DK|AA|. No disjointness is assumed. The proof includes the local energy-to-image estimate and double counts products across subsets.
+## 1. Complete published theorem
 
-The hypotheses about a cover are inputs to this combinatorial lemma. No claim is made here that every set admits such a cover with small parameters. The arithmetic construction, the subspace theorem, and the final asymptotic estimates have **not** been checked by Lean.
+The direct Alpöge–anonymous proof of Erdős–Szemerédi was checked by [Sutherland's December 16 independent audit](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html). Its verified target is `ErdosSzemerediProof.theoremProved : ErdosSzemeredi.Statement`. It includes a many-fold bound over number fields. No additional conjectural hypothesis is needed to deduce the integer case.
 
-## Reproduce
+The local files [ComparatorSignature.lean](ComparatorSignature.lean), [DirectIntegerBridge.lean](DirectIntegerBridge.lean) and [ComparatorSignatureBridge.lean](ComparatorSignatureBridge.lean) check the exact published statement's interface and its specialization to two-fold sums/products and all positive real exponents. The signature file contains only definitions, not an asserted proof. These three files use Lean v4.19.0; they do not import the large external v4.34.1 solution. The externally audited theorem and the checked implication are distinct artifacts.
 
-From this directory with Elan installed, run
+The [certificate replay script](replay-erdos-szemeredi.sh) downloads the byte-pinned export, checks SHA-256, and replays the proof with nanoda, allowing only Lean's three standard axioms. The export is approximately 2.94 GB uncompressed.
 
-```sh
-lake update
-lake exe cache get Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Data.Finset.Prod
-lake env lean GraphCS.lean
-lake env lean Counting.lean
+```bash
+bash replay-erdos-szemeredi.sh
 ```
 
-The development check used the official Linux Lean 4.19.0 binary, Mathlib v4.19.0, its locked dependencies and prebuilt module cache. Lean was invoked directly with those module directories on LEAN_PATH. The Lake commands above are the equivalent project workflow. The log records the direct checks. Both files include an axiom audit.
+See [the evidence record](../proofs/dot-round-12-alpoge-verified.md) for source provenance and the independent checker logs.
 
-## Vector energy
+## 2. Qiu formalization
 
-Two further verified results are [signed_flow](Flow.md) and [vector_energy_bound](VectorEnergy.md). See the latter for the commands to check both additional modules. The vector theorem bounds all additive quadruples of any finite set of signed exponent vectors. Its divisor weights are slightly larger than those in the handwritten proof.
+The following modules contain actual Lean proofs of selected parts of Qiu's [December 15 manuscript](https://doi.org/10.5281/zenodo.25202122), not a full kernel-checked derivation of the manuscript's Theorem 1.1.
 
+| Module | Scope |
+|---|---|
+| [QiuESReal.lean](QiuESReal.lean), [QiuESQuantifiers.lean](QiuESQuantifiers.lean) | Exact real-exponent conclusion; distinct supports and final finite-size adjustment, conditional on the large-set bound. |
+| [QiuWalk.lean](QiuWalk.lean), [QiuPairKernel.lean](QiuPairKernel.lean), [QiuWalkScales.lean](QiuWalkScales.lean), [QiuWalkToES.lean](QiuWalkToES.lean) | Resampling transition kernels, endpoint reconstruction, probability comparison, and the final implication from an explicit missing `WalkExtraction` premise. |
+| [QiuFixedDifference.lean](QiuFixedDifference.lean), [QiuRationalDifference.lean](QiuRationalDifference.lean) | Two-color path pruning, nondegenerate arithmetic records, and full Estimate II conditional on the explicit `MonomialCap` bound. |
+| [QiuAdaptiveSampling.lean](QiuAdaptiveSampling.lean), [QiuSignedSumCount.lean](QiuSignedSumCount.lean), [QiuEstimateIRefinement.lean](QiuEstimateIRefinement.lean) | Conditioning, signed-sum counting, low-fiber comparison, exceptional-edge counting and adaptive residue refinement. The full sampling-table construction and Estimate I remain incomplete. |
+| [QiuBinaryEntropy.lean](QiuBinaryEntropy.lean), [QiuEntropyKernels.lean](QiuEntropyKernels.lean), [QiuRecordEntropy.lean](QiuRecordEntropy.lean), [QiuEndpointInformation.lean](QiuEndpointInformation.lean), [QiuSmoothingCounts.lean](QiuSmoothingCounts.lean), [QiuSmoothingPacking.lean](QiuSmoothingPacking.lean) | Full rare-atom binary entropy lemma 6.2, finite-law accounting, endpoint information, and packing. The full smoothing and multiplicative entropy theorems remain incomplete. |
+| [QiuAlternant.lean](QiuAlternant.lean), [QiuGeometricArithmetic.lean](QiuGeometricArithmetic.lean), [QiuSpecialization.lean](QiuSpecialization.lean) | Laurent determinant nonvanishing, local divisibility, algebraic height-inequality arithmetic, and polynomial specialization for uniform finite samples. The geometric Vojta applications still need formalization. |
 
-`lean formal/ResiduePeelingChecks.lean` checks three algebraic statements: the shifted-product congruence, the second-order term when multiplying two digits, and injectivity of the four singleton residue signatures. It does not formalize the graph entropy or affine cube theorems. Tested with Lean 4.19.0; only `propext` and `Quot.sound` are reported.
+The round's whole-local-theorem axiom audit checked 23 Lean files (406 local theorem/axiom declarations, including internal helper theorems) against the standard allowlist. It rejects a hidden additional axiom and rejects `sorryAx`; it does not claim that explicit theorem parameters have been discharged.
 
+## 3. Reproduce the local checks
 
-Run `lean formal/MixedPrefixChecks.lean` to verify scaled-unit prefix correspondence used by the joint valuation code. Tested with Lean 4.19.0; only `propext` is reported. The entropy proof is not formalized.
+Use the pinned [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). With Elan installed:
+
+```bash
+cd formal
+lake update
+lake exe cache get
+python3 check-qiu.py
+```
+
+On an already provisioned matching Mathlib workspace, `python3 check-qiu.py --mathlib /path/to/mathlib` reuses its cache. The script runs the ordinary Lean compiler, builds dependent modules in a temporary directory, examines every local theorem/axiom dependency, and fails on `sorryAx` or any axiom outside `propext`, `Classical.choice`, and `Quot.sound`.
+
+The earlier helper modules are separate:
+- `GraphCS.lean` and `Counting.lean`: finite combinatorial inequalities and conditional energy covers.
+- `Flow.lean` and `VectorEnergy.lean`: [signed flow](Flow.md) and [vector energy](VectorEnergy.md).
+- `ResearchChecks.lean`, `ValuationTransferChecks.lean`, `ResiduePeelingChecks.lean`, and `MixedPrefixChecks.lean`: elementary arithmetic and congruence identities.
+
+They do not themselves prove the full conjecture.
