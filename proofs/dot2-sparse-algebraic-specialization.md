@@ -321,3 +321,49 @@ of bounded vertical degree. These bounds handle one shift
 coordinate directly if many actual shifts lie in the stated
 input chart (take one physical edge per shift). They do not
 force such a chart for arbitrary configurations.
+
+## Keep quotient and within-class decay simultaneously
+
+The signed sparse rational quotient argument in fact bounds
+collisions of the **quotient labels** in Q_>0/L at the same
+rate. Introduce a variable w∈L for the product ratio and
+expand ∏f_left=w∏f_right. The ESS tuple rank increases by
+rk L, and w is only a monomial so all nonunit factors must
+still cancel in other slots. Shared basis values determine
+the output cosets exactly as before: the integral torus
+characters lift to ambient characters and the new witness
+coordinate w also has ratios in L. The actual tuple
+(including w) is determined since w is unique once the
+representatives are chosen. Thus on K distinct output cosets
+the order-m quotient law has energy
+exp(O(1+r+rk L))K^(−m).
+
+For M rich Slopes directions after dyadic grouping, choose
+K classes of comparable size T with KT≥M/O(log M).
+Within one class the additive difference-tree and tensor
+argument above supplies a law on actual points with
+order-m additive energy ≤N^(o(1))T^(−m/2), uniformly.
+Use one iid law: draw a uniform class then its actual point
+law. A genuinely colliding class tuple must be balanced in
+the quotient (probability ≤N^(o(1))K^(−m)). Conditional on
+a class tuple, ignore the slope-product condition and bound
+additive balance by N^(o(1))T^(−m/2) using Fourier Hölder
+on the additive pair. Thus E_m≤N^(o(1))M^(−m/2), proving
+the Slopes threshold already for β>4ρ in such a chart.
+No extraction from unrestricted failure follows.
+
+In the sparse implicit binary product proof one can similarly
+replace equality by product ratio in any group Δ of small
+rank, using a witness w∈Δ in the determinant. The log
+derivative of its monomial is constant, so the argument
+forcing repeated directions among the x-characters is
+unchanged (take one extra derivative if needed). Count by
+the dimension of the projection of the stratum to x's only;
+the witness is uniquely determined by the actual y tuple.
+The bound costs exp(O(1+r+rk Δ)). It thus tolerates arbitrary
+multipliers from one low-rank covering-factor coset on the
+chosen endpoint side of a Shifts row, for sufficiently many
+distinct raw values from the implicit chart. The horizontal
+and vertical cases are trivial or outside this assertion;
+the nonvertical torus-coset case in Slopes instead reduces
+to a low-rank slope coset.
