@@ -41,3 +41,33 @@ Write K(q)=sum_(five factors E)(D(E)-2). The five-character isogeny for the smoo
         2 sum_(P in AA) sum_((q,d) in list(P)) C^(1+K(q)),
 ```
 since P and each ratio d/W determine W and hence the positive sum and unordered operands. The analogous bound holds indexing menus by actual sums instead. For individual witness entries the smaller of the Astra raw bad-prime bound and this explicit nullity bound may be used. No assertion about a universal small K(q), or a sufficient condition for global solubility, follows from the local calculation.
+
+
+## The cross-prime matrix has three geometric colors
+
+At good-after-scaling primes all parity variables vanish. Treat the two global squareclasses' signs/2 exponents (four bits) and both parity generators at every odd-h prime as boundary data. At each even-h pair prime p the isolated root slot i(p) is a color in {1,2,3}; the other two parity coordinates both equal t_p, the isolated parity being zero. If gamma=-1 and n is even, t_p=0 and this variable is discarded. On all remaining (active) pair primes form the square binary matrix M with entries
+```
+ M[p,q]=ell_p(q) if p!=q and i(p)!=i(q), zero if p!=q and i(p)=i(q);
+ M[p,p]=1 if gamma=-1 (then n is odd), zero otherwise.
+```
+Here ell is the binary Legendre character. The local unit character of the isolated slot at p, after the boundary data are given, has exactly the indicated off-diagonal coefficients: at q the isolated slot has parity zero when the colors match and parity t_q otherwise. The pair-prime image formulas give precisely the inhomogeneous system with matrix M. Ignoring extra odd-h unit constraints only enlarges the answer. Thus, writing b for the number of odd-h primes,
+```
+                         D(E) <= 4 + 2b + nullity(M).
+```
+In particular nullity(M) is at most the directed zero-forcing number of its off-diagonal nonzero pattern: a known row vertex with only one unknown outgoing neighbor determines that neighbor. The graph can be directed when two primes are 3 modulo 4. Same-color off-diagonal entries are ALWAYS zero, whatever their quadratic characters. This is a more explicit interpretive criterion, not a smaller number than the full global matrix in general.
+
+## Saturation obstruction for repeated collisions of one shape pair
+
+Suppose r distinct odd primes each reduce z1,z2 to the same nonzero residue z, with 0,z,z3,z4 pairwise distinct and n=v_p(z1-z2) odd. Only the two triples containing 1,2 and the quadruple have pair-only reduction at such p. In our displayed models (scaling by denominator factors that are units here), the characters gamma for these three factors, in that order, are
+```
+ chi_p(z(z-z3)), chi_p(z(z-z4)), chi_p((z-z3)(z-z4)).
+```
+For the last formula choose k=4 in the quadruple model: e1-e3=-z4 r2 (z1-z3). The third character is the product of the first two, so at least one of the three is positive.
+
+Assign each p to any such positive quotient and write r_E for the counts. In a given quotient, permit arbitrary parity t_p at its assigned primes, zero global signs, 2-exponents and all other parities. The prescribed parities define actual global *squareclass vectors*, not necessarily points. Every one of the r local constraints is satisfied: all r have the same isolated slot on this quotient, so that slot's squareclass for these vectors is globally trivial, and only assigned (gamma positive) primes have potentially nonzero parity t_p. Each additional odd prime of bad reduction may cut dimension by at most two, by the local image dimension. Good primes are automatic for these globally supported vectors. Thus for models whose root differences have at most m other odd prime divisors, the sum of D(E) across these three quotients is >=r-6m. This limits the rank CERTIFICATE only: actual rational ranks can be much lower.
+
+There are genuine four-witness shapes realizing this obstruction for arbitrarily large r and absolute m. Set z1=3,z3=8,z4=15 and z2=k^2-1 with k>4. Primitive normalization does not change this list. Choose any r large primes outside the fixed differences and coefficients and require k=2+p mod p^2 at each: v_p(z2-z1)=1 and the other residues are distinct. To bound all the remaining odd primes of the discriminant, apply the same [lower-bound sieve argument](integer-round-15-common-forcing-graph.md) in this progression to
+```
+              product_(u=1,...,4) (k^2-u^2).
+```
+Omit the finitely many primes <=8 and the forced primes. Every other prime has at most eight roots with no fixed divisor; the dimension-eight sieve has squarefree remainder at most 8^omega(d). For each fixed CRT modulus and large sieve interval J, the remaining primes can all be made >=J^epsilon for absolute epsilon>0. The polynomial value is <=O(J^16) once J exceeds the progression modulus; there are thus O(1) remaining distinct prime factors. In the displayed models root-difference prime divisors are contained in those of 2 product |z_i| product |z_i-z_j|: for the quadruple, taking H=z4 suffices to clear denominators (differences before scaling are -z4 r_k (z_i-z_j) with the appropriate remaining index k). The uncontrolled prime count m is therefore absolute. Finally these are not empty catalogue shapes: 1+z_i are the integer squares 4,k^2,9,16. Take an integer s>k+1 and include both (s+u)/2 and (s-u)/2 for u=1,2,3,4,k; then actual positive pairs on the SAME sum have all the required square discriminants. A common doubling makes all operands integral, also scaling discriminants and the witness step accordingly. No simultaneous sum/product deficits, or large actual catalogue, are claimed in this example.
