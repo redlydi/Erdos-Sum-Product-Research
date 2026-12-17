@@ -46,3 +46,15 @@ In fact **three pairs suffice in the positive rational model**. In the coordinat
 For example the third representative is \(- (a+1)X/(aX-1)\) and the fourth is \((1-aP)X/(P(aX-1))\); the remaining representative of each pair is obtained by the deck swap. The second pair is negative, the third positive only when \(Y<\min(X,Z)\), and the fourth positive only when \(Y>\max(X,Z)\). Thus at any physical solution at most two different pairs are positive; duplicate fiber choices do not increase the count. Three distinct positive pairs with a common physical middle cannot all agree identically in a flat profile. The contradiction gives the four-root upper bound on the number of physical realizations, with no numerical-height or center-degree loss. This condition is not known to be forced by scalar failure.
 
 Why shared middles matter: on the additive comparison parabola \(g(x)=(x,x^2)\), private middle elimination yields the same Möbius family after a birational change of the two output parameters. The additive outputs \(s=x-y+z,\ t=x^2-y^2+z^2\) give \(z=(s x-(t+s^2)/2)/(x-s)\), agreeing with the displayed Shifts map for \(s=P/(Q-P), t=2s(Q-1)-s^2\) on the open chart. Shared middles impose sums \(G_i+G_j-s\) there instead of products \(G_iG_j/P\). Thus a black-box argument using only the private-middle projective maps would discard the needed arithmetic. The parabola is not a physical Shifts counterexample.
+
+## Two shared pairs can still have infinitely many positive realizations
+
+In a chain of five outer slots \((Z,X,U,G,G')\) use the four middles \((Y,L_1,L_2,Y)\), reusing the first middle at the last link. For a rational \(t\) near \(201/100\) put
+\[
+ X=t,\quad Z=(11t-1)/(9t-11),\quad U=61/27-t,\quad
+ G=28t/(27t-33),\quad G'=28Z/(27Z-33),\quad
+ Y=5XZ/3,\quad L_1=27XU/88,\quad L_2=135UG/224.
+\]
+Substitution along the four links gives the constant \((P,Q)\)-pairs
+\((3/5,12/11),(88/27,88/27),(224/135,88/27),(7/15,11/12)\).
+At \(t=201/100\) all eight raw coordinates and their translates by 1 are positive and pairwise distinct; Wolfram checked the exact outputs and all 16 distinctions at that rational parameter. All eight functions are nonconstant, so from an open neighborhood infinitely many rational parameters supply arbitrarily many such realizations in a common physical row, avoiding equality with any previously used raw endpoint by discarding finitely many parameters per step. One pair of centers suffices. This proves the three-pair threshold is sharp for this certificate. Finally for any valid linked system with three uses by different outer pairs of one shared middle, the \(\le4\) reconstruction bound implies an open profile collision probability \(\le4p^d\), where \(d\) is the number of distinct independent physical slots (one for a reused middle) and their maximal atoms are at most \(p\). This is a joint output estimate, not the original scalar test.
