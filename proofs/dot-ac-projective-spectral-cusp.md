@@ -57,3 +57,45 @@ a positive orbit, and each has at most two positive fixed points.
 Counting from this fact alone gives only n²≤|S||P| in the
 large-moment limit, not the conjectured nearly quadratic
 maximum.
+
+## Almost all positive A-cycles have a unique lift
+
+There is a power saving for the number of words with two lifts
+in a finite positive integer A, although this is not an upper
+bound on the number of admissible words. For k≥2 write a cycle as
+x_i→y_i=p_i/x_i→x_(i+1)=s_i−y_i, with all x_i,y_i in A and
+cyclic indices. An ordered word records (p_i,s_i) for every slot.
+There are n^(2k) cycles and at most two positive lifts per word.
+
+Let J be the finite incidence matrix with rows d>0, columns t>0,
+and J_(d,t)=1 precisely if dt and d(t+1) are both in A.
+If a word has two distinct lifts, label the upper and lower
+x-values x_i,u_i (the order is consistent under strictly
+increasing positive orbit maps), and put d_i=x_i−u_i, t_i=u_i/d_i.
+Equality of the two s_i and p_i forces the partner values to
+be d_(i+1)t_i and d_(i+1)(t_i+1). Conversely a cyclic sequence
+of alternating d_i,t_i in this matrix (both d_i,d_(i+1) incident
+to t_i) reconstructs two distinct positive lifts of a single
+word, using the same displayed equations. Thus the exact number
+of double-lift words is tr((JJ^T)^k), and the number of distinct
+words is n^(2k)−tr((JJ^T)^k).
+
+For u>0 put D_u={a∈A:ua∈A}. The entry (JJ^T)_(d,ud) is the
+number of ordered pairs in D_u with difference d>0. Therefore
+  tr((JJ^T)^2) ≤ ∑_u E^+(D_u),
+where only ratios arising from A/A can contribute. By
+[Shakan's energy decomposition, Theorem 1.11](https://arxiv.org/abs/1803.04637),
+partition A=B⊔C with E^+(B)≤n^(3−7/26+o(1)) and
+E^×(C,A)≤n^(3−1/4+o(1)). For L_u=|D_u∩B| the first
+energy is bounded by min(L_u³,E^+(B))≤L_u E^+(B)^(2/3).
+Since ∑L_u≤n², its sum is ≤n^(4−7/39+o(1)).
+For C use E^+(D_u∩C)≤|D_u∩C|³ and
+∑|D_u∩C|³≤ n E^×(C,A)≤n^(4−1/4+o(1)).
+Combine by the triangle inequality for the fourth Fourier norm,
+or (a+b)^4≤8(a^4+b^4). Hence the trace at k=2 is
+≤n^(4−7/39+o(1)). For the positive semidefinite matrix JJ^T,
+the ℓ^k norm of its spectrum is at most its ℓ² norm. This gives
+  tr((JJ^T)^k) ≤ n^((2−7/78)k+o_k(1)).
+Almost all positive A-cycles therefore decode to different words.
+This controls duplicate lifts only; it does not bound how many
+words from (AA)×(A+A) can have even one lift.
