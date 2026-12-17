@@ -9,6 +9,8 @@
 - [Shifts local trace witnesses](dot-ac-shifts-local-witness-trace.md): walk reversal replaces global tag rarity by rarity within each center. Sufficient tags have not been derived in arbitrary rows.
 - [A dense all-prime power-modulus obstruction](dot-ac-shifts-all-prime-power-obstruction.md): for every predetermined power modulus (or a finite list), some true Shifts inputs erase it simultaneously at every prime and under every law, yet satisfy the original unprojected (AC). Here the allowed center exponent grows with the modulus.
 
+- [Finite complete-graph collision-profile threshold](dot-ac-finite-collision-profile-mass.md): cutting the smoothing lift down to heavy atoms yields an explicit finite mass of estimates sufficient to rule out integer sum–product counterexamples at any specified δ. No sufficient arithmetic mass is known from these results.
+
 **Full (AC) is still open.** No proof of the complete Erdős–Szemerédi conjecture follows.
 
 ## Previous checked pass: six internal Astra 6.2 Ultra agents
