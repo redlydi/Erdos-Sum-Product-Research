@@ -1,59 +1,85 @@
-# Erdos-Sum-Product-Research
+# Erdős–Szemerédi Sum–Product Research
 
-Research on the Erdős–Szemerédi sum-product conjecture: proofs, computational experiments, additive and multiplicative energy, and Lean 4 formalization.
+Research on the integer sum–product problem, rational affine collisions, additive and multiplicative energy, and formal verification in Lean 4.
 
-**OPEN** для произвольных конечных множеств положительных целых. Здесь нет утверждения о решении общей задачи или о новом общем рекорде.
+## Research question
 
-[Отчёт за 17 декабря 2026](reports/checkpoint.md) · [Литература и сравнение](literature/status.md) · [Воспроизведение вычислений](experiments/README.md) · [Lean 4](formal/README.md)
+For every finite nonempty set $A\subset\mathbb Z_{>0}$ and every $\varepsilon>0$, the Erdős–Szemerédi conjecture asks for a constant $c_\varepsilon>0$, independent of $A$, such that
 
-## Продолжение от `d5489fd`: проверка конгруэнтного ядра
+$$
+\max\{|A+A|,\ |AA|\}\ge c_\varepsilon |A|^{2-\varepsilon}.
+$$
 
-- [Взаимный подъём вычетов](proofs/congruence-lifts.md): произведение ограничивает вычет суммы, а сумма по квадрату модуля вместе с произведением восстанавливает локальные пары вычетов. Даны совместные оценки для разбиений и составных проб.
-- [Сохранение вычетов в разложениях](proofs/cross-fiber-congruence-retention.md): в ядре с единичным остатком гипотетического контрпримера почти у каждой пары остаётся полиномиально много разложений, совпадающих после любой заранее выбранной коллекции дешёвых проб; разности примитивных числителей и знаменателей делятся на общий модуль.
-- [Препятствие для всех модулей](proofs/all-moduli-residue-obstruction.md): аддитивные кубы проходят условие ядра одновременно для всех составных модулей и почти полных классов, но имеют максимальное число произведений. [Обратный тест для единичных классов мультипликативных кубов](proofs/composite-probes-for-cubes.md) и [восстановление общего носителя](proofs/cube-common-support-tail.md) не распространяются на произвольные множества.
-- [Конечные точные проверки подъёма](experiments/congruence-core-checks.js). Общая гипотеза не доказана: сохранённые конгруэнции не дают верхней оценки на высоту примитивных отношений.
+Here $A+A=\{a+b:a,b\in A\}$ and $AA=\{ab:a,b\in A\}$. This project investigates unrestricted integer sets, as well as structural mechanisms that might yield independent, simpler proofs.
 
-## Атака на общий случай от `4c02a12`
+## Current status
 
-- [Совместное восстановление простых показателей](proofs/mixed-prime-inverse.md): стоимость для $r$ выбранных простых теперь $O_\delta(r\log(2+(\log n)/r))$. Следствие: показатель $2-o(1)$ при среднем $\omega=o(\log n)$, без прежнего знаменателя $\log\log n$. Гипотетический контрпример должен иметь $\Omega_\delta(\log n)$ сбалансированных простых даже после плотного извлечения.
-- [Конгруэнтное ядро](proofs/congruence-core-of-counterexamples.md) ограничивает условную информацию каждой пробы по величине потери мощности. [Сбалансированное ядро](proofs/balanced-multiplicative-core.md), [неприводимые классы](proofs/irreducible-product-partition.md) и [чередующиеся переходы](proofs/crossed-sum-product-walks.md) фиксируют дополнительную вынужденную структуру.
-- [Рассеяние разложений по показателям](proofs/hamming-spread-product-fibers.md), [энергия коротких отношений](proofs/positive-kernel-short-energy.md), [ограничение на адаптивные предсказатели](proofs/capped-kernel-popular-products.md). [Совпадающие локальные данные](proofs/local-shadow-obstruction.md) и [резкость ориентационного кода](proofs/support-orientation-sharpness.md) исключают несколько прямолинейных вариантов доказательства, не опровергая гипотезу.
-- [Точные проверки](experiments/full-attack-checks.py) и [вспомогательная лемма Lean](formal/MixedPrefixChecks.lean). Общая гипотеза не доказана: неизвестно, как исключить далёкие неоднозначные разложения в вынужденном конгруэнтном ядре.
+**A full external Lean-certified proof of the integer conjecture exists.** The December 2026 proof by Levent Alpöge and an anonymous collaborator includes a stronger number-field and many-fold theorem. [Andrew Sutherland's independent verification](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html) reports that the exact formal target `ErdosSzemerediProof.theoremProved` passed the Lean kernel, comparator, and independent kernel checks with only `propext`, `Classical.choice` and `Quot.sound`.
 
-## Продолжение от `928dbe7`
+The specialization to two-fold sums and products over $\mathbb Q$ gives the integer result. This repository formally checks the specialization against the published statement's definitions. It also documents a separate route through the rational-point truncated Vojta inequality and Xihe Qiu's [Theorem 1.1](https://doi.org/10.5281/zenodo.25202122), whose premise is supplied by the [independently checked Vojta theorem](https://math.mit.edu/~drew/vojta/).
 
-- **Разреженные графы пар.** [Графовая обратная теорема](proofs/graph-valuation-inverse.md) связывает малый образ сумм с восстановлением сомножителей по рёбрам, даже если наборы аддитивных и мультипликативных рёбер различны. [Популярные пары](proofs/popular-pair-graphs.md): одновременно большие кратности суммы и произведения редки при малом числе простых делителей; дана также оценка аддитивной энергии через максимум энтропии цифры.
-- **Детерминированные классы.** [Аффинные образующие](proofs/affine-generator-boxes.md) дают положительную долю квадратичного роста для бинарных кубов со смещениями в интервале длины $O(r)$ и достаточно большим сдвигом. [Многопростое восстановление](proofs/multiprime-peeling.md) даёт другой критерий и явное препятствие для него. [Упорядоченные классы вычетов](proofs/ordered-residue-fibers.md) одновременно оценивают суммы, разности и сдвинутые произведения.
-- **Резкость и проверки.** [Примеры с малой суммой](proofs/valuation-inverse-sharpness.md) действительно требуют порядка $k\log\log n$ бит для совместного восстановления показателей в разреженном режиме. [Воспроизводимые точные проверки](experiments/graph-residue-checks.py) и [три вспомогательные леммы Lean](formal/ResiduePeelingChecks.lean) не заменяют проверки полных теорем.
+**Attribution and verification boundaries:** the external full proof is not an original discovery of this project. Our independent arithmetic routes remain incomplete. The Qiu proof has been formalized in substantial parts, not yet as one complete Lean theorem. The project makes no claim of peer review or scientific priority for its own results.
 
-## Продолжение от d780e5fd
+| Result | Status | Reference |
+|---|---|---|
+| Full integer Erdős–Szemerédi | External, kernel-certified | [Source, audit, and specialization](proofs/dot-round-12-alpoge-verified.md) |
+| Full integer bound via Qiu–Vojta | Literature-dependent deduction | [Proof by specialization](proofs/dot-ac-round-11-integer-es-from-vojta.md) |
+| Full rational Affine Collision Conjecture (AC) via Qiu–Vojta | Literature-dependent deduction | [Both original configurations](proofs/dot-ac-round-8-full-ac-height-chain.md) |
+| Independent rational AC and direct integer approaches | Partial results | [Round XI](proofs/dot-ac-round-11-status.md) |
+| Formalized parts of Qiu's proof | Kernel-checked local theorems; remaining hypotheses explicit | [Lean modules and scope](formal/README.md) |
 
-- **Более общая обратная теорема.** [Ошибки предсказания условных простых показателей](proofs/valuation-innovations.md) заменяют число простых делителей в энтропийной оценке. Получены [адаптивные запросы](proofs/adaptive-valuation-queries.md), [аффинный перенос](proofs/affine-valuation-transfer.md) и [асимметричная оценка для разных множеств](proofs/asymmetric-valuation-inverse.md).
-- **Решётки.** [Объединения локальных аффинных моделей](proofs/valuation-templates.md) допускают произвольные ошибки в малом числе координат. [Энтропийная оценка для плотных подмножеств прогрессий](proofs/dense-multiplier-blocks.md) дополнена препятствием, показывающим резкость логарифмического порога для сумм.
-- **Кубы.** [Случайные подкубы](proofs/random-subcubes.md) из достаточно больших попарно взаимно простых пулов имеют почти максимальные суммы и разности и асимптотически минимальную примитивную энергию. Это утверждение по вероятности, не улучшение гарантированного показателя для каждого куба. Получены также высшие энергии, точная уникальность в полиномиальных пулах и детерминированный критерий по классам вычетов.
-- **Проверки.** [Lean](formal/ValuationTransferChecks.lean) проверяет пять вспомогательных алгебраических утверждений; не полные теоремы. Код: [аффинные сдвиги](experiments/affine-valuation.py), [случайные кубы](experiments/random-subcubes.py), [точные потери извлечения](experiments/extraction-obstruction.py). [Препятствия для извлечения низкого ранга](proofs/extraction-obstructions.md) не являются контрпримерами к общей гипотезе.
+## Independent research results
 
-## Продолжение от контрольной точки `11d6702`
+The following are selected results developed in this repository. Their precise hypotheses and proof status are recorded in the corresponding notes.
 
-- **Главный новый результат: числа с немногими простыми делителями.** [Доказан показатель $2-o(1)$](proofs/few-prime-factors.md) при среднем числе различных простых делителей $o(\log n/\log\log n)$, без общего ограничения на их размеры, показатели или число. Для ограниченного числа делителей даны также рациональное и многократное обобщения. Новая оценка опирается на восстановление простых показателей сомножителей по произведению при малом множестве сумм. Это не доказательство общей гипотезы.
+- **Prime-valuation methods.** [Few-prime-factor estimates](proofs/few-prime-factors.md), [mixed-prime inverse theorem](proofs/mixed-prime-inverse.md), [robust block decoding](proofs/integer-robust-prime-blocks.md), and [light-trie rank theorem](proofs/integer-round-11-light-trie-rank.md). A hypothetical simultaneous deficit forces typical product fibers to escape all sufficiently low-dimensional affine valuation flats, without a bound on ambient prime support.
+- **Rational affine collision methods.** [Finite-size collision profile](proofs/dot-ac-round-10-finite-size-area.md), [large-moment tail](proofs/dot-ac-round-11-universal-large-moment-tail.md), [concurrent Slopes secants](proofs/dot-ac-round-11-disjoint-prefix-secants.md), and [local Shifts trace](proofs/dot-ac-round-11-shifts-local-trace.md). These sharpen the reduction and identify obstructions to independent proofs.
+- **Direct arithmetic and geometry.** [Projective chart rigidity](proofs/integer-round-11-projective-chart-rigidity.md), [additive normalization](proofs/integer-round-11-projective-additive-normalization.md), and [adaptive chart escape](proofs/integer-round-10-adaptive-chart-escape.md). These give quantitative restrictions on true product-fiber configurations.
+- **Special classes.** [Multiplicative cubes](proofs/boxes-code-barrier.md), [deterministic affine generators](proofs/affine-generator-boxes.md), [multiplicative lattices](proofs/lattice.md), and [random subcubes](proofs/random-subcubes.md). The scope of each result is explicitly stated.
+- **Counterexamples and method barriers.** [All-moduli obstruction](proofs/all-moduli-residue-obstruction.md), [local-shadow obstruction](proofs/local-shadow-obstruction.md), and [large-moment physical examples](proofs/dot-ac-round-11-universal-large-moment-tail.md). These refute intermediate strategies, not the integer conjecture.
 
-- **Бинарные кубы.** [Доказана равномерная оценка 1.97469495](proofs/boxes-code-barrier.md) для сумм и разностей кубов с попарно взаимно простыми генераторами. Это улучшает 1.97272 в предыдущей ревизии. Для конкретного метода сферических кодов с усреднённым баллом доказан потолок ниже 1.974695, даже при коррелированных словах в описанной модели. [Точный численный сертификат](experiments/cube-code-dual.py).
-- **Длинные множительные прогрессии.** [Энтропийная теорема](proofs/entropy-multipliers.md): для $A=B\{1,q,\ldots,q^{d-1}\}$ с произвольным конечным рациональным $B$, без ограничений на высоты, ранг или перекрытия, $d/\log |A|\to\infty$ даёт $|A\pm A|\ge |A|^{2-o(1)}$; при $d\ge |A|^\varepsilon$ получена положительная квадратичная доля. [Точные проверки разбиения](experiments/entropy-blocks.py).
-- **Решётки и их обобщения.** [Многоуровневый контроль коллизий](proofs/multiscale.md) зависит от локальных рангов и конечного масштаба, а не от общего ранга и промежуточных высот. [Отдельный критерий](proofs/height-doubling.md) использует удвоение в метрике высот, без единого покрытия направлений.
-- **Примитивная энергия.** [Точный p-адический критерий Сидона](proofs/padic-sidon.md), [оценка энергии через префиксные коды и новый критерий по классам вычетов](proofs/padic-energy.md). [Вычисления](experiments/padic-cubes.py) включают первые 14 простых и проверку семейств по КТО; общий примитивный предел не доказан. [Lean 4](formal/ResearchChecks.lean) проверяет две алгебраические леммы, а не асимптотические теоремы.
+## Formal verification and reproducibility
 
-Полученные оценки относятся к указанным классам, а не к произвольным конечным наборам положительных целых. Научный приоритет и рецензирование не заявляются.
+Two distinct verification tracks are maintained:
 
-## Два основных результата
+1. **External complete certificate.** The published full proof can be replayed with the SHA-pinned export and a strict Lean-proof checker:
 
-- **[Неоднозначные суммы](proofs/collisions.md).** Пусть $A\subset u\Gamma\{z:h(z)\le L\}$ в положительных рациональных числах. Здесь $h$ — логарифмическая высота, $r$ — ранг группы $\Gamma$, $n=|A|$. При $r=o(\log n)$ и $L=o(\log n\log\log n)$ получен показатель $2-o(1)$ без предположений о плотности и форме множества. При $|AA|\le n^{2-\delta}$ для каждого фиксированного $k\ge2$ лишь $n^{k-\delta+o(1)}$ упорядоченных кортежей могут иметь сумму, представимую другим мультимножеством слагаемых. См. также [зависимость от степени поля](proofs/fields.md) и [точность потери по высоте](proofs/sharpness.md).
-- **[Точный порядок ошибки для решёток](proofs/lattice.md).** При $A=PG$ в фиксированном числовом поле, $h(p/p')=O(\log Y)$ для ненулевых коэффициентов, $G$ в группе фиксированного ранга $\rho$ и $|G|\gg Y^\rho$ доказано $|kA|/n^k=1/k!+O((\log Y/Y)^\rho)$. Есть соответствующая нижняя оценка ошибки на положительных целых. См. сравнение с теоремой 3.1 Lemley–Chew в доказательстве.
+   ```bash
+   bash formal/replay-erdos-szemeredi.sh
+   ```
 
-## Другие результаты
+   The uncompressed proof export is approximately 2.94 GB. See [the certificate record](proofs/dot-round-12-alpoge-verified.md) for the audited source, target theorem and verification boundaries.
 
-- [Элементарное разделение через НОД и НОК](proofs/arithmetic.md) даёт второй путь к специальному случаю показателя $2-o(1)$.
-- [Энергия дробей](proofs/energy.md) учитывает число различных простых делителей каждого знаменателя.
-- [Мультипликативные кубы](proofs/boxes.md) и [усиление](proofs/boxes-strong.md) дают показатель $1.97272$ для сумм и разностей, в частности для всех делителей квадратсвободного числа.
-- [Гипотеза о взаимно простых парах](conjectures/primitive.md) выделяет конкретную оставшуюся задачу для кубов.
+2. **Local Lean development.** The formal modules use Lean v4.19.0 and Mathlib v4.19.0. They include the exact real-$\varepsilon$ statement, the external statement specialization, finite path and resampling estimates, the rare-atom entropy inequality, determinant identities, and substantial components of Qiu's Estimates I and II.
 
-Статус **PROVEN** означает наличие математического доказательства в репозитории. Формально проверенные утверждения перечислены отдельно. Рецензирования и подтверждения приоритета нет. Все пути указаны относительно этой ветки.
+   ```bash
+   cd formal
+   lake update
+   lake exe cache get
+   python3 check-qiu.py
+   ```
+
+   The audit runs the Lean compiler and checks the dependency axioms of every local theorem. Conditional statements are checked as implications; their premises are not silently assumed. See [formal/README.md](formal/README.md) for details.
+
+Reproducible computational experiments are in [experiments/](experiments/README.md). Finite computations are not substitutes for general mathematical or kernel-checked proofs.
+
+## Repository organization
+
+| Directory | Contents |
+|---|---|
+| [proofs/](proofs/) | Mathematical arguments, reductions, necessary conditions, and counterexamples |
+| [formal/](formal/) | Lean source, verification scripts, and formalization scope |
+| [experiments/](experiments/) | Reproducible numerical and exact finite computations |
+| [literature/](literature/) | References and historical literature comparisons |
+| [reports/](reports/) | Earlier research checkpoints |
+
+Research notes use **PROVEN**, **CONDITIONAL**, **REFUTED**, and **OPEN** to distinguish mathematical claims. Formal verification is separately documented. Historic checkpoint notes describe the state of knowledge at the time of writing and are not the current project status.
+
+## References
+
+- P. Erdős and E. Szemerédi, *On sums and products of integers*, 1983.
+- X. Qiu, [*The integer sum–product conjecture from the truncated Vojta inequality*](https://doi.org/10.5281/zenodo.25202122), 15 December 2026.
+- OpenAI, [*Vojta's conjecture and strong Bombieri–Lang*](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026).
+- L. Alpöge and anonymous collaborator, [formal proof release and independent audit](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html), December 2026.
+
+**Development branch:** `research/sum-product-investigation`. No merges to `main` are made as part of this research.
