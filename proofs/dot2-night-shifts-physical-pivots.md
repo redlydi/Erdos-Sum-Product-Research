@@ -35,3 +35,23 @@ For the uniform full law each raw shape \(x/h\) has mass at most \(1/T\), since 
 Relative to a failing uniform collision probability this is at most \(\binom{2m}{2}N^{2\rho}/T\) by Hölder. Thus all raw four-slot identities based on equality of the two shape multisets (possibly at different shifts and with different centers) may be removed simultaneously with negligible relative loss. The remaining nonidentity four-slot traces and unbounded center interactions are not controlled by this deletion.
 
 The opposite-sign pivot, shape deletion and cyclic rank analogue were independently checked. No implication of full AC is claimed.
+
+## Arithmetic-progression centers: an arithmetic improvement and a full-moment subcase
+
+**PROVEN.** Suppose numerical covering centers lie in \(\gamma+\delta[1,b]_{\mathbb Z}\) with \(\delta\ne0\) (holes allowed) and arbitrary rational parameters. For any two different nonzero physical shifts and their uniform \(T=bN^2\) rows, the same-positive normalized pivot pair at a prescribed bin has probability at most
+\[
+  \frac{2T+b^{2+o(1)}}{T^2}.
+\]
+The bound is independent of the heights of the progression, shifts and target bin. Indeed for any normalized label \((u,v)\) of multiplicity \(\ge2\) write \(u/v=a/c\) in primitive positive integers. The center-index equation is \(cj-ai=d\in\mathbb Z\), with \(t=\gamma/\delta\) and
+\[
+ (u,v)=\frac{h}{\delta}\frac{(a,c)}{d+(c-a)t}.
+\]
+If its multiplicity is \(\ell\), then \(a,c\le b/(\ell-1)\) since grid solutions differ by integral multiples of \((c,a)\). Also \(|d|\le2b^2\). Its candidate product mate in the other shift is fixed by the target normalized pair, and its primitive direction \((a',c')\) is uniquely determined by the first direction and vice versa. For two fixed such directions the two bounded integer parameters satisfy a shifted hyperbola
+\[
+ (d+(c-a)t)(d'+(c'-a')t)=K,\quad K\ne0.
+\]
+There are \(b^{o(1)}\) such integer pairs uniformly in \(t,K\). If at most two this is immediate; otherwise three noncollinear points determine the coefficients \(U,V,W\) of \(dd'+Ud+Vd'+W=0\) by Cramer's rule, bounding their reduced heights by \(b^{O(1)}\). Noncollinearity holds because the hyperbola is irreducible. Clearing denominators now makes a fixed nonzero integer product of size \(b^{O(1)}\), with a subpower number of divisors. For dyadic multiplicities \(\ell,\ell'\ge2\), the direction bijection yields \(O(\min((b/\ell)^2,(b/\ell')^2))\) pairs of directions; multiply by the subpower hyperbola count and \(O(\ell\ell')\). Sum over logarithmically many dyadic choices. Multiplicity one on either side costs at most \(2T\) by the same matched-label bijection. This improves the generic point-line pivot bound on this structured center class.
+
+Moreover for *all* fixed \(m\), if a single such shift row has at least \(b N^{2\rho+\epsilon}\) raw edges belonging to repeated normalized-pair bins, then AC holds for large \(N\). Choose at least \(N^{2\rho+\epsilon}\) distinct normalized first coordinates among them, since each first coordinate has at most \(b\) raw occurrences. The above representations, after common scaling, have one common rational parameter \(t\), fixed degrees and polynomial-size bounded integer coefficients. The [bounded-dimensional specialization theorem](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/research/sum-product-investigation/proofs/dot-ac-bounded-dimensional-specialization.md) supplies a multiplicative energy \(N^{o(1)}M^{-m}\) on \(M\) representatives. The true joint energy is no larger. Thus original failure would force almost all bins to be physically injective in every AP-center row.
+
+A related fixed-dimensional-center criterion also sees some singleton bins. On any fixed rational line in the normalized output plane, every normalized pair coming from a **noncoincident** center line \(-c_i u+c_j v=h\) lies at its unique intersection with that test line. By Cramer's rule the coordinates are rational functions of bounded degree with polynomial-sized integer coefficients in the common fixed-dimensional center parameters, the test-line coefficients and \(h\) (the actual parameter heights are unrestricted). On a nonvertical test line the first coordinate is injective, on a vertical line the second. Hence \(N^{2\rho+\epsilon}\) such points in one row suffice by the same specialization estimate. A large single coincident center cell is not ruled out.
