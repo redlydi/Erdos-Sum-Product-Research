@@ -131,3 +131,18 @@ very small. More importantly the two guaranteed saving profiles
 remain too small to imply the linear threshold or a divergent
 sum of normalized dyadic savings; proofs of substantially faster
 growth are still needed.
+
+## Where arithmetic is needed to improve the rate
+
+The Shifts logarithmic proof works unchanged over positive real inputs:
+any finitely generated subgroup of positive reals is free abelian,
+and the S-unit theorem applies in characteristic zero. The order
+log m is best possible for this real extension, for some fixed B.
+Indeed the [embedded number-field Shifts construction](dot-ac-real-shifts-and-primes.md)
+satisfies all center and endpoint conditions and gives every law
+energy at least N^(−1−log₂(5mY₀+1)−o(1)) along unbounded N, for fixed m
+and fixed Y₀. Thus no improvement to superlogarithmic guaranteed
+savings can follow from an argument uniform over positive real
+inputs. The witnesses have growing algebraic degree and do not give
+a rational counterexample. In contrast the Slopes pivot-prime step
+above already uses rational arithmetic.
