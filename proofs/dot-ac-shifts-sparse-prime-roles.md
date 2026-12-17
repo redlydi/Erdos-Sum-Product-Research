@@ -208,3 +208,52 @@ shift 1 in a dense row; their raw joint support is
 O_B(log N/loglog N). The rows may be extended with fresh
 disjoint endpoints. This is a sufficient criterion, not a way to
 bound the local lists in an arbitrary configuration.
+
+## L² transfer removes the finite-modulus atom loss
+
+The center-list argument can use raw collision energy, not its
+maximum atom. For the iid physical law let p(w,γ) be the joint
+pmf of the raw m-sum and the paired center m-sum. For fixed
+normalized sum t=w−γ, at most K_m terms can contribute.
+Cauchy–Schwarz and then summing give
+  E_m(normalized residue) ≤ K_m ∑_(w,γ) p(w,γ)²
+                          ≤ K_m E_m(raw residue).
+This does not require independence of centers and raw values.
+
+Now let d be any single fixed prime power ≥4 (in particular d=4),
+and require the same o(log N) support of raw residue pairs.
+Choose one physical representative per distinct qualifying raw
+class, with L=bN^(2-o(1)) representatives by the diagonal-curve
+fiber bound. The
+[sparse finite-character moment estimate](dot-ac-shifts-power-residues-thue-mahler.md#2-transfer-through-the-actual-covering-pairs)
+gives E_m(raw residue)≤L^(−m)N^(o_m(1)); unlike the earlier
+maximum-atom bound this absorbs wraparound at a fixed modulus
+for every fixed m. Consequently
+  E_m ≤ K_m b^(−m) N^(−2m+o_m(1)).
+The one-sided local-list condition K_m≤b^m d^(K log N) now
+gives N^(K log d−2m+o_m(1)), with no loss (B+2)/d and no need
+to choose d depending on B. In a composite residue modulus
+interpret a rank condition as a bound on the number of subgroup
+generators or directly on its cardinality. Without any such
+condition K_m≤b^(2m), which covers b≤N^(2−2ρ−ε) at every fixed m.
+
+A separate saturation-friendly criterion does not use residues.
+Map the rationalized full normalized pair group linearly into
+a direct sum of vector blocks. Suppose a fixed fraction of
+physical labels lie, after one common translation of their
+block codes, in supports of at most D=o(log N) blocks, and that
+the actual normalized pairs realizing each one support template
+lie in an affine space of rank o(log N), uniformly in the
+template. This includes a single low-dimensional kernel plus
+bounded total active-block dimensions. The center-walk estimate
+puts at most bN^(o(1)) physical edges on any template. Choose
+one representative per template, at least N^(2−o(1)) of them,
+and independently orient a real functional in each block to
+retain only positive nonzero values on active blocks. This costs
+at most a factor 2^D. The active blocks of a sum are now exactly
+the union of the active blocks; fixing the first m-list leaves
+at most 2^(mD) templates per member of a matching list. Thus
+E_m≤N^(−2m+o(1)) at every fixed m. It works in any saturated
+linear coordinates, for example after dividing away a common
+power content. No such block chart has been forced from general
+mixed failure.
