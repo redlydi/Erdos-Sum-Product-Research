@@ -33,3 +33,30 @@ For the uniform pair of binary words the exceptional fraction is \(\Pr[\operator
 where \(h_2\) is binary entropy, and \(2(h_2(1/8)+1/8)<\log_2 3\). A typical primitive pair has only itself and its transpose representing its sum, even among all pairs. The sum of squares over sums coming from exceptional primitive pairs is at most \(B_r^2=o(3^r)\). The lower bound \(2\cdot3^r-1\) always follows by transposition, with exactly one primitive diagonal pair \((1,1)\). This proves the claimed primitive-energy result.
 
 In particular, choosing uniform random primes from any fixed pool of at least \(Cr\) primes has these properties. It would be invalid to conclude it for every \(r\)-subcube of that pool or for a fixed arbitrary rank-\(r\) cube.
+
+## Fixed boxes: higher additive energy
+
+More generally take fixed integers \(L\ge1\), \(h\ge2\), and sample \(r\) distinct generators from a pairwise coprime pool of size at least \(C_{L,h}r\). Set
+\[
+ A=\{\prod_i g_i^{e_i}:0\le e_i\le L\},\qquad n=(L+1)^r .
+\]
+With probability \(1-\exp(-\Omega_{L,h}(r))\), the number of ordered additive equalities between two \(h\)-tuples is \((h!+o(1))n^h\), and \(|hA|=(1+o(1))n^h/h!\). In particular for binary cubes both ordinary additive energies equal \(2n^2-n+o(n^2)\), since the energy defined by equal differences equals the energy defined by equal sums.
+
+**Proof.** Split any signed relation of \(2h\) terms into minimal nonempty vanishing signed blocks. Every block contains both signs by positivity. For a minimal block of \(t\le2h\) terms, call a coordinate varying if its exponents differ between these terms. Fix a sufficiently small \(\epsilon>0\) depending only on \(L,h\). If at least \(\epsilon r\) coordinates vary, there is a block of at least \(\epsilon r/(L+1)^{2h}\) indices with one identical nonconstant signature. Fix all other generators. The relation becomes a polynomial in the product of those indexed generators, of degree at most \(L\). The coefficient for each occurring exponent is the signed subsum of the corresponding terms divided by that same product to that exponent. At a minimal relation none of these coefficients can vanish: the associated nonempty group of terms is a proper subset since its signature was nonconstant. So there are at most \(L\) candidate products, each realized by at most one unordered subset. The same conditional sampling bound as above, and a union bound over the bounded number of signs and all at most \((L+1)^{2hr}\) exponent assignments for each possible block shape, exclude all such minimal relations with probability \(1-\exp(-\Omega_{L,h}(r))\) for large enough \(C_{L,h}\).
+
+For the remaining minimal blocks, a size-two block has \(n\) possible equal monomials. Each larger block has at most
+\[
+ n\sum_{j\le\epsilon r}\binom rj (L+1)^{2hj}\le
+ n\,2^{(h_2(\epsilon)+2h\epsilon\log_2(L+1)+o(1))r}
+\]
+possible assignments: select its varying positions, choose a common digit on the rest, and allow arbitrary digits for its terms on varying positions. A non-permutation equality partitions into at most \(h-1\) minimal blocks, because at least one uses more than two terms. There are only boundedly many partitions. Take \(\epsilon\) so the displayed exponent per block is less than \(\log_2(L+1)/(2h)\). The total non-permutation equalities are then \(O_{L,h}(n^{h-1/2})\) for large \(r\). Permutation equalities contribute \(h!n^h+O_h(n^{h-1})\), since distinct entries account for all but \(O_h(n^{h-1})\) tuples. Cauchy–Schwarz gives the lower bound on \(|hA|\), and multiset counting gives the matching upper bound.
+
+## A deterministic selector criterion
+
+There is a different sufficient condition which holds without any randomness or coprimality distribution hypothesis. In a pairwise coprime binary cube, select \(k=o(r)\) pivot generators and let \(P\) be their product. Let \(B\) be the complementary cube, of rank \(m=r-k\). Then
+\[
+ |A\pm A|\ge |B\pm PB|\ge |B|\cdot|B\bmod P|.
+\]
+To see this take a single representative of each residue in \(B\bmod P\); the signed sums of this set with \(PB\) are injective by reduction modulo \(P\). Thus it is enough that \(B\bmod P\) have \(2^{m-o(m)}\) elements.
+
+In particular it suffices that the pivots carry at least \(1/3-o(1)\) of the total logarithmic weight of the generators. To check this put \(W=\log\prod_{g\text{ in }B} g\), \(\alpha=\min(1/2,\log P/W)\), so in this case \(\alpha=1/2-o(1)\). On the layer of words of weight \(j=\lfloor(\alpha-m^{-1/3})m\rfloor\), the average logarithmic value is \(jW/m\). For all sufficiently large \(m\), Markov gives a fraction at least \(m^{-1/3}\) of elements strictly below \(P\). They occupy distinct residues. The layer has \(2^{mh_2(\alpha)-o(m)}=2^{m-o(m)}\) elements by Stirling. This selector criterion says nothing if the weights are uniformly balanced and few pivots cannot distinguish the residue classes.
