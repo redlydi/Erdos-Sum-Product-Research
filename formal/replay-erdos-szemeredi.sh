@@ -13,6 +13,6 @@ echo '8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  nanoda_b
 THREADS=${LEAN_REPLAY_THREADS:-6}
 [[ "$THREADS" =~ ^[1-9][0-9]*$ ]] || { echo 'LEAN_REPLAY_THREADS must be a positive integer' >&2; exit 2; }
 cat > es-nanoda.json <<EOF
-{"export_file_path":"ErdosSzemerediProved.solution.ndjson","permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"nat_extension":true,"string_extension":true,"pp_declars":["ErdosSzemerediProof.theoremProved"],"pp_to_stdout":true,"pp_options":{"proofs":false},"print_success_message":true,"num_threads":$THREADS}
+{"export_file_path":"ErdosSzemerediProved.solution.ndjson","permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"nat_extension":true,"string_extension":true,"unknown_pp_declar_hard_error":true,"pp_declars":["ErdosSzemerediProof.theoremProved"],"pp_to_stdout":true,"pp_options":{"proofs":false},"print_success_message":true,"num_threads":$THREADS}
 EOF
 ./nanoda_bin es-nanoda.json
