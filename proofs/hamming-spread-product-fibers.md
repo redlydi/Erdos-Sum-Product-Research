@@ -1,0 +1,42 @@
+# Universal Hamming spread of multiplicative fibers under an additive deficit
+
+**PROVEN.** Under small signed sumsets, the multiplicative representations of a product cannot retain much ambiguity inside a cluster of small valuation diameter. This holds for arbitrary finite positive rational sets, without bounding their rank, heights, or prime supports. It is not a full sum–product bound.
+
+Let \(A\subset\mathbb Q_{>0}\), \(n=|A|\ge2\), \(N=\log_2 n\), and \(X,Y\) independently uniform on \(A\), \(Z=XY\). For rationals use the finite Hamming metric
+\[
+ d(x,x')=|\{p:v_p(x)\ne v_p(x')\}|.
+\]
+Let \(F\) be any deterministic partition label within each product fiber into sets of diameter at most \(T\) in the first factor. The same diameter then holds in the second factor since \(Y=Z/X\). If \(\min(|A+A|,|A-A|)\le n^{2-\delta}\), \(0<\delta<1\), then for every integer \(L\ge\max(1,T)\),
+\[
+ H(X,Y\mid Z,F)
+ \ll L\bigl[\log_2(2+N)+1/\delta\bigr]+TN/L .
+ \tag{1}
+\]
+The right side is independent of the number and construction of the clusters.
+
+## Side information from noisy centers
+
+Independently choose radii \(R_X,R_Y\) uniformly from the integers in \([L,2L]\). Given an operand and its radius, choose a uniform center from the closed ball in \(A\); call the centers \(C,D\) respectively, with all sampling independent across the two operands. Write \(B(x,R)=\{a\in A:d(x,a)\le R\}\) and \(b_x(R)=|B(x,R)|\).
+
+Condition on a product and a cluster label, and choose a representative pair \((x_*,y_*)\) of that cluster. For the information in the two centers conditional on the radii, compare each actual center law to the uniform law on \(B(x_*,R_X+T)\), respectively \(B(y_*,R_Y+T)\), using their product as a reference. Since \(d(x,x_*)\le T\), we have \(B(x,R_X)\subseteq B(x_*,R_X+T)\subseteq B(x,R_X+2T)\). The relative entropy from the actual first center law to the reference is at most \(\log b_x(R_X+2T)-\log b_x(R_X)\), and similarly for the second. Averaged over the uniform integer radius, a telescoping sum bounds each by \(2TN/(L+1)\), since \(\log b_x\) is nondecreasing between zero and \(N\). Nonintegral \(T\) may be rounded down, since distances are integers. The mutual information to any observation is at most the mean relative entropy to such a reference law, by the chain rule for relative entropy. Finally the radii themselves are independent of \((X,Y,Z,F)\). Hence
+\[
+ I(X,Y;C,D,R_X,R_Y\mid Z,F)\le 4TN/(L+1).
+\]
+
+## Decode conditional on the centers
+
+Encode the valuations of \(Y\) prime by prime, knowing \(Z\), the centers and radii (and possibly \(F\)). Guess \(v_p(C),v_p(D)\) for \(X,Y\), respectively. Given only the centers and radii, \(X,Y\) are independent, because each center was drawn using only its own operand. If \(a_p,b_p\) are their conditional departure probabilities, encode the flag that both depart using the reference probability \(a_pb_p\). Its expected cost is at most \(O(a_p+b_p)\): for \(s,t\in[0,1]\), \(h_2(st)\le t h_2(s)+s h_2(t)+2st\), and \(h_2\le1\). If not both depart, compare \(v_p(Z)\) to the sum of the guesses; equality means no departure, and otherwise one orientation bit suffices. The sum of flags and orientation costs in expectation is \(O(L)\), since each operand differs from its center at at most \(2L\) primes. Using reference laws that ignore the product and cluster is legitimate for conditional cross-entropy.
+
+At a simultaneous departure use the [valuation weights](few-prime-factors.md#6-quantitative-sharpening-using-average-prime-support) for \(v_p(Y)\) given \(Z\), translating the labels after a common denominator scaling if needed. Average the cost after fixing \(Y=y,D=d,R_Y=s\). Dropping the requirement that \(X\) departs can only increase the charged cost, and \(X\) is independent of the fixed triple. For each of the at most \(2L\) coordinates where \(y\) departs, the expected codelength is at most \(\log(2+N)+O(1/\delta)\), by the uniform-in-\(y\) weight bound. Thus
+\[
+ H(X,Y\mid Z,F,C,D,R_X,R_Y)\ll L[\log(2+N)+1/\delta].
+\]
+The sum of the two bounds proves (1).
+
+## Necessary structure of any simultaneous counterexample
+
+Fix \(\delta>0\). Suppose in addition \(|AA|\le n^{2-\delta}\). Then \(H(X,Y\mid Z)\ge\delta N\). For any \(T=o(N/\log(2+N))\) use \(L\) of order \(1+\sqrt{TN/(\log(2+N)+1/\delta)}\), with \(L\ge T\). Equation (1) gives \(H(X,Y\mid Z,F)=o(N)\), hence every such partition label must carry \(H(F\mid Z)\ge\delta N-o(N)\).
+
+There is also a typical-fiber packing conclusion. In each product fiber, take a maximal set of first coordinates of pairwise distance greater than \(T/2\), and assign the others to covering balls of radius \(T/2\) about these centers. Thus cluster diameter is at most \(T\). Conditional on a product and its label, the pair is uniform on the cluster. Consequently \(H(X,Y\mid Z,F)=\mathbb E\log(\text{cluster size})=o(N)\) implies by Markov that all but \(o(1)\) of the pair mass lies in clusters of size \(n^{o(1)}\), for some vanishing exponent. All but \(o(1)\) of the pair mass also lies in fibers in which at least half the edges belong to these small clusters; otherwise at least half that exceptional mass would lie in large clusters. Finally all but at most \(n^{-\delta/2}\) of the pairs have product multiplicity at least \(n^{\delta/2}\) by counting the smaller fibers. Therefore for almost every pair its product fiber contains at least \(n^{\delta/2-o(1)}\) alternatives whose valuation vectors are pairwise \(T/2\)-separated.
+
+The remaining gap is to exclude this **spread** multiplicative ambiguity when the full additive image is small. A single template or a small number of bounded-diameter clusters cannot by themselves explain a counterexample.
