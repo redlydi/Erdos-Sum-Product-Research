@@ -99,3 +99,48 @@ the ℓ^k norm of its spectrum is at most its ℓ² norm. This gives
 Almost all positive A-cycles therefore decode to different words.
 This controls duplicate lifts only; it does not bound how many
 words from (AA)×(A+A) can have even one lift.
+
+## Stronger trace bound by point-line incidence, and open words
+
+There is a shorter stronger bound than the energy decomposition.
+Write ν_(d,e)=(JJ^T)_(d,e). Each common column t determines a
+distinct point (dt,e(t+1))∈A² on the line y=(e/d)x+e, and the
+lines for distinct (d,e) differ. Also ∑ν=∑_t deg(t)²≤n³:
+each column degree is ≤n and ∑_t deg(t)≤n² by counting
+ordered pairs of A of positive difference. Below a threshold
+R the contribution to ∑ν² is at most Rn³. At a dyadic
+level T>R, the
+[Szemerédi–Trotter bound](https://doi.org/10.1007/BF02579194)
+applied to the n² points and lines of ≥T incidences bounds
+their number by O(n⁴/T³+n²/T). Thus the contribution from
+all high levels is O(n⁴/R+n³), since ν≤n. Take R=sqrt n:
+tr((JJ^T)^2)=O(n^(7/2)). In particular the duplicate-cycle
+count is O_k(n^(7k/4)), with no integer height restriction.
+
+The same parametrization counts pairs of distinct lifts for
+open paths. For the odd word (p_1,s_1,…,s_(k−1),p_k) the
+number of unordered pairs of lifts, summed over all words,
+is 1^T(JJ^T)^k 1. The d_i differences extend through the last
+product (including the difference in its two final y-values).
+For an even word with the last s_k as well, the last lower
+x-value can be any u with both u and u+d_(k+1) in A. This
+adds the row-degree endpoint weight, at most n, to that
+same expression. Positive semidefiniteness gives
+1^T(JJ^T)^k1≤||JJ^T||^(k−1)·1^T(JJ^T)1
+=O_k(n^(3+7(k−1)/4)). For each parity the fraction of all
+A-paths belonging to multiply lifted words is therefore
+O_k(n^(−(k−5)/4)) for k≥6 (a multiply lifted word with a
+lifts contributes at most 2 binom(a,2) paths).
+
+The positivity and divisibility constraint alone cannot distinguish
+rational from integer admissibility when no height bound is kept.
+For fixed finite rational data and fixed k, every rational
+compatible cycle (even with intermediate states allowed outside A)
+uses only finitely many rationals in total: there are finitely many
+words and at most two positive fixed starts per word. Clear their
+denominators and those of A by one common scale. This preserves the
+cycle constraints, scaling sums by that scale and products by its
+square, and makes all these paths integral. The same holds for
+finitely many fixed lengths simultaneously. Thus an input not
+invariant under common scaling is needed to exploit integrality
+alone. No matching upper count for admissible words follows.
