@@ -83,3 +83,14 @@ The smaller-surprisal code works for the independent, possibly different input l
                  -\beta N-O(s+N/\log(1/\lambda)+\sqrt\lambda N).
 \]
 Here \(H_K(X)-I_K(X;Y)=H_K(X\mid Y)\) and \(H_K(X\mid Y)+N\ge\log|K|\), so the lower bound is \(\gg\gamma N\) by the node cutoff and choices of parameters. Choose a segment with \(\pi_i\gg_\gamma1\) and \(\mathbb E_KR_i\ll_\gamma F_i\), normalizing the weight code by \(F_i\) instead of \(E_i\). All remaining steps are unchanged, with tiny leaves now having probability \(<n^{-\gamma/2}\) relative to \(K_0\). This reaches every fixed power density strictly above the threshold at which the joint graph entropy could be explained by the additive image itself.
+
+
+## Polynomial tails for any sublinear block
+
+For a fixed choice (which may vary with \(n\)) of \(P\) of size \(o(N)\), put \(V=(v_p(Y))_{p\in P}\) and \(W=-\log_2\Pr(V\mid Z)\) evaluated at the sampled pair. For every fixed \(s>0\),
+\[
+ \Pr(W\ge sN)\le n^{-\min(s,\delta)+o(1)}.
+\]
+If that event has probability \(n^{-\beta}\), conditioning on its ordered edges costs relative entropy \(\beta N\). By the KL chain rule and data processing, its conditional-law entropy of \(V\) given \(Z\) is at least \(\mathbb E[W\mid W\ge sN]-\beta N\ge(s-\beta)N\). If \(\beta\le\min(s,\delta)-\zeta\) for any fixed \(\zeta>0\), the sharp graph density extension with margin \(\zeta\) instead makes this entropy \(o(N)\), a contradiction for sufficiently large \(n\). This proves the claimed tail. Equivalently, the product-dependent list of valuation vectors with posterior mass at least \(n^{-s}\) has size at most \(n^s\) and fails only on this exceptional fraction.
+
+Thus in a simultaneous counterexample, for any fixed \(0<s<\delta/2\), all but a polynomially small fraction of ordered pairs have at least \(n^{\delta-2s}\) other representations up to an additive constant in the count that retain the whole selected sublinear block of second-operand valuations: their global product multiplicity is at least \(n^{\delta-s}\) except on a fraction \(n^{-s}\), and their sampled posterior block mass is at least \(n^{-s}\) off the exceptional tail. This does not assert one event works for every possible block chosen after inspecting the pair.
