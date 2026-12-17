@@ -77,3 +77,24 @@ If every such minor were identically zero as a rational function on \(E_1\), tes
 Consequently both sums would equal \(3\lambda P_1Q_1 K_2/K_1=3I K_1K_2K_3\). The product of the three terms of each sum is \((I K_1K_2K_3)^3\). Equality in AM–GM forces all six cross terms \(P_iQ_j\), \(i\ne j\), to be equal, hence all \(P_i\) equal and all \(Q_i\) equal. This contradicts nonidentity of the names. Some minor is therefore a nonzero bounded-degree rational function; only \(O(1)\) first legs are exceptional. This completes the extension by the same isolated-point and positive-permutation count.
 
 **Remaining regime:** all three names identical, arbitrary effective signed monomials, and arbitrarily large moments. In the first team's explicit \(J,T,F\) accounting the genuinely identical-name standard branch has only \(O(JT^2)\) known-name choices rather than \(J^3\) and thus nominal contribution \(O(JT^3F^2)\) times the previous subpower loss, bounded by the nominal quadratic budget when \(T\le J\). This bookkeeping is conditional on that chart accounting and does not resolve other signed branches.
+
+## Effective signs in the same unswapped standard chart
+
+**PROVEN.** Allow each known slot to be \((x^\sigma,(1+x)^\sigma)\), \(\sigma=\pm1\), with the same simultaneous sign on both factors. Form the three tests (1) with these effective coordinates. Retain the same actual positive-bin and minimality assumptions. If the known signs include both signs, the solution count is \(O(F)\) with no bin invariant or distinct-name restriction. If all three are minus, there are only \(O(1)\) possible exceptional first legs and again \(O(F)\) solutions. Together with the previous plus case this supplies the nominal four-slot bound in the unswapped standard signed menu, including the explicit identical-name residue of the all-plus case. This is not a reduction of arbitrary \(GL_2\) menus.
+
+**Mixed signs.** Label slot 2 negative, slot 3 positive, and write \(A_i,C_i>0\) for the actual effective first coordinates (with either sign). Take an H/O/M cusp of the raw second bin, parameter \(t\), and use \(u\) at a possible raw third cusp. In the effective second slot its three pairs lead as \((t,t),(-(P_2t)^{-1},1),(-1,(Q_2t)^{-1})\). If the third slot remains finite and away from its cusps, the unrotated determinant has a unique double pole from the O,M pair, impossible. Align the two high positions in some rotated test as before. In the same cyclic order the next rotation has row pairs O/M, M/H, H/O; the unique leading term \(A_0 C_1/(P_2Q_2 t^2u)\) cannot cancel. In opposite order the first determinant leads as
+\[
+  \frac{A_1C_2}{P_2Q_2t^2}
+ -\frac{A_0 C_2/Q_2+A_1 C_0/P_2}{u}.
+\]
+It forces the same pole orders and positive leading ratio \(u/t^2\). The next rotation leads as
+\[
+  \frac{A_0 C_1 P_3}{P_2Q_2t^2}
+ +\frac{A_1 C_0+A_2 C_1/Q_2}{u}.
+\]
+Both coefficients are positive, contradiction. The leading orders argument works even on complex branches: it is the first equality which forces the indicated leading ratio to be positive real. No nonvertical component is possible for any actual first triple.
+
+**All minus.** The unmatched finite-third cusp is ruled out by the same unique double pole. In an aligned cusp with the same order the O,O and M,M pair gives a unique pole of order \(1/(t^2u^2)\). In opposite order the first determinant leads as
+\(A_1 C_2/(P_2Q_2t^2)-A_2 C_1/(P_3Q_3u^2)\), so the orders are equal and the leading square ratio \(u^2/t^2\) equals \(A_2 C_1P_2Q_2/(A_1 C_2P_3Q_3)\). In the next rotation the first row is O/O, with first coordinate \(A_0/(P_2P_3tu)\); the other rows are M/H and H/M. The leading term is that first coordinate times the difference of the other second coordinates, giving \(u^2/t^2=C_2Q_2/(C_1Q_3)\). Thus \(A_2 C_1^2P_2=A_1 C_2^2P_3\) must hold. It is not a rational identity on the first bin: take the first-slot cusp with row 1 at O and row 2 at M, so the ratio \(A_2 C_1^2/(A_1 C_2^2)\) is \(\bigl[x_1/(1+x_1)^2\bigr]/\bigl[x_2/(1+x_2)^2\bigr]\to0\). This leaves only boundedly many first triples with a nonvertical component. Vertical valid components/isolated pairs are handled by the same positive-permutation argument; for the inverse third monomials their two coordinates and the ratio are all distinct on positive distinct legs as required.
+
+These sign expansions were derived and checked in independent calculations. They apply after confirming the effective sign menu literally matches the raw bin coordinate and its translate by 1. In particular swapping/combining exponent rows by a general monomial matrix is not a legitimate reduction to this list.
