@@ -38,3 +38,27 @@ It is false that a small full sumset alone confines **every** product fiber to a
  |A+A|\le 2m+m\,2^r+4^r \le n^{2-\delta}
 \]
 for all sufficiently large \(m\). Yet the product of those primes has \(2^r\) ordered factorizations within the cube. Its valuation fiber is a binary cube (the selected prime valuations are exactly 0 or 1), and any partition into sets of diameter at most \(r/10\) requires \(2^{(1-h_2(1/10))r-o(r)}\) classes, since each class sits inside a Hamming ball of the same radius. This is an exceptional fiber; it does not contradict a statement averaged over ordered pairs. Combined with the [surviving spread theorem](hamming-spread-product-fibers.md), it indicates that the open step has to use the simultaneous hypotheses or control how much pair mass such fibers carry, not simply rule out the existence of a single spread fiber under small addition.
+
+
+## Every large surviving cell has a mixing product-switch walk
+
+Fix a cell \(C\). Choose \(Y\) uniform on \(C\) and \(X\) uniform on \(A\), independently. Observe \(O=(XY,U(X))\), then let \(Y'\) be an independent posterior sample of \(Y\) given \(O\). This defines a reversible Markov chain on \(C\) with uniform stationary law: the joint law of \(Y,Y'\) is a mixture of iid pairs. Its operator is positive semidefinite because the quadratic form corresponding to a test function \(g\) is \(\mathbb E[(\mathbb E[g(Y)\mid O])^2]\).
+
+For \(B\subseteq C\) of relative size \(b\le1/2\), let \(d=\Pr[\mathbf1_B(Y)\ne\mathbf1_B(Y')]\le1/2\). The binary error bit and the conditional independence of \(Y,Y'\) give
+\[
+ h_2(d)\ge H(\mathbf1_B(Y)\mid O)\ge (\theta/2)h_2(b).
+\]
+For \(0<v<1\) and \(b\le1/2\),
+\[
+ h_2(vb)\le v b\bigl[\log_2(1/b)+\log_2(1/v)+\log_2 e\bigr]
+ \le v(1+\log_2(1/v)+\log_2 e)\,h_2(b).
+\]
+Choose \(v=c\theta^2\) with absolute sufficiently small \(c\); then \(d\ge c\theta^2b\). Reversibility gives \(\Pr(Y'\notin B\mid Y\in B)=d/(2b)\). Thus every terminal cell's walk has conductance \(\gg\theta^2\) and, by the usual conductance bound for a finite reversible chain, spectral gap \(\gg\theta^4\) if the cell is nontrivial. The product competition is therefore not locked in nearly isolated subsets of these cells.
+
+There is also a bound at **every** element. Let \(r_{D,E}(q)\) count ordered product representations from sets \(D,E\), and let \(A_{U(X)}\) be the actual first-operand cell. Given \(O\), the posterior probability of \(Y\in B\) is \(r_{A_{U(X)},B}(Z)/r_{A_{U(X)},C}(Z)\). With \(b=|B|/|C|>0\), the complement term in its binary entropy is at most \(b\log_2 e\) on average, by \(-(1-s)\log_2(1-s)\le s\log_2 e\). The other term is \(b\) times the expected negative logarithm of that posterior probability conditional on \(Y\in B\). Equation (2) consequently gives
+\[
+ \mathbb E_{X\in A,\,Y\in B}
+ \log_2\frac{r_{A_{U(X)},C}(XY)}{r_{A_{U(X)},B}(XY)}
+ \ \ge\ (\theta/2)\log_2(|C|/|B|)-\log_2 e .
+\]
+In particular for \(B=\{y\}\) the denominator is one, so each \(y\in C\) sees at least \(|C|^{\theta/2}/e\) competitors in geometric mean over \(X\), with both cell labels held fixed. This is stronger than just knowing that the original average multiplicative energy was large.
