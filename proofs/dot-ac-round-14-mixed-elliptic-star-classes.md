@@ -32,6 +32,16 @@ This is a birational quartic model, and z is a degree-four function. Use z=a or 
 
 On **any** star, select M legs with individual occupied class ranks ≤r and let L be the number of their classes in one of these charts. Uniformly sampling these legs bounds the normalized joint energy by the scalar probability C_m^(1+r) max(M,L²)^m / M^(2m), regardless of assignments at the other ends. Thus under row failure e_m≥N^(−2ρm), if M≥N^(2ρ+ε) and r=o(log N), necessarily L≥M N^(−ρ−o(1)), not just M N^(−2ρ−o(1)) from testing individual classes. More explicitly the failure bound applies to each union of classes after arbitrary pruning within them, computing ranks only on the chosen points. A large star cannot evade it by adding isolated high-rank outliers. This is a necessary class-versus-occupied-rank tradeoff, not a rank bound.
 
+## Counting the non-fourth prime signatures forced by failure
+
+For either positive quartic chart define w(k)=#{p: v_p(k) is not divisible by 4}. No size bound on the primes or on the remaining valuations is imposed. Taking the integer fourth-power-free representative of k gives rank E_k(Q) ≤ 2w(k)+O(1). Indeed on y²=x³+B x with B=−16k the two standard 2-isogeny descent images are square classes represented by signed squarefree divisors of B and −4B respectively, bounding their dimensions by ω(B)+1 and ω(−4B)+1; the 2-isogeny rank identity gives the claimed inequality. See [Aguirre–Lozano-Robledo–Peral, Prop. 1.1 and §2](https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2014/01/ALP-2-23-07.pdf). This is an upper bound from descent, not a hypothesis on ranks.
+
+For any collection of L quartic types in this chart, let M_(≤w) be the number of chosen star legs therein whose type has w(k)≤w. The failure inequality and (2) give, with a different constant,
+```
+ M_(≤w) ≤ C_m^(1+w) (N^(2ρ)+L N^ρ).                       (4)
+```
+Indeed use r≤2w+O(1) and split the maximum in (2) into its two alternatives. In particular, if M≥N^(2ρ+ε) legs occupy L≤M N^(−ρ−ε) classes, all but O_m(M N^(−ε/2)) have w(k)≥c_(m,ε)log N for some c_(m,ε)>0. If the class-count premise holds in both quartic charts on the same edges, a union bound gives simultaneous logarithmic non-fourth support on both normalized raw monomials for almost all those legs. The premises are genuine class-count restrictions; failure alone does not force low class diversity. For the genus-three intersection below the same argument gives the unconditional M₁₂≤exp(O(1+w(k₁)+w(k₂))) without reference to a collision law.
+
 ## Center-sensitive Fourier interpolation
 
 Fix a left star. In the cubic or first quartic chart let [ ] denote the applicable power-class map. For each edge at opposite center c_j let β=[a(a+1)]−[c_j]. Up to a constant this is the class of the product of its normalized coordinates. In the second quartic chart use β=[(1+a)/a²]−[c_j], the class of v_norm/u_norm² up to a constant. For a right star the same argument subtracts the contribution of the varying left center with its corresponding coefficient. In every case a genuine normalized collision forces the alternating sum of β to vanish.
