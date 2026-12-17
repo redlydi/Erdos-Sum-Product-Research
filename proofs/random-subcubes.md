@@ -73,3 +73,20 @@ For a fixed pattern choose a signature block of \(k\ge t/K\) positions. Conditio
   \left(\frac{e K^{1-1/K} r}{(M-r)^{1/K}}\,t^{-(1-1/K)}\right)^t=o(1).
 \]
 The bounded number of block shapes depends only on \(h\). This exact result is still a selection theorem, not a uniform assertion about fixed cubes.
+
+### An improved polynomial threshold when generator heights are polynomial
+
+For binary cubes, if every pool entry is at most \(r^{C_0}\) for fixed \(C_0\), then \(M\ge r^{5+\epsilon}\) suffices for exact Sidonicity with probability \(1-o(1)\), for every fixed \(\epsilon>0\). To see this use the ten allowed varying signatures in minimal four-term relations. Identify each with its support in \(\{1,2,3,4\}\). Partition the ten signatures into five intersecting pairs
+\[
+ (1,14),\quad (2,23),\quad (3,34),\quad(4,24),\quad(12,13).
+\]
+If there are \(t\) varying positions, some pair of classes contains \(k+\ell\ge t/5\) of them. When only one class of the pair is used, apply the one-product conditional bound. Otherwise condition on all the other varying positions. With \(P,Q\) the two class products, the resultant relation has form \(aPQ+bP+cQ+d=0\). At a minimal relation \(a\ne0\): the intersecting supports supply the terms containing both products, and a zero coefficient would give a proper vanishing subsum. Moreover \(bc-ad\ne0\), since
+\[
+ (aP+c)(aQ+b)=bc-ad
+\]
+and a vanishing factor would mean that the terms containing \(Q\), or those containing \(P\), form a proper zero subsum. The nonzero integer on the right has magnitude at most \(\exp(O_{C_0}(t\log r))\), since constant positions have been divided out. The standard divisor bound \( \log\tau(u)=O(\log(2u)/\log\log(3u))\) shows there are at most \(2\tau(|bc-ad|)=r^{o(t)}\) candidate pairs of products, uniformly for \(1\le t\le r\). Each pair can be realized by at most one pair of disjoint unordered subsets, by coprimality. Its probability is bounded by the reciprocal of \(\binom{M-t+k+\ell}{k+\ell}\binom{k+\ell}{k}\), hence by \((t/(M-r))^{k+\ell}\). Union bound over \(\binom rt 10^t\) normalized patterns and then over \(t\) gives a convergent geometric upper bound tending to zero since
+\[
+  \binom rt 10^t\,r^{o(t)}(t/(M-r))^{t/5}
+  \le \bigl(10e\,r^{1+o(1)}(M-r)^{-1/5} t^{-4/5}\bigr)^t .
+\]
+This numerical-height restriction is needed only for this smaller polynomial threshold, not for the linear-pool asymptotic result.
