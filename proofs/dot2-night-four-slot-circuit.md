@@ -50,3 +50,30 @@ With \(W_i=Q_i-P_i\) these imply \(W_3=(Q_2W_1+P_1W_2)/(P_1+Q_2)\) and \(Q_3(W_2
 Outside \(O(1)\) exceptional first legs, there is no nonvertical solution curve. A vertical solution curve containing a valid positive tuple would, with the first two bins fixed, force the first determinant to vanish identically on \(E_3\). The first team's positive-permutation test rules this out by the not-jointly-constant aggregate and the three distinct third legs/ratios. Bounded degrees give \(O(1)\) isolated pairs for each nonexceptional first leg. At each exceptional first leg the same positive-permutation test gives \(O(1)\) third-leg choices for each fixed physical second leg, at cost \(O(F)\). Summing proves the claim.
 
 **OPEN:** equal \(I\) for all three bins, the identical bin case, other effective signed monomials, and a valid way to iterate the savings across arbitrary high moments. In particular no full AC follows. Heterogeneous names with the same \(I\) really share the ordered cubic image \(y_i/K\) with sum 1 and product \(I\). First-order boundary terms need a separate check there; no unverified extension is included.
+
+## Independently audited extension to equal \(I\) but nonidentical bin names
+
+**PROVEN.** The same \(O(F)\) count holds under the original standard effective signs whenever the three bin names \((P_i,Q_i)\) are not all identical. For equal \(I\) the paired-cusp test already applies, since the four coefficient tests prove that \(\Psi\) is nonidentically zero for nonidentical names. The remaining issue is an unmatched \(E_2\) H/O/M cusp with finite \(E_3\) limit. The following first-order calculation, independently recomputed by the circuit researcher and the auditor, uses unnormalized determinants.
+
+At the unmatched cusp define \(y_i=A_i(1+A_{i+1})\), \(u_i=A_i(1+A_{i+2})\), \(\lambda=K_3/K_1\), and let \(z\) denote the forced \(E_3\) leg vector. Its \(y\)-triple must be \(z_l(1+z_{l+1})=\lambda y_{2-l}\), by the order-zero equations. It is uniquely recovered by \(z_l=(\lambda y_{2-l}+P_3)/(1+\lambda y_{1-l})\), an exact rational inverse from \(z_l(1+z_{l+1}(1+z_{l+2}))=z_l(1+z_{l+1})+P_3\). At the physical first leg these denominators are positive. Put \(w_i=z_{-i}(1+z_{-i+2})\).
+
+For each \(p=-j\) write \(r=p+1,s=p+2\). The derivative of the \(j\)-th scaled determinant \(u_2 D_j\) with respect to the cusp parameter \(u_2\), holding \(E_3\) fixed, is
+\[
+ B_p=\lambda K_2 y_p y_s-Q_2u_p w_p+P_2u_r w_s+u_s w_r .
+\]
+For clarity, let \(a,b,e\) be the aggregate first-leg factors \(A_i z_{i-j}\) on rows \(p,r,s\), and \(c,d,f\) the corresponding \((1+A_i)(1+z_{i-j})\). The leading equality is \(ad=ec\). In the constant coefficient of the *unscaled* determinant, the numerator terms are \(ed-Q_2af+K_2 ec+P_2bc\); in particular the last term is \(P_2bc\), not a quotient containing \(b/a\). This gives the displayed \(B_p\).
+
+A nonzero tangent on the ordered cubic \(\sum y_i=K_1,\ \prod y_i=P_1Q_1\) is \(\dot y_i=y_i(y_{i+1}-y_{i+2})\). Its sum and logarithmic product derivatives vanish. Transfer this tangent to \(E_3\) by the displayed scaled permutation. The order-zero determinant derivative in that direction is
+\[
+ C'_p=\lambda(y_p\dot y_s-y_s\dot y_p)=\lambda y_p y_s(K_1-3y_r).
+\]
+The tangent is nonzero at the positive point because not all \(y_i\) coincide (the rational inverse would then make all \(A_i\) equal). A nonzero two-column minor for \(B,C'\) yields an isolated intersection by the analytic inverse function theorem and hence no curve through that boundary point.
+
+If every such minor were identically zero as a rational function on \(E_1\), test at its H/O/M cusp \(t\to0\). There \(y\sim(1/t,-P_1Q_1t^2,-1/t)\), \(u\to(Q_1,-P_1,-1)\), and \(w\to(Q_3,-1,-P_3)\) by the rational inverse for the forced \(E_3\) triple. The ratio \(B_0/C'_0\) tends \(K_2/K_1\). Both \(C'_1,C'_2\) tend \(-3\lambda P_1Q_1\); \(B_1,B_2\) tend to the negatives of
+\[
+ Q_2P_1+P_2Q_3+Q_1P_3,\qquad
+ Q_2P_3+P_2Q_1+P_1Q_3 .
+\]
+Consequently both sums would equal \(3\lambda P_1Q_1 K_2/K_1=3I K_1K_2K_3\). The product of the three terms of each sum is \((I K_1K_2K_3)^3\). Equality in AM–GM forces all six cross terms \(P_iQ_j\), \(i\ne j\), to be equal, hence all \(P_i\) equal and all \(Q_i\) equal. This contradicts nonidentity of the names. Some minor is therefore a nonzero bounded-degree rational function; only \(O(1)\) first legs are exceptional. This completes the extension by the same isolated-point and positive-permutation count.
+
+**Remaining regime:** all three names identical, arbitrary effective signed monomials, and arbitrarily large moments. In the first team's explicit \(J,T,F\) accounting the genuinely identical-name standard branch has only \(O(JT^2)\) known-name choices rather than \(J^3\) and thus nominal contribution \(O(JT^3F^2)\) times the previous subpower loss, bounded by the nominal quadratic budget when \(T\le J\). This bookkeeping is conditional on that chart accounting and does not resolve other signed branches.
