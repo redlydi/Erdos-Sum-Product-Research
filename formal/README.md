@@ -19,3 +19,7 @@ lake env lean Counting.lean
 ```
 
 The development check used the official Linux Lean 4.19.0 binary, Mathlib v4.19.0, its locked dependencies and prebuilt module cache. Lean was invoked directly with those module directories on LEAN_PATH. The Lake commands above are the equivalent project workflow. The log records the direct checks. Both files include an axiom audit.
+
+## Vector energy
+
+Two further verified results are [signed_flow](Flow.md) and [vector_energy_bound](VectorEnergy.md). See the latter for the commands to check both additional modules. The vector theorem bounds all additive quadruples of any finite set of signed exponent vectors. Its divisor weights are slightly larger than those in the handwritten proof.
