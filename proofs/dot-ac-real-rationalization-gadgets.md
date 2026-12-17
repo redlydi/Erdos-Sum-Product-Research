@@ -125,3 +125,43 @@ These constant-size identities exhibit a specific obstruction
 to exact rationalization, over and above abstract nonembeddability
 of the field. The positive integer sum–product implication and
 the original rational test remain open.
+
+## Strengthening: the Slopes IID polynomial cannot be preserved
+
+Use a common base point per direction and offsets 1 and T along
+its direction, plus an offset 2 on V. These are 13 essential
+labels; give H,D,I one unused filler each to keep the 16-label
+packing. Replace the last relation by I_T=H_T+V_2 and impose
+the actual progression V_2=2V_1 using its start, midpoint and
+end. The four three-pair collisions and the progression are
+of order ≤3, so ordered equality containment at every fixed
+m≥3 already fails.
+
+More strongly, no admissible rational realization preserving
+the distinct direction classes can have the same polynomial
+E_m in the 13 label weights, even if which ordered tuples
+collide is not prescribed. For each of the four three-pair
+relations take the monomial containing its six endpoints once,
+and pad with 2m−6 copies of one endpoint in one of the three
+directions, for each possible padded direction. Each tested
+monomial has positive coefficient in the real energy polynomial.
+For any rational realization, among the three distinct positive
+directions choose a padded direction a which is not the geometric
+mean of the other directions b,c. Any equal product split
+of the monomial must balance direction counts: the imbalances
+in b,c are each −2,0,2, and any nonzero combination would force
+two slopes equal or bc=a². With counts balanced an additive
+equality must use each original pair difference with sign ±,
+also on the padded line because its other endpoint occurs once.
+After mapping H,V to the axes this yields the same magnitude
+equations for d,i as the original signed relations.
+The progression monomial consists of the midpoint 2m−2 times
+and the two ends once. A split with ends opposite would force
+distinct endpoints equal, so a nonzero coefficient forces the
+midpoint relation and |V_2|=2|V_1|. The resulting magnitude
+equations again give i²=2d². At least one of the finitely many
+specified positive coefficients must therefore vanish over Q.
+Polynomial equality on the simplex would imply homogeneous
+polynomial equality, so some iid law detects the difference.
+This does not compare the two minimum energies or apply to
+rational models which need only preserve one chosen law.
