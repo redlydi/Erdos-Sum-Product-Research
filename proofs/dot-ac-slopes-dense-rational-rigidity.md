@@ -133,3 +133,17 @@ assumption. The very low original optimum E_m still
 holds, illustrating that even a complete short-word
 calibration and small absolute group rank do not imply
 large optimized energy without a height or spread argument.
+
+### In fact true parallelograms already suffice
+
+For λ=1,2 we have the genuine 2:2 words
+  z_(i,2λ)+z_(i+2,2λ)=z_(i+1,2λ)+z_(i+1,3λ).
+Their slope products balance and their geometric k-moment
+coefficients are (2λ,−5λ,2λ); here k≤6 is allowed for N≥3.
+After the within-row words, these equations are
+  Δ²U_i+λ(2V_i−5V_(i+1)+2V_(i+2))=0.
+Take their difference and subtract back, integrally, yielding
+both relation families above without using any longer words.
+Thus all exact mixed relations of every order are generated
+already by true order-two parallelograms on the full grid.
+The previous density-trimming rigidity remains a separate claim.
