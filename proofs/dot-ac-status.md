@@ -10,6 +10,9 @@
 - [Rational quadratic ladders](dot-ac-rational-quadratic-ladders.md): a positive-density subsequence has only permutation product collisions even at arbitrary initial rational heights and arbitrary real-quadratic ladder index spans.
 - [Disjoint short Shifts ratio escape](dot-ac-shifts-short-additive-relation-ratios.md#robust-disjoint-escape-from-specified-low-rank-cosets): for every fixed η>0 (η<2) one can pack n^(2−η) bounded numerical identities on disjoint scalar alphabets escaping prescribed low-rank covers. The link to joint optimized energy remains open.
 
+- [Short-circuit capacity and treewidth tests](dot-ac-short-circuit-capacity-treewidth.md): combining several exact dictionaries incurs the energy cost only once; a low-treewidth chart yields the target in both configurations. General failure has not been shown to force such charts.
+- [Every sufficiently large prime obstruction](dot-ac-real-shifts-and-primes.md#3-upgrade-from-infinitely-many-to-every-sufficiently-large-prime): both finite-field tests can fail at every sufficiently large prime along a common N-sequence. Inputs are allowed to vary with the prime; no rational counterexample follows.
+
 ## Third six-agent pass: unrestricted growing savings
 
 - [Growing moment savings in both unrestricted configurations](dot-ac-unrestricted-growing-moment-savings.md): for all sufficiently large fixed m, then large N, the energy exponent grows at least as c_B log m in Shifts and c log m/log log m in Slopes. No height or center assumptions beyond the original test. The savings are not linear and their normalized dyadic sums do not suffice for the integer conclusion.
