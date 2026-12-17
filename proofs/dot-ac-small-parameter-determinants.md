@@ -128,3 +128,31 @@ parameter dimensions and the same side-length bound. The same
 count gives at most K_X K_Y N^(o(1)) distinct allowed lengths
 from one low-rank coset. It still does not obtain these
 progression covers in a general configuration.
+
+## Small growth of additive rank at polynomial index volume
+
+The same induction allows rank t=o(log log N/log log log N) if
+the sides have product ∏max(1,L_j)≤N^C for fixed C, for a fixed
+number of linear forms and arbitrary exponents. Each projected
+exceptional subspace still uses a subset of the original
+coordinates. Every determinant needed at every stage is bounded
+by (t+1)!∏max(1,L_j)=N^(C+o(1)), by expanding the determinant.
+For O(log N) pivot primes the count of smooth integers up to
+N^(O(1)) is exp(O(log N·log log log N/log log N)): the
+small-pivot part p≤sqrt(log N) is lower order, and the total
+exponent for larger pivots is O(log N/log log N), counted in
+O(log N) coordinates. Thus the product of the branching costs
+over t eliminations remains N^(o(1)). Multiple forms cost a
+fixed factor per depth in this logarithmic bound. This proves
+subpower intersection with a low-rank multiplicative coset
+even for these slowly growing, non-proper additive boxes.
+
+In Slopes, if both actual coordinate sets lie in such boxes and
+all slopes belong to a coset of multiplicative rank O(log N),
+two distinct points per line express the slope as a ratio
+of two linear forms on the additive difference parameters.
+The product of the new side lengths increases by at most
+3^t per box, so remains polynomial. The preceding generalization
+counts only N^(o(1)) distinct slopes, contradicting N. This
+rules out a specific rational additive-box/multiplicative-box
+structure, not arbitrary rich affine fibers.
