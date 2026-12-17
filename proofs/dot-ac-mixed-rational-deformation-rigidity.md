@@ -73,3 +73,75 @@ a true long arithmetic progression of abscissae on a single
 line forces a low-degree map preserving the associated mixed
 equalities to satisfy g(T+1)/g(T)=constant identically, hence
 to be constant, even if a separate transversal has low energy.
+
+## Robust cuts using only a few true collisions
+
+Under the uniform slope marginal on M named directions (any
+conditional point law), a moving family as above preserves at most
+  m![(6D−1)N^(2ρ)/M]^m
+of the true collision mass under an all-law failure. Indeed color
+marked directions in ≤4D−1 independent colors, and isolate the
+≤2D unmarked ones. On each color a joint collision which also
+preserves the deformed product has necessarily balanced slope
+counts. Apply Fourier Minkowski to the lifted group containing the
+true label and g(r) over the function field. With unconditional
+weight 1/M per slope, the order-2m norm of a color of n directions
+is at most (m!)^(1/(2m)) sqrt(n)/M. Summing and applying
+Cauchy–Schwarz bounds the unconditional preserved collision mass by
+m![(6D−1)/M]^m. Divide by the true energy ≥N^(−2ρm).
+The same proof for nonuniform slope weights replaces 1/M by their
+squared sum.
+
+For each exact degree e≤D, the preserved equality of one actual
+collision is bihomogeneous of bidegree (m,m) on P^e×P^e and hence
+a degree-m cut in its Segre embedding. At any stage after j such
+cuts, the number of irreducible components is ≤binom(2e,e)m^j
+by the degree form of Bézout, also counting components that a
+new cut retains entirely. Choose one moving curve in each
+positive-dimensional component. A new independent true collision,
+conditionally sampled under failure, keeps such a component only
+if it also keeps the chosen curve. The previous bound and a
+union bound show that 2D independent true collisions cut every
+positive-dimensional component with probability 1−o(1), provided
+m is fixed, M≥N^(2ρ+ε), and D=o(log N). Each successful new cut
+drops the dimension of every remaining positive-dimensional
+component by at least one. This is measured in the full
+coefficient space up to scalar, not a local tangent test.
+
+## Separated two-coordinate Shifts deformations
+
+For a Shifts input suppose a moving family g_t(U)k_t(V) of
+nonzero rational functions of degrees ≤D preserves all actual
+mixed collisions, and at least one column map moves modulo
+scalars. In each valuation on the function field of the family,
+at most 2D named left values and 2D named right values differ
+from their respective baseline valuations. Each normalized value
+on one side occurs on at most b physical edges globally
+(distinct raw endpoints and at most b factors). Thus at most
+4Db edges differ from baseline for the product at a given place.
+The same private-marker packing gives, under failure, at most
+(8Db−1)(m!)^(1/m)N^(2ρ) physical edges differing at any place.
+On the rest, the deformed products are all proportional, by
+their divisors. Two regular specializations therefore place
+these residual pairs (u,v) on one curve A(u)D_0(v)=κ, with
+degrees ≤2D in each coordinate and at least one nonconstant
+factor.
+
+Each original (h,c_L,c_R) cell lies on its positive-slope
+affine line v=(c_L u+h)/c_R. Unless the line is a component of
+the curve, it contributes at most 4D physical edges by the
+degree bound and distinct raw endpoints. There is at most one
+positive-slope line component: two such lines would make
+D_0 invariant under a nonidentity real affine change of
+positive slope; that change has infinite order, impossible
+for automorphisms of a finite rational function field extension.
+If a factor is constant there are no such line components.
+A single component v=a u+s with s≠0 meets at most b distinct
+h, since h=s c_R. Hence every such deformation yields AC if
+  bN²(N−b)_+ > 4Db²N+(8Db−1)(m!)^(1/m)N^(2ρ).
+This covers b=1, D=o(N), but not arbitrary b. For example
+with b=N take c_i=h_i and every row normalized on v=u+1.
+The varying quotient (u−t)/(v−1−t) is then identically 1,
+even on rows with excellent energy obtained by distinct
+private-prime u. The high budget allows genuine compensation
+between the columns.
