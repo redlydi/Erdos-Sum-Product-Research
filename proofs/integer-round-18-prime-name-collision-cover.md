@@ -5,9 +5,9 @@
 ## 1. General bounded-height multiplicative moment
 
 Fix d,m and let X consist of distinct nonzero algebraic numbers of absolute degree at most d and logarithmic absolute Weil height at most H>=3. For nonnegative weights c on X,
-[
+$$
  E_m^\times(c)\le \exp(O_{d,m}(H/\log(2+H)))\left(\sum_{x\in X}c_x^2\right)^m .
-]
+$$
 This bound holds even if the full compositum has unbounded degree.
 
 Let L be the compositum of normal closures of all x, G=Gal(L/Q). Work in the finite-dimensional Q-span of conjugate tensor classes [x] in L^×⊗Q. Each individual orbit factors through a quotient of order <=d!, so the rational nontrivial isotypic name list I(x) has length <=d!. The intersection of the kernels fixes [x]. Its fixed field F_I has absolute degree <=d! because it lies in the normal closure of each x whose list is I. The field F_I depends only on I. For every automorphism in this intersection the quotient σ(x)/x is torsion in that normal closure. Choose one integer W annihilating the roots of unity of every field of degree <=d! (Northcott, or φ of the order). Then x^W lies in F_I, has height <=WH.
@@ -29,21 +29,21 @@ Translation by a base-field element p leaves balanced additive energies unchange
 ## 3. Application: arbitrary reduced rational index maps
 
 Fix d,k,m. Let H_index be any affine rational GAP with at most d directions and integer indices bounded by D, without height restriction, and let Φ=A/B be a nonconstant reduced rational map of degree <=k, B nonzero. X is any finite set of distinct positive rational numbers with Φ(x) defined and in H_index. Then
-[
+$$
  E_m^\times(c)\le D^{o_{d,k,m}(1)} (\sum c_x^2)^m .
-]
+$$
 If Φ is **not a polynomial**, then also
-[
+$$
  E_m^+(c)\le D^{o_{d,k,m}(1)} (\sum c_x^2)^m.
-]
+$$
 There are no restrictions on leading coefficients, on Φ(0) or Φ(∞), or on the number, rationality, or multiplicities of its poles. The additive exception is necessary, already for Φ=X on a long integer interval.
 
 Use the simultaneous fixed-parameter, bounded-height specialization of XVII. Here A-sB is not assumed monic. For each distinct index s choose a GAP representation, preserve actual degree and nonzero leading coefficient of A-sB (higher coefficients zero if necessary), the nonzero resultant of A,B, actual distinct indices, and nonzero label condition. If A-sB has identically zero constant at the original parameters, remove all factors X at that index, preserving their multiplicities by equality/inequality constraints. The retained nonzero-root polynomial has positive degree for every occupied finite nonzero label. Preserve each true collision by the independent-slot root norm, clearing powers of the nonzero leading coefficients of the polynomials in that norm. The resulting polynomials have bounded degree in the shared parameters and coefficients polynomial in D. The fixed-dimensional arithmetic specialization lemma of [Round XVI](integer-round-16-projective-cross-chart-intersections.md) yields a common parameter field K of bounded degree and height O(log D); all chosen indices distinct, nonzero finite roots have heights O(log D) and degrees bounded absolutely. A root determines one index, each index has at most k physical labels and at most k retained roots. Every true physical relation admits at least one specialized assignment of nonzero roots. Apply §1 to the multi-assignment weights, which cost only a bounded factor.
 
 For addition choose one finite geometric pole p of Φ (B(p)=0, A(p)≠0); it exists exactly when reduced Φ is nonpolynomial. Include p as one extra specialization parameter and the two indicated tests. The initial parameter point is permitted to be algebraic. With k' the maximum degree of A,B kept by tests, the polynomial
-[
+$$
  W^{k'}\big(A(p+1/W)-sB(p+1/W)\big)
-]
+$$
 has constant leading coefficient in W equal to A(p)≠0, independent of s. Every u=z-p for an assigned root z is nonzero and its inverse W=1/u satisfies that equation. All coefficients are S_0-integral and leading coefficient an S_0-unit for a common set S_0 of rational primes from denominator primes of the fixed shared parameter values and numerator/denominator primes of A(p). Their total log product is O(log D) at bounded field degree, hence |S_0|=O(log D/loglog D). In particular all specialized u have only nonpositive valuations outside S_0, and h(u)=O(log D). Balanced additive collision equality is preserved under the common translation by p. Apply §2 to u and the same weights. Multiple indices, nonproper GAP representations and inconsistent root assignments cause no issue because each actual collision is covered by at least one assignment, and the total squared weight of all assigned roots is bounded by O_k(sum c_x²).
 
 The proof also covers any fixed-parameter, fixed-degree, polynomial-height-coefficient dictionary of equations F_s(X)=0 in place of A-sB if each has fixed positive degree after specialization and disjoint full finite nonzero geometric root sets across distinct s (retain their resultants after removing zero factors). For the additive claim it suffices to have a shared evaluation point p in the bounded-degree parameter field with F_s(p) a unit outside one common O(log D/loglog D) prime set and all coefficients integral there. In particular a common nonzero evaluation independent of s suffices, even if the equations are not monic. This is strictly a supplied bounded-complexity dictionary theorem, not an extraction from arbitrary simultaneous support deficits.

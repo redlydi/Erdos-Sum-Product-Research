@@ -1,0 +1,45 @@
+# Can physical three-seed dictionaries be converted into a cheap valuation transcript?
+
+**REFUTED as an implication from the dictionary conclusion, even with either one of the two fixed support deficits.** There are two actual families, one with |AA|≤n^(5/3) and |A+A|≫n², the other with |A+A|≤n^(5/3) and |AA|≫n². In each, a physical seed set B⊂A has |B|≤n^(7/12) and every root outside O(n^(13/24)) exceptions has polynomially many pairwise vertex-disjoint genuine three-seed reconstructions in **one common operation**. The used seeds are distinct and none is the root. The same root also has an actual reconstruction with the other top operation and three coded operands at the next level. Nevertheless every prime valuation is binary. A block protocol cannot identify even one actual reconstruction of a typical root by making o(log n) first-operand valuation queries, regardless of communication back from the other operand. On the small-product example **no legal original paired scan**, not even a fully coupled one, has a sparse actual joint-light mask on substantial mass.
+
+This tests a proposed bridge between the common-operation dictionary and [interactive forecast](integer-round-18-interactive-batch-forecasts.md) mechanisms. The same fixed number d=1/3 and a genuine power improvement below the seed exponent 1−d hold in the two examples. These examples separate consequences; neither is a simultaneous-deficit counterexample.
+
+## Shared disjoint stripe construction
+
+Write roots as ℓ(a,b) with local layer ℓ from a fixed four-element set, and two half-words a,b each having S possible values. Thus n=4S². Take T=floor((S²)^(1/24)) distinct first-half tags L_i and distinct second-half tags R_i. In each layer the ith palette contains the two stripes
+
+    (a,R_i) for a outside all L-tags;    (L_i,b) for b outside all R-tags;
+
+it also contains (L_i,R_i). Different palettes are disjoint, including their corners, precisely because cross-tag intersections have been removed. Each has O(S) elements, so their union has O(n^(13/24))≤n^(7/12) seeds for large n. Outside O(TS)=O(n^(13/24)) roots neither half is tagged. For every such root the three objects selected below from the ith palette lie in three different cells of the array, and none is the root. Different i give disjoint true triples. If desired, split the T palettes into order sqrt(T) groups of order sqrt(T) palettes each: this gives polynomially many disjoint dictionaries with polynomially many disjoint witnesses per dictionary. All counts concern actual elements of A, not three symbolic words in an external alphabet.
+
+### Multiplicative first, additive at the next depth
+
+Let a,b be binary words of length m; take the corresponding squarefree monomial g(a,b) in 2m distinct primes greater than 5. Take the four layers ℓg(a,b) for ℓ in {1,2,5,6}. Unique factorization makes all entries distinct and squarefree. Each typical root satisfies for every i
+
+    ℓg(a,b) = [ℓg(a,R_i)] [g(L_i,b)] / [g(L_i,R_i)].
+
+The three other local layers with payload (a,b) give an additive three-operand reconstruction since 1+6=2+5. These three operands are all typical themselves, hence each has the preceding three-seed reconstruction (use different palettes if desired). The product set has exactly 10·3^(2m) values by separate prime blocks, so |AA|≤n^(5/3) for large m. Choose each new payload prime larger than twice the product of the preceding payload primes: the sums in the multiplier-one layer then identify the unordered monomial pair. Indeed divide with remainder by the newest prime. For mixed presence the two coefficients are the individual smaller monomials; for common presence or absence use induction on their smaller sum. The three cases are distinct by positivity and no carry. Thus |A+A|≫n².
+
+In any original resolving scan of paired least-significant-first prime bits, all 2m payload low bits must be asked: an unqueried one can be flipped with every previous answer unchanged, within the same local layer. Conditional on the entire legal original prefix, the two still-unread payload bits at whichever fresh payload prime the scan chooses are independent fair bits. Queries outside the payload only use the independent local layers (or have constant answers); they supply no information about unread payload. Thus the original joint-light indicators, taken in chronological order of first payload queries, are iid Bernoulli(1/4) even for arbitrary predictable tie choices. Other primes can only add to their number. The probability of fewer than c log n distinct actual joint lights is exponentially small in m for sufficiently small absolute c. In particular no rearrangement driven by these dictionaries creates a sparse lawful scan. Supplying information about unqueried bits to the original scheduler would change the scan model.
+
+### Additive first, multiplicative at the next depth
+
+Take K=64, m digits in each half, M=K^(2m). For u=(a,b) form its ordinary base-K index t_u∈[0,M−1], which is the sum of a first-half and a second-half function. Put P=4M, Q=product_(p≤P) p² and
+
+    c_u = B0+Q t_u,       B0=1+Qk.
+
+Choose positive k so all c_u are squarefree, and so their four layers ℓc_u, ℓ∈{1,2,3,6}, are distinct. Such k exist arbitrarily large. For p≤P no p divides any c_u. For p>P and fixed u, p²|c_u excludes at most H/p²+1 of k∈[1,H]; only p≤sqrt(1+Q(H+M)) need be considered. The union over all u and such p costs at most MH/P+O_(M,Q)(sqrt H), less than H/2 eventually. Avoid also the finitely many B0 solving an unintended layer equality or nontrivial equality of products c_u c_v=c_j c_l: if the unordered pairs are different, comparison of the two monic quadratics in B0 gives a nonzero polynomial since the base offsets are distinct. This is existence for each fixed m, not a uniform height bound. All actual layer entries stay squarefree because gcd(c_u,6)=1.
+
+Write c(a,b)=c_u. The primary triple is
+
+    ℓc(a,b) = ℓc(a,R_i) + ℓc(L_i,b) − ℓc(L_i,R_i).
+
+Because 1·6=2·3, each typical root is also a genuine product quotient of three other local layers at the very same payload, all having primary codes. For fixed ℓ,ℓ', the number of sums ℓc_u+ℓ'c_v is at most 757^(2m): in each base-K digit the coefficient lies in [0,12·63]. Carries can only reduce the number of sums. Consequently |A+A|≤16·757^(2m)≤n^(5/3) eventually, since 757<64^(5/3). The Sidon products in the multiplier-one layer imply |AA|≥M(M+1)/2≫n². The mere fact that the additive code is a sublinear dictionary does not supply a low-query selecting protocol here either. No sparse-mask impossibility for this second example is asserted.
+
+## The exact obstruction to reading a witness via prime valuations
+
+Fix the whole driving operand y. At each X-sender block of r prime valuations there are at most 2^r possible vectors, even if names depend on the entire public transcript or exponents at undesignated primes are allowed. Encode the actual binary valuation vector in r bits; a coarsened answer can be reconstructed as well. Every Y message can be recreated given y and the preceding public transcript, so it costs nothing in THIS counting bound. For fixed y, distinct terminal transcripts with X-query budget q or less have at most 2^q possible leaves, by the binary prefix-tree bound (public stopping and message timing; spending redundant queries does not help). If the set of X candidates on a successful leaf has size ≤K0, the original successful pair mass is therefore at most K0·2^q/n. In particular a returned, role-ordered actual witnessed representation determines x exactly in either top operation. Allowing a different choice among the many disjoint codes for each true pair cannot increase this upper bound. An opaque X-message supplying an additional b bits can be counted by replacing q by q+b. The statement concerns the controller driven by Y, NOT an algorithm already given both Y and the full product as free inputs.
+
+With product forecasts rather than raw communication, any label that lets Y recover one exact seed triple for X similarly faces the [true-product forecast/training converse](integer-round-18-forecast-training-converse.md), since the reconstruction identifies X. Merely giving a palette number without selecting its actual three operands is cheap but does not perform that task. It is still possible that **both** independent support deficits force an additional alignment between witnesses and true product fibers; the common dictionary statement, the number of disjoint reconstructions and even its depth-two strengthening alone do not provide this extra interface.
+
+[Finite interface checks](../experiments/round-18-dictionary-valuation-interface.js) verify 2,064 disjoint physical primary triples, 712 opposite-top reconstructions and exactly 65,610 multiplicative support values on the finite layered fixtures. These finite substitutions test the array identities; the asymptotic claims, squarefree shift choice, and sparse-mask obstruction are proved above.
