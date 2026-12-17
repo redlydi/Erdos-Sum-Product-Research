@@ -60,3 +60,16 @@ There is a different sufficient condition which holds without any randomness or 
 To see this take a single representative of each residue in \(B\bmod P\); the signed sums of this set with \(PB\) are injective by reduction modulo \(P\). Thus it is enough that \(B\bmod P\) have \(2^{m-o(m)}\) elements.
 
 In particular it suffices that the pivots carry at least \(1/3-o(1)\) of the total logarithmic weight of the generators. To check this put \(W=\log\prod_{g\text{ in }B} g\), \(\alpha=\min(1/2,\log P/W)\), so in this case \(\alpha=1/2-o(1)\). On the layer of words of weight \(j=\lfloor(\alpha-m^{-1/3})m\rfloor\), the average logarithmic value is \(jW/m\). For all sufficiently large \(m\), Markov gives a fraction at least \(m^{-1/3}\) of elements strictly below \(P\). They occupy distinct residues. The layer has \(2^{mh_2(\alpha)-o(m)}=2^{m-o(m)}\) elements by Stirling. This selector criterion says nothing if the weights are uniformly balanced and few pivots cannot distinguish the residue classes.
+
+## Exact uniqueness from polynomial-size pools
+
+With the same fixed digit bound \(L\) and sum length \(h\), set \(K=(L+1)^{2h}\). From pools with \(M/r^K\to\infty\), with probability \(1-o(1)\) **every** \(h\)-term sum is unique as a multiset. The binary two-sum case already holds if \(M/r^{10}\to\infty\).
+
+For a minimal non-permutation block, remove every common monomial factor across its terms. Then the coordinates constant within this block can be omitted from specifying it, and each of the \(t\ge1\) varying positions has a normalized signature of exponents in \(\{0,\ldots,L\}\) with minimum zero. There are at most \(\binom r t K^t\) patterns for fixed block shape. For binary four-term blocks, signatures with exactly one zero are impossible: reducing the signed equation modulo a prime dividing that coordinate's generator would leave a single nonzero term, by coprimality. There are then at most ten varying signatures, so use \(K=10\) in that case. A non-permutation equality of two two-term sums necessarily has one minimal block of four terms.
+
+For a fixed pattern choose a signature block of \(k\ge t/K\) positions. Condition only on the other \(t-k\) sampled generators in the varying positions. Constant positions have already been factored out and are irrelevant. As before, minimality makes the polynomial in the selected product nonzero at every candidate relation, so there are at most \(L\) allowed products. The conditional probability is at most \(L\binom{M-t+k}{k}^{-1}\le L(k/(M-r))^k\). For all large \(r\), \(x\mapsto(x/(M-r))^x\) is decreasing on \([1/K,r]\), so this is at most \(L(t/[K(M-r)])^{t/K}\). With \(\binom rt\le(er/t)^t\), the union bound is at most a fixed multiple of
+\[
+  \sum_{t=1}^r
+  \left(\frac{e K^{1-1/K} r}{(M-r)^{1/K}}\,t^{-(1-1/K)}\right)^t=o(1).
+\]
+The bounded number of block shapes depends only on \(h\). This exact result is still a selection theorem, not a uniform assertion about fixed cubes.
