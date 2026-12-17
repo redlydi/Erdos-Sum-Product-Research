@@ -73,3 +73,15 @@ Let \(B\) be the first \(m\) positive odd integers and \(G=\{2^i:0\le i<d\}\). T
 If \(d\ge n^\varepsilon\) for any fixed \(\varepsilon>0\), the same arbitrary overlapping progression model satisfies \(\min(|A+A|,|A-A|)\gg_\varepsilon n^2\), uniformly in \(q,B\). More generally when \(d/\log n\to\infty\) the entropy loss from \(2\log_2 n\) is \(O(\log n/\log(d/\log n))\).
 
 Indeed take \(h=\lfloor d/2\rfloor\) and orient \(q\) so \(w=v_p(q)>0\). In each maximal exponent interval of length \(l\ge d\), retain every full block of length \(h\) whose initial element \(b'\) has \(\lfloor v_p(b')/w\rfloor\equiv0\bmod h\). There are at least \(\lfloor l/h\rfloor-1\) retained blocks, so at least a third of all points survive: for \(l\ge2h\), \(\lfloor l/h\rfloor-1\ge l/(3h)\). Along each orbit \(\lfloor v_p(x)/w\rfloor\) increases by exactly one per multiplication by \(q\), so this aligns blocks unambiguously. Now for the retained uniform \(X=B'_0 q^I\), the valuation recovers \(I\) as \(\lfloor v_p(X)/w\rfloor\bmod h\). Thus \(J=0\) in the preceding extension, \(\alpha=1/h\), and \(U\ll\log n/h\) after including \(h_2(1/h)\). Choose \(\delta\) comparable to \(\sqrt{\log n/h}\); the entropy inequality gives the stated loss, using also \(H(X)\ge\log_2(n/3)\). In the polynomial case the loss is \(O_\varepsilon(1)\), proving the positive proportion.
+
+## Fixed signed sums and an obstruction to near-uniqueness
+
+**PROVEN.** For any fixed $k\ge2$ and signs $\sigma_i\in\{-1,1\}$, all the profile and support estimates extend to $\sum_{i=1}^k\sigma_i X_i$ for iid copies and to $\sigma_1 A+\cdots+\sigma_k A$, with leading factor $2$ replaced by $k$, constants depending on $k$, and $0<\delta\le e^{-2}/k^2$. In particular the geometric blocks with $d\ge n^\varepsilon$ have signed sumsets of size $\gg_{k,\varepsilon}n^k$.
+
+Indeed, condition on all $k$ prefixes. If all the conditional digit entropies $a_i$ are at most $\delta$, add digits successively using the local entropy bound above at threshold $k\delta$. Intermediate entropies are at most $k\delta$, the next digit is independent of the partial sum, and $\log(1/(k\delta))\ge\tfrac12\log(1/\delta)$. The total loss is $O_k(\sum_i a_i/\log(1/\delta))$. Otherwise, the sum entropy is at least $\max_i a_i$, so the loss is at most $\sum_{i\ne l}a_i 1_{a_l>\delta}$: choose a maximal index $l$ and bound by the sum of the others. Its mean is $k(k-1)e_j\Pr(a_1>\delta)$, to which the same digit-profile proof applies.
+
+**REFUTED strengthening.** Even complete long blocks do not force almost all pair sums to be unique up to permutations. Fix an integer $q\ge3$ and take
+$$
+ A=\{q^i(1+q^j):0\le i<m,\ 1\le j\le m\}.
+$$
+Base-$q$ digits give $n=m^2$ and $d=m$. Every four distinct exponents in $\{0,\dots,m-1\}$ give three pairings, hence three different two-element multisets of $A$ summing to the same number. Different quadruples of exponents give different sums by their digits. Therefore $\binom{n+1}{2}-|A+A|\ge2\binom m4\gg n^2$.
