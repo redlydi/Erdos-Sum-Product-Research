@@ -68,3 +68,46 @@ This allows each original star to be split into that many
 fixed-support pieces. It does not show that the splitting is
 compatible across both ends, nor that arbitrary raw endpoints
 satisfy the sparse-prime hypothesis.
+
+## Normalized sparse pair criterion for arbitrary center budget
+
+A stronger arbitrary-b criterion needs no within-prime exponent
+bound. Suppose a fixed positive fraction of a row's physical edges
+has at most D=o(log N) nonzero prime-coordinate valuations across
+its two normalized coordinates after dividing each column by a
+fixed rational gauge for that whole row. Prime-coordinate here
+distinguishes the two columns at the same prime. Then the row has an
+iid law with E_m≤N^(−2m+o(1)) at every fixed m.
+
+Partition qualifying physical edges by their support template (the
+set of active prime-coordinates, regardless of sign). In a fixed
+template of size ≤D the normalized endpoint pairs are in a coset of
+a subgroup of joint rank ≤D. The rank-bounded
+[center-walk estimate](dot-ac-unrestricted-growing-moment-savings.md#shifts)
+therefore bounds the multiplicity of the template by
+O_l(b[2^l+b^(1/l) exp(C_l(D+1)/l)]) for each fixed l. For any ε>0
+choose l>B/ε; the bound is ≤b N^(ε+o(1)) for large N. Thus there
+are N^(2−o(1)) templates, in the sense that their number is
+≥N^(2−ε) for every fixed ε>0 once N is large enough (up to
+adjusting ε slightly in the preceding estimate).
+
+Choose one physical representative per template, and independently
+orient every prime-coordinate to allow only one sign. Retain at
+least 2^(−D) of these representatives by averaging. There is no
+cancellation within a column valuation in products of retained
+labels. Hence a fixed first m-tuple fixes the union of ≤mD
+coordinates that all matching labels must occupy. There are at most
+2^(mD) templates therein and only one representative per template.
+Consequently the uniform law has E_m≤2^(m²D)/L^m=N^(−2m+o(1))
+with L retained labels. This argument leaves all prime depths and
+magnitudes unrestricted.
+
+A different sufficient route for raw sparse pairs is center
+separation: if any two distinct m-products of the covering factors
+in either column have a quotient supported on more than 2mD primes,
+then an equality of normalized products among raw-sparse pairs
+forces both raw product equalities. Indeed the raw ratios from two
+m-lists are supported on ≤2mD primes, and equal the corresponding
+center product ratios. Applying the forbidden-role thinning yields
+the raw joint bound in this setting. Neither sparsity after one gauge
+nor center-product separation has been deduced from general failure.
