@@ -25,3 +25,17 @@ Translating the whole \(B\) by one representative of each residue of \(A\bmod M\
 ## The remaining arithmetic step
 
 To close this route it would suffice to find an additional prime-power probe with both a dense residue and entropy gain larger than \(C_\delta\) in any such core **using its multiplicative ambiguity**. It is not enough to count the balanced prime thresholds or to assume their conditional entropies add: their residue information may overlap. The [matched CRT shadows](local-shadow-obstruction.md) realize many balanced one-bit prime tests with small sums while making the full product almost injective. This is why a proof of the remaining step has to exploit actual product representations, not merely prescribed congruence shadows.
+
+
+## Strengthening: information per logarithmic mass loss for every modulus
+
+In fact the congruence core can be chosen to satisfy, simultaneously for **every** integer \(D\ge1\),
+\[
+ H(X\bmod D\mid X\bmod M)
+ \ \le\ \frac{8}{\delta}\left[-\log_2\left(
+       \max_a\Pr_{Y\in B}[Y\equiv a\bmod D]\right)\right].
+ \tag{1}
+\]
+Run the same greedy construction but allow arbitrary moduli and choose any violating residue event of positive conditional density \(\beta\) on \(B\), with information gain \(>(8/\delta)\log_2(1/\beta)\). Update by the least common multiple. There are finitely many steps because strictly positive information gain verifies that the residue partition of the finite support of \(X\) is strictly refined. The total log loss in \(B\) is at most \((\delta/8)\sum\mathrm{gain}\le\delta N/8\), even if some events have density one. At termination take the densest residue of each \(D\) to obtain (1). The three earlier conclusions follow with \(C_\delta\) slightly larger than \((8/\delta)\log_2(1/\eta_\delta)\).
+
+One may also take \(M\) to be the gcd of all differences from one fixed element of \(B\): this gcd is a multiple of the final \(M\), its class contains all of \(B\) and therefore equals \(B\) within \(A\), and (1) at that modulus shows that replacing \(M\) adds zero entropy. Thus the missing arithmetic object can be a composite test: the sufficient contradiction is any residue restriction on \(B\) whose conditional residue information in \(A\) exceeds this explicit information-per-mass threshold.
