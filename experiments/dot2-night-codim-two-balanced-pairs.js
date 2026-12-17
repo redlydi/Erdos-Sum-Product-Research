@@ -2,7 +2,7 @@ const V=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(a||b)V.push([a,b]);
 const mod=x=>(x%3+3)%3, dot=(a,b)=>mod(a[0]*b[0]+a[1]*b[1]);
 const results=[];
 for(let t=4;t<=10;t++){
- let tot=0,saving=0,res=[];
+ let tot=0,saving=0,opposite=0,res=[];
  function rec(w,lo){
  if(w.length<t){for(let j=lo;j<8;j++)rec([...w,j],j);return;}
  const c=w.map(j=>V[j]),u=c[0];if(c.every(v=>!mod(u[0]*v[1]-u[1]*v[0])))return;
@@ -16,8 +16,12 @@ for(let t=4;t<=10;t++){
   if(c.some((_,k)=>k!==i&&k!==j&&[...equal[k]].every(l=>l===i||l===j)))good=true;
  }
  if(good)saving++;else res.push(w);
+ let use=false;for(let i=0;i<t;i++)for(let j=i+1;j<t;j++)if(!mod(c[i][0]+c[j][0])&&!mod(c[i][1]+c[j][1])){
+  const outside=c.filter((_,k)=>k!==i&&k!==j),q=outside[0];
+  if(outside.some(v=>mod(q[0]*v[1]-q[1]*v[0])))use=true;
+ }if(use)opposite++;
  }
- rec([],0);results.push([t,tot,saving,res.length]);
+ rec([],0);results.push([t,tot,saving,res.length,opposite]);
 }
-if(JSON.stringify(results)!=="[[4,30,0,30],[5,80,72,8],[6,168,168,0],[7,216,216,0],[8,120,120,0],[9,0,0,0],[10,0,0,0]]")throw Error(JSON.stringify(results));
+if(JSON.stringify(results)!=="[[4,30,0,30,0],[5,80,72,8,32],[6,168,168,0,96],[7,216,216,0,96],[8,120,120,0,0],[9,0,0,0,0],[10,0,0,0,0]]")throw Error(JSON.stringify(results));
 console.log(JSON.stringify(results));
