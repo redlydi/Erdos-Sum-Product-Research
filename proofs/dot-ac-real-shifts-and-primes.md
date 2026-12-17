@@ -73,3 +73,51 @@ primes after fixing N and m. It does not impose a simultaneous
 rational origin on the examples selected at different primes.
 The split-field lemma is from the cited paper; its application here
 concerns the specific Slopes and Shifts collision tests.
+
+## 4. A polynomial prime cutoff for existence (not exact polynomial transport)
+
+For unbounded N=2^d, d a power of two, the counterexample existence
+in §3 holds already for every p>N^C for an absolute constant C
+(independent of m), with fixed Shifts budget B. The threshold
+that preserves the entire probability polynomial need not have
+this uniform C. For existence additional collisions on reduction
+are harmless.
+
+In the ordinary real Slopes box construction choose points
+and distinct slopes integral with every conjugate bounded by a
+fixed constant, using the fixed additive and unit boxes and lines
+through the origin. A nonzero structural difference has integral
+norm of absolute value at most a fixed constant to the power d,
+so p>N^C preserves all required distinctions and nonzero data.
+
+For Shifts in §1 replace integer shifts L+j by distinct positive
+algebraic integers h_j in a fixed-radius translated additive box.
+Choose them greedily so that h_j/q are all distinct over (j,q).
+Each prior h and pair of units q,q' forbids at most one value,
+so at most N|Q|² choices are forbidden. This grows only
+exponentially in d with a fixed base because the unit box radius
+is fixed. The additive box radius can be made a sufficiently
+large fixed constant. Next take M from another translated
+fixed-radius additive box, ensuring positivity of M+x and M+x+q.
+Each pair of possible raw endpoints with unequal coefficients
+h_j/q forbids one value of M; there are at most
+O((N|X||Q|)^2) such equations. This is again exponential in d
+with a fixed base, so choosing the box radius large enough works.
+Within equal coefficients use the same matching as before. All
+centers and endpoints are integral, since q is a unit. All their
+conjugates, and those of normalized labels and shifts, are
+uniformly bounded in d and p. The shift sum support is no longer
+an arithmetic progression, but is bounded by the m-fold
+additive box size (C_1 m+1)^d. The unit product bound is unchanged.
+Both support exponents are still O(log m) as functions of N.
+
+Now use a degree-d field split at the chosen p via the cited
+Lemma 7.1. At p>N^C, after enlarging C, norm bounds preserve
+every required endpoint, label or nonzero input distinction
+needed for admissibility. The support of the m-fold mixed
+group products cannot increase on reduction (all inputs are
+defined), so its same cardinality bound gives high energy for
+every law. This proves existence with a common polynomial
+cutoff and a fixed B; it neither preserves every unequal
+m-fold result uniformly in m nor gives a rational source
+configuration independent of the prime.
