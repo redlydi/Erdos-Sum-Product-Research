@@ -156,3 +156,61 @@ The product of the new side lengths increases by at most
 counts only N^(o(1)) distinct slopes, contradicting N. This
 rules out a specific rational additive-box/multiplicative-box
 structure, not arbitrary rich affine fibers.
+
+## Near-diagonal moments for many forms and arbitrary exponents
+
+Let q_i be M distinct positive rational numbers, represented up to
+a common scale by
+  q_i=∏_(j=1)^s a_(j,i)^(e_j),   A_i=∏_(j=1)^s a_(j,i),
+with positive integer a_(j,i), fixed s, and common signed integer
+exponents e_j of unrestricted size. Suppose the gcd of every k+1
+distinct A_i is at most K, with k fixed, K≥2 and
+log K=o(log N log log N). There is one probability law with
+order-m product energy M^(−m)N^(o_m(1)) at every fixed m.
+
+Split by whether the product of active primes of q_i (the radical of
+its nonzero valuations, regardless of sign) is greater than K^(2m).
+If the high-radical case contains at least half the indices, for each
+one choose a squarefree divisor d_i of its radical exceeding K^(2m)
+with d_i≤K^(2m+1), or a single prime >K if no such bounded choice is
+available. The bounded choice follows by multiplying active primes
+≤K until first crossing, unless some prime itself exceeds K.
+Draw an arc i→j (j≠i) if some divisor of d_i greater than K divides
+A_j. Each such divisor meets at most k indices by the joint gcd
+assumption, and there are N^(o_m(1)) possible divisors via the fixed
+divisor bound (for a single large prime the count is constant).
+Thus an independent subfamily of size M N^(−o(1)) exists by
+bounded average degree on all induced subgraphs. In a product
+collision cancel common indices. Every active prime of a residual
+q_i must occur in another slot, and there are at most 2m−1 such
+slots. Hence the selected divisor d_i shares a divisor >K with at
+least one other A_j (immediate for a single prime); this is forbidden.
+Only permutations collide on this subfamily.
+
+Otherwise at least half the indices have at most
+O_m(log(2K)/log log(3K))=o(log N) active primes. Randomly orient
+each prime to allow only one nonzero sign to retain M N^(−o(1))
+values. A first m-list then restricts every opposite member
+to the group on its O_m(o(log N)) active primes, say S. Any such
+S-prime group contains at most N^(o(1)) distinct q_i from the
+original sequence. In fact if the S-part of A_i exceeds K, choose
+one factor D=pD_0>K with p in S and D_0≤K S-smooth by crossing
+the threshold one prime occurrence at a time. There are only
+N^(o(1)) such D by the smooth-count argument above, and each
+hits ≤k indices. On the other indices every S-part of a_(j,i)
+is ≤K, giving a subpower number of tuples of S-parts; the tuple
+determines q_i whenever q_i is itself an S-number, even for
+arbitrarily large e_j. Hence the matched list has N^(o(1))
+possibilities, proving the energy estimate.
+
+For fixed-degree primitive homogeneous forms in a projective chart
+of small pair determinants, their product is also primitive by
+Gauss's lemma. Apply the homogeneous Vandermonde argument above
+to that product: gcd of k+1 values is bounded by the appropriate
+fixed power of L for k the total degree. This extends the one-linear-
+form case to ratios and signed powers of several forms with
+unbounded coefficients and exponent sizes. If these values occur
+in a single multiplicative coordinate of actual labels, joint
+energy is no larger; using one physical edge per selected value
+supports the original iid statement. No such arithmetic chart
+is forced for all real or rational configurations.
