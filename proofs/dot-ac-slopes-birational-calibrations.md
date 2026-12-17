@@ -100,3 +100,81 @@ likewise avoid earlier ordinate coincidences. Fill to the required
 richness. Uniform sampling on the new representatives gives
 energy ≤m!N^(−m) on the full configuration. A calibration on a
 chosen transversal does not control all the other points.
+
+## Almost every pair of true collisions calibrates a large transversal
+
+On any fixed one-point-per-direction transversal of M≥N^(2ρ+ε)
+directions, use the uniform law and let I be its true energy.
+Assume whole-configuration failure, so I≥τ=N^(−2ρm). Then two
+independent ordered collisions conditioned on being true have
+with probability 1−o(1) jointly distinct directions and
+Q(F_v,F_w)=Q(T). The bounds are uniform over the chosen actual
+points. More generally, if the M slopes are partitioned into
+blocks of size ≤L with L N^(2ρ)/M=o(1), almost all such pairs
+use 4m distinct blocks.
+
+For a fixed nonconstant first collision function F of degree at
+most m, Q(T)/Q(F) has at most 2^(m!) intermediate fields: use
+a normal closure of a separable extension of degree ≤m and its
+subgroup lattice. For each proper intermediate field K=Q(φ),
+the divisor of any F_w∈K vanishes in
+Div(P¹ over Qbar) modulo φ*Div(P¹ over Qbar). Color the named
+unramified slopes with d=deg φ≤m colors, with at most one per
+geometric fiber in each color. Isolate the at most 2d−2 named
+ramified slopes. A collision in this quotient within any
+unramified color is a permutation, since a nonzero coefficient
+at an unramified point would force all other geometric points
+of its fiber to contribute. For a color of n terms, the
+L^(2m) norm of the Fourier sum with each weight 1/M is thus
+≤(m!)^(1/(2m)) sqrt(n)/M. Triangle inequality and Cauchy–Schwarz
+over colors bound the quotient energy by m!(3m)^m/M^m. A true
+collision with F_w∈K is among these quotient collisions,
+regardless of point coordinates. Union over fields and divide
+by I to get o(1). The constant first F likewise accounts for
+at most m!/M^m before conditioning.
+
+For any two designated slots of one true collision, the event
+that their block agrees has unconditioned mass ≤(L/M) I^(1−1/m)
+by the local Fourier bound and the bound L/M on the sum of
+squared block probabilities. For one slot of the second
+collision and a fixed block of the first, the corresponding
+bound is (L/M) I^(1−1/(2m)). These give the claimed rainbow
+property by a union bound. Under failure one can take the
+[disjoint determinant alphabets](dot-ac-slopes-disjoint-projective-minors.md)
+as the blocks after discarding their small remainder.
+
+For random independent points on the N² actual choices per
+direction, a pair on disjoint 2m-element direction supports
+imposes two independent planarity equations on each support:
+the two rows with coefficients v_r and r v_r are independent
+because those directions differ. The combined four equations
+have probability ≤N^(−8) by pivot exposure. Averaging the
+preceding collision-pair assertion over these points forces at
+least (1−o(1))N^(8−4ρm) of the independent ordered direction
+pairs to be purely multiplicatively balanced, disjoint and
+birational. This necessary condition is satisfied by the
+Boolean prime cube at all sufficiently large fixed m, using
+its multiplicative support bound; it does not close the gap.
+
+## Entropy of all short collision spans
+
+In the same random transversal let X be the vector of selected
+abscissae and W(X) the rational span of all count vectors of
+its true mixed collisions. Under failure, the
+[exact dictionary lemma](dot-ac-exact-short-word-dictionaries.md)
+on the transversal implies codim W≤R=ceil(binomial(2m,2)N^(2ρ)):
+the relations expressing nonanchors on anchors are independent
+outside the anchor set. Let D_r be the diagonal matrix of
+slopes and t the intercept vector. The event that a fixed
+W occurs implies WX=0 and W D_r X=−Wt (use any row basis).
+After revealing X outside an index set J and its nonpivot
+entries inside, the independent remaining entries are fixed
+uniquely by these equations. Thus the probability conditional
+on any fixed outside revelation is at most
+  (N²)^(−rank([W;W D_r] restricted to J)).
+The rank is at least |J|−R. In particular H(W(X) given any
+specified outside revelation)≥(|J|−R)log(N²) when |J|>R.
+This is a simultaneous constraint across all actual
+transversals, not a payment of τ for each additional equation.
+An upper bound of comparable sharpness on the realizable
+short-relation spans is still lacking.
