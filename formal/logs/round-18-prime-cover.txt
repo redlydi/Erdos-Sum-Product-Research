@@ -1,0 +1,8 @@
+Compiler: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Input: formal/RoundEighteenPrimeCover.lean (passed on standard input)
+Exit status: 0
+
+'RoundEighteenPrimeCover.multiplicative_no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundEighteenPrimeCover.additive_no_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundEighteenPrimeCover.integral_fiber_avoids_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundEighteenPrimeCover.power_fixes_torsion_class' depends on axioms: [propext, Classical.choice, Quot.sound]

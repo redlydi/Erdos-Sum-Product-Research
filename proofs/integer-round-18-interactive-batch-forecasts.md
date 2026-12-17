@@ -1,0 +1,47 @@
+# Interactive product forecasts from additively redundant receiver rows
+
+**PROVEN relative to the Round XVII true-row block inverse.** Under both small supports this gives an arithmetic forecast for a class of genuinely two-way adaptive transcripts, not merely a bound on what happens *if* a forecast is given. The actual number of transcript values and the raw size of the messages from either side are unrestricted in the two-shore theorem. There is also a one-shore variant allowing arbitrary bounded feedback while the other operand sends adaptive arithmetic data of unbounded raw entropy. Neither statement guarantees these controls suffice for an arbitrary sparse coupled scan. The companion [converse](integer-round-18-forecast-training-converse.md) shows why such a guarantee cannot hold at the level of literal controls without extra conditions.
+
+All logs base two, A a set of n positive integers, N=log n; X,Y independent uniform on A and Z=XY. The statements are asymptotic for fixed positive margins. A deterministic finite two-party protocol has a public transcript and a designated sender at each internal node. Its children are distinguished by a message that is a function only of the sender and the past transcript. Consequently each occupied node is an actual rectangle U×V. After conditioning on that node the operands are still independent and uniform on U,V. The terminal transcript is J; write U_J×V_J for its cell. At a **block node** the public rule names a nonempty finite set F of r primes, and the sender's message is the full vector of its valuations on F or any public deterministic function of that vector. Names, depths, sizes, stopping times, and sender can depend arbitrarily on earlier answers. An **opaque node** can send arbitrary sender data. Let
+
+    w(F) = 1+r log(2+N/r),      W = sum of w(F) over the actual block nodes.
+
+For each opaque node ν let p_(ν,z) be any public distribution on its possible messages, and let L be the sum of the realized costs −log p_(ν,Z)(message) on opaque nodes. At a block node we can also supply such a fallback distribution. For nonempty C⊆A define the actual independent-witness score (W' uniform on A)
+
+    a_C(t) = E_(W') log r_(C+A)(t+W'),       t in C.
+
+In particular a_C(t)≤log|C| and it is nondecreasing in C at fixed t. If X sends at U×V the **receiver test** is a_V(Y)≥γN, and if Y sends it is a_U(X)≥γN. Alternatively a receiving set C may pass via the support cap |C+A|≤|C| n · n^(−γ); either test suffices at that node. Write L_bad for the sum of fallback costs from block nodes where the receiver passes neither test. We will not ask that the decoder know which test passed.
+
+## Actual forecast, not an assumption
+
+For any fixed γ>0 there exist Cγ and κ>0 such that the protocol admits public forecast distributions q_z on its leaves with
+
+    −log q_Z(J) ≤ L + L_bad + Cγ W
+
+except on a set of probability ≤n^(−κ) among paths with W≤2N. Constants do not depend on the protocol. Without opaque messages, if min(a_(U_J)(X), a_(V_J)(Y))≥γN then L=L_bad=0 by monotonicity on each shore. Without a fallback just use the assertion on paths where all block receivers pass.
+
+**Proof.** Use the [Round XVII local block table](integer-round-17-product-forecast-controls.md), specifically its uniformity over every fixed sender x and every sufficiently large subset D of its actual receiver row, independent of global support assumptions. At a node U×V with X sending, choose the fixed receiver row V, witness A, and the fixed block F. (One can encode membership in this node or its complement by a base control when applying the local table; only its rectangle is used.) There is a public table Q giving the sender's valuations from z; for every x∈U its mean loss over any subset D⊆V of size at least n^(−η)|V| consisting of receivers passing the score test is at most C w(F), with constants depending on γ. The support-cap form gives the same estimate over every such D when V passes the cap. One may use the cap-form table if the public cap holds and the score-form table otherwise. Thus, for each x, fewer than n^(−η)|V| passing y have loss >2C w(F): otherwise take exactly the set of such y as D. The symmetric argument works when Y sends. Coarsening the vector message only decreases its loss when we push the table forward. If a table gives mass to messages impossible at this node, use its subprobability on the legal children and assign any unused mass to a child; realized losses cannot increase.
+
+Make a distribution at each block node by mixing its arithmetic table with its fallback in equal weights (or use the table alone when no fallback is needed). This costs ≤1+min(table loss, fallback loss), even when the fallback uses z. Use p at opaque nodes. Multiply these transition probabilities along the transcript tree: for each z this gives a normalized public distribution on leaves. At nodes conditioning the original uniform square on reaching that node is essential; the product posterior is **not** asserted to be rectangular. For a fixed ordinal k the nodes at which the kth block is about to be sent are an antichain, even with arbitrarily many intervening opaque steps. Their rectangle probabilities sum to ≤1, so failures at that ordinal have total original probability <n^(−η). Every path under consideration has ≤2N such ordinals. Taking their union costs ≤2N n^(−η), absorbed in n^(−κ). Summing the realized costs on the good paths gives the claimed inequality. This is a forecast law before restricting to an exceptional pair graph, and therefore bounds the mass of its intersection with any such graph.
+
+## Actual alternatives inside the final product cell
+
+Assume |AA|≤n^(2−d), d>0. Fix a<d. On paths with W≤2N and L+L_bad+Cγ W≤aN, except on polynomially small mass the terminal cell contains ≥n^((d−a)/2) alternatives for its *actual* product:
+
+    |{y∈V_J : Z/y∈U_J}| ≥ n^((d−a)/2).
+
+Indeed at most n^a leaves per z have q_z(j)≥n^(−a), so cheap labels with smaller cells account for at most |AA| n^a n^((d−a)/2) ≤ n^(2−(d−a)/2) edges. The normalization is by n², not the number of labels. In particular with no opaque steps this holds when W≤cN and both terminal independent-witness scores stay ≥γN. This keeps polynomially many *true* multiplicative alternatives after the actual two-way protocol; no small raw-transcript or unconditioned transcript entropy assumption was made.
+
+If this terminal J controls a paired low-bit prime scan in the [precise XVII sense](integer-round-17-product-forecast-controls.md) (given J and previous ordinary Y answers the schedule is determined), its partner rows are V_J. Choose the uniform proposal on V_J, so the training price is exactly zero. Thus when the terminal receiver score a_(V_J)(Y)≥γN (or V_J passes the cap), the preceding cheap-forecast hypotheses and a mask of ≤c' N distinct actual joint lights in the original scan coexist on at most n^(−κ') mass. This is precisely where the original scan hypothesis enters; no scan is needed for either the forecast or the alternatives above.
+
+If also |A+A|≤n^(2−δ), then for every fixed ε∈(0,δ), except on O_ε(n^(−ε/2)) operand mass, a_A(t)≥(δ−ε)N for large n. For independent uniform t,w the probability r_(A+A)(t+w)<n^(δ−ε/2) is ≤n^(−ε/2) by counting the sum fibers. Markov over t gives all but O_ε(n^(−ε/2)) t a conditional bad fraction at most ε/(2δ); on the complement use the displayed multiplicity. Therefore, on sparse-mask paths of a block-only control with W≤cN, except on polynomially small mass at least one of the two NAMED operands lost a positive multiple of N of its independent additive score between the full set and its terminal cell (take e.g. ε=δ/4 and γ=δ/4). One cannot infer which shore, or that both scores vanished.
+
+## Unrestricted raw X messages with low Y feedback
+
+Here is a two-deficit sufficient control requiring no terminal ambiguity test by the user. X sends valuation blocks as above and Y may send arbitrary individual bits, at most bN in total, with b<min(d,δ). Every sparse-mask event with W≤cN has polynomially small mass when the resulting transcript controls the scan, for some c>0 depending on the margins; no bound is placed on the number, unconditional entropy, or per-Y number of X-transcripts.
+
+For fixed x, a choice of the whole feedback bit string determines the leaf: X's intervening messages and the public stopping rule are deterministic. There are <2^(bN+1) possible feedback strings. Thus, except on mass ≤2n^(−ξ), the terminal V_J has size ≥n^(1−b−ξ). Pick ξ>0 with b+ξ<δ. Every X block on such a path has a receiver row V containing V_J. Hence
+
+    |V+A| ≤ |A+A| ≤ n^(2−δ) ≤ |V| n · n^(−δ+b+ξ).
+
+The terminal row passes the same support cap. Give each feedback bit one bit of forecast price and apply the block theorem with γ=δ−b−ξ. For c sufficiently small, b+Cγ c<d. The terminal training price is zero, so the preceding scan corollary applies. The construction permits constant-many rounds with o(N) total primes, o(N/log N) fully adaptive singleton queries, and more generally any realized batch profile satisfying the displayed weight budget. It is not limited to those asymptotic examples or to rectangular labels *of bounded combined rate*. Neither this argument nor its countervailing [converse](integer-round-18-forecast-training-converse.md) extracts a successful sparse schedule on unrestricted A. No complete external sum–product theorem is used.
