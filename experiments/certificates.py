@@ -49,5 +49,15 @@ def run():
         print("cube-"+str(G[0]),*v)
     for base in (2,11,10**6+3):
         print("rank1-"+str(base),*audit([b*base**i for i in range(8) for b in range(1,9)]))
+    print("lattice Y n S P deficit E+ Ex")
+    for y,expected in [(4,18),(8,279),(16,3293),(24,13459),(32,34937)]:
+        A={i<<j for i in range(1,y+1) for j in range(y)}
+        S=Counter(x+z for x in A for z in A)
+        P=Counter(x*z for x in A for z in A)
+        n=len(A)
+        deficit=n*(n+1)//2-len(S)
+        assert deficit==expected
+        print("lattice",y,n,len(S),len(P),deficit,sum(c*c for c in S.values()),sum(c*c for c in P.values()))
+
 if __name__=="__main__":
     run()
