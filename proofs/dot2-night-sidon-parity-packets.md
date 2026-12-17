@@ -40,3 +40,17 @@ In \(\mathbf F_3^d\), take \(4d\) independent uniform vectors and include \(0\).
 ## General free-anchor rank bound
 
 The blocking-set viewpoint gives a simple improvement even with no Sidon assumption. In any valid known rotation space with a free anchor, let \(d=\dim W-2\), the rank of the other coordinates after removing the common shift. Their distinct affine characters \(S\subset\mathbf F_3^d\), translated to contain \(0\), must meet every affine hyperplane. Otherwise a nonconstant affine character takes at most two values on \(S\), yielding two nonempty complementary indicator masks among the circuit slots besides the free anchor: three independent indicators, forbidden. A short proof that \(|S|\ge 2d+1\) is to cover \(\mathbf F_3^d\setminus\{0\}\) by the hyperplanes \(\langle s,x\rangle=1\), \(s\in S\setminus\{0\}\). Then \(P(x)=\prod_{s\ne0}(1-\langle s,x\rangle)\) represents the delta function at \(0\). Reduce it coordinatewise by \(x_i^3=x_i\); there is a unique representative with each variable degree at most two, and that of the delta function is \(\prod_i(1-x_i^2)\), of total degree \(2d\). Reductions do not increase degree. Thus \(t-1\ge2d+1\) for \(t\) known slots, and \(\dim W\le\lfloor t/2\rfloor+1\) in the free-anchor pattern, stronger than the general codimension bound at large arity. If \(V=W\), the actual free coloop saves the final anchor index by the earlier coloop proof; if \(V\subsetneq W\), the arithmetic count already loses one rank. In either case the known index exponent is at most \(\lfloor t/2\rfloor\) without the special pattern theorems. This is the elementary ternary blocking-set bound, not a new finite-field extremal theorem.
+
+### Two proper independently shiftable blocks
+
+More generally when the allowed space \(W\) contains the two complementary nonempty indicator masks of blocks \(G,H\), denote its dimension by \(r\) and its projection ranks on the two blocks by \(r_G,r_H\). The vectors supported on \(G\) have dimension \(r-r_H\) and contain \(1_G\). Once their constant direction is removed, their distinct affine coordinate characters on \(G\) form a blocking set: any two-valued nonconstant function of these coordinates would split \(G\) into two indicator sets without changing \(H\), violating the same three-indicator nondegeneracy. Therefore
+\[
+ |G|\ge 2(r-r_H-1)+1,\qquad
+ |H|\ge 2(r-r_G-1)+1,\qquad
+ r\le |G\cup H|/2+(r_G+r_H-r)+1.
+\]
+Thus small shared rank of the two projections forces improvement of the general index-rank count; repeated coordinate characters are counted only once for the blocking-set lower bound. This uses the rank of the inherited mask space; field-completion costs must still use each actual projection of \(V\). For a free anchor and codimension two the remaining nonzero parity columns must form one minimal zero-sum sequence (otherwise two masks there plus the anchor are forbidden). Their length is at most five. Exhaustive multisets in \(\mathbf F_3^2\) of rank two with no proper zero sum give one orbit at each length 3, 4, 5, represented by
+\[
+ \{u,v,-u-v\},\quad \{u,u,v,u-v\},\quad \{u,u,v,v,u+v\}.
+\]
+The last has precisely the affine-cross rotation space solved above; this covers that entire free-anchor six-known extremal block case, not the length-four repeated-center case.
