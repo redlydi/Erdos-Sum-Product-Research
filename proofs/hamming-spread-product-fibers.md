@@ -40,3 +40,21 @@ Fix \(\delta>0\). Suppose in addition \(|AA|\le n^{2-\delta}\). Then \(H(X,Y\mid
 There is also a typical-fiber packing conclusion. In each product fiber, take a maximal set of first coordinates of pairwise distance greater than \(T/2\), and assign the others to covering balls of radius \(T/2\) about these centers. Thus cluster diameter is at most \(T\). Conditional on a product and its label, the pair is uniform on the cluster. Consequently \(H(X,Y\mid Z,F)=\mathbb E\log(\text{cluster size})=o(N)\) implies by Markov that all but \(o(1)\) of the pair mass lies in clusters of size \(n^{o(1)}\), for some vanishing exponent. All but \(o(1)\) of the pair mass also lies in fibers in which at least half the edges belong to these small clusters; otherwise at least half that exceptional mass would lie in large clusters. Finally all but at most \(n^{-\delta/2}\) of the pairs have product multiplicity at least \(n^{\delta/2}\) by counting the smaller fibers. Therefore for almost every pair its product fiber contains at least \(n^{\delta/2-o(1)}\) alternatives whose valuation vectors are pairwise \(T/2\)-separated.
 
 The remaining gap is to exclude this **spread** multiplicative ambiguity when the full additive image is small. A single template or a small number of bounded-diameter clusters cannot by themselves explain a counterexample.
+
+
+## A stronger ordinal-rank metric
+
+Write \(j_p(v)\) for the order index of \(v\) among the finitely many values of \(v_p(A)\), and let \(B_0=\log_2(2+N)+C/\delta\), with \(C\) large enough for the inversion code. Define
+\[
+ d_*(x,u)=\sum_p\min\left(B_0,\log_2(1+|j_p(v_p(x))-j_p(v_p(u))|)\right).
+\]
+This is a metric on \(A\): each summand obeys the triangle inequality by \(1+a+b\le(1+a)(1+b)\), and truncation preserves the inequality. It is not necessarily invariant under complementing a factor in a given product. Use the maximum of the two operand distances as the metric on pairs. If \(F\) now has clusters of diameter at most \(T\) in **both** coordinates, the stronger bound is
+\[
+ H(X,Y\mid Z,F)\ll L+TN/L \qquad (L\ge\max(1,\lceil T\rceil)).
+ \tag{2}
+\]
+When rounding real \(T\) for the radius telescope the right-hand side can use \(\lceil T\rceil\) in place of \(T\).
+
+The noisy centers and information estimate work as before with \(d_*\). There are at most \(2L\) departures in each operand, because each nonzero coordinate costs at least one unit of distance, so flags and orientations cost \(O(L)\). At a simultaneous departure send a bit indicating whether the \(Y\) offset reached the cap \(B_0\). For uncapped coordinates, encode the signed ordinal displacement from the center with a prefix code of length \(O(\log_2(1+|\text{offset}|))\) (binary length in unary followed by sign and digits suffices). The total for all such offsets is \(O(L)\) pointwise. On capped coordinates use the uniform-in-\(y\) inverse weights; fixing \(y\) and its private center makes the set of capped coordinates deterministic, of size at most \(2L/B_0\). Dropping the requirement of a concurrent departure of \(X\) again bounds the mean cost by \(O(L)\). This proves (2).
+
+In particular for fixed \(\delta>0\), if both output support deficits are at least \(\delta N\), choose \(T=c\delta^2N\) and \(L\) a sufficiently small fixed multiple of \(\delta N\), with \(c>0\) smaller still. The constant in (2) then gives \(H(X,Y\mid Z,F)\le\delta N/16\) uniformly in \(F\) for all sufficiently large \(n\). This already implies a positive pair-mass of product fibers having \(n^{\Omega(\delta)}\) alternatives separated at this \(\Theta_\delta(N)\) scale: use maximal \(T/2\)-separated nets of pairs, and bound the mass in clusters of size exceeding \(n^{\delta/4}\) by \(1/4\) via Markov. Outside a further set of pair-mass at most \(1/2\), at least half the pairs of a fiber are in small clusters. The product popularity lower bound \(n^{\delta/2}\) fails on only \(n^{-\delta/2}\) of pairs. For those fibers, at least \(n^{\delta/4}/2\) centers are needed. Thus this constraint is not only about the count of coordinate changes: it forbids confining product ambiguity to a modest number of neighborhoods of small *joint ordinal displacement*.
