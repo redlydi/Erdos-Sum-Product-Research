@@ -34,7 +34,10 @@ def main():
         help="Lake workspace with matching Mathlib and Lean toolchain")
     parser.add_argument("files", nargs="*", type=pathlib.Path)
     args = parser.parse_args()
-    files = args.files or sorted(pathlib.Path(__file__).resolve().parent.glob("Qiu*.lean"))
+    base_dir = pathlib.Path(__file__).resolve().parent
+    default_files = sorted(base_dir.glob("Qiu*.lean"))
+    default_files += [base_dir / name for name in ("ComparatorSignature.lean", "DirectIntegerBridge.lean", "ComparatorSignatureBridge.lean") if (base_dir / name).exists()]
+    files = args.files or default_files
     if not files:
         raise SystemExit("No Qiu Lean modules selected")
     if len({p.name for p in files}) != len(files):
