@@ -27,3 +27,13 @@ There is no uniform sublinear per-fiber bound in n. Start (t,r,s)=(1,3,5) with r
  t'=|t⁴−192|/H, r'=(t⁴+16t²+192)/H, s'=(t⁴+48t²+192)/H.
 `
 Direct squaring preserves both equations. The first t'=191/30; if v₂(t)<0 then v₂(r)=v₂(s)=v₂(t), v₂(t')=v₂(t)−1, giving infinitely many distinct positive t. Put a,c=(r±t)/2 and b,d=(s±t)/2. Products are 2,6 and u=1. For any prescribed rational u>0 replace b,c by b/u,c/u. Clear common denominators across L tuples to get a positive integer A of at most 4L values with ≥L actual words of those fixed two unequal products and ratio u, distinguished by a+d. Hence pinning both products costs genuine rigidity. None of these facts contradict simultaneous deficient supports without an additional argument connecting them to the new observables.
+
+## Joint projective observable and average exact-fiber count
+
+The line through the two grids at length two has slope and intercept
+`
+ (s₂/s₁,(p₂−p₁)/s₁).
+`
+Thus the observable projective triple [s₁:s₂:p₂−p₁] alone decodes a uniform true A⁴ tuple with conditional Shannon cost O(1): conditional on its line there are at most r(ℓ)² ordered grid endpoints and the sampled line-richness tail is O(1/L+1/n). In particular there are Ω(n⁴) such triples; any menu of m≤n⁴ triples captures O(min(n⁴,m n²,n^(8/3)m^(1/3)+n³)) actual tuples, by splitting below line-richness (n⁴/m)^(1/3) and integrating the rich tail. This is joint expansion; it does not bound either original support individually.
+
+Write R(s,t,h) for actual multiplicity of the **unprojectivized** statistic (s₁,s₂,p₂−p₁). Two tuples sharing it lie on the same line. Once the first tuple's two endpoints and the second tuple's positive endpoint have been chosen on the line, the second negative endpoint is dictated by shared vector (s₁,s₂). Thus ∑R²≤∑ r(ℓ)³≪n⁴ log(2n) by the dyadic incidence estimate. Except on O(n^(-ε)log n) of actual tuple mass, this statistic admits at most n^ε alternatives. From projective entropy, H(p₂−p₁|s₁,s₂)≥4log₂ n−2H(s₁)−O(1). For A=[n], the square-root dependence of the menu-tail for slopes alone is sharp: take Θ(K²) reduced fractions h/j with h,j in [K/2,K], then take actual sums ht,jt with n/(2K)≤t≤n/K, each allowing Θ(n) ordered decompositions. This gives Ω(n³K) tuples on a menu of Θ(K²) slopes when 1≪K≪n.
