@@ -101,3 +101,40 @@ matching upper count for genuinely synchronized bounded-center
 walks with fixed boundary. Mere determinacy of the last path
 from all others loses only a 1/d proportion and does not
 contradict these bounds at arbitrarily large fixed m.
+
+## First select genuine good paths with the same two centers
+
+A stronger variant avoids paying to make the individual paths
+nondegenerate. In a dense physical row, use the
+[good-walk construction](dot-ac-shifts-short-additive-relation-ratios.md#good-walks):
+from one core vertex there are ≫_l N^(2l) good paths of fixed
+length l, and over at most 2b terminals. Fix a terminal supporting
+≫_l N^(2l)/b paths. Before any energy optimization or conditioning,
+one can keep any chosen subset of these actual good paths.
+Their start and end vertices are now identical across all slots,
+not just fixed per slot. Each path gives the sequence of its l
+true normalized edge labels. This assignment is injective for the
+fixed start (its next outgoing normalized endpoint determines the
+physical edge at the current vertex).
+
+If a single row fails at threshold N^(−2ρm), its full label set
+S has optimized energy e≥N^(−2ρm). In the coordinatewise
+additive/multiplicative group, the
+[exact product formula](dot-ac-one-row-equivalence.md#product-formula-for-optimized-energy)
+gives e_m(S^l)=e^l, including for correlated laws across the l
+edge steps of one path. Restricting to the sequence set of the
+fixed-boundary good paths can only increase the optimum. Apply
+the prescribed-marginals Gibbs construction to that set with
+any chosen physical law λ on paths, for example uniform. This
+gives a joint law on 2m entirely good actual paths, with the
+chosen law in each slot separately, the same actual start and
+end across every slot, and a true normalized collision at every
+step. The total relative entropy to λ^(2m) is at most
+2ρml log N; the local entropy and trimmed pointwise conclusions
+above hold with ρl in place of ρ. This construction removes no
+extra mass for degeneration after conditioning.
+
+What is still needed is an upper bound on the number, or an
+incompatible arithmetic property, of these common-boundary
+synchronized good paths. The endpoint equations for isolated
+paths and the older single-terminal counts do not supply it.
