@@ -67,3 +67,9 @@ The first term is at most \(\alpha\log_2|B|\) as above, and the sum of the last 
 ## A short-grid obstruction
 
 Let \(B\) be the first \(m\) positive odd integers and \(G=\{2^i:0\le i<d\}\). Then \(n=md\) by distinct odd parts and valuations, but \(|A+A|<2^{d+1}m\). Taking \(d=\lfloor c\log_2 m\rfloor\) for any fixed \(0<c<1\) gives \(|A+A|\le n^{1+c+o(1)}\). Thus a progression with only a small constant times \(\log n\) levels cannot guarantee the near-quadratic conclusion for the sumset alone.
+
+## A positive quadratic proportion for polynomial-length progressions
+
+If \(d\ge n^\varepsilon\) for any fixed \(\varepsilon>0\), the same arbitrary overlapping progression model satisfies \(\min(|A+A|,|A-A|)\gg_\varepsilon n^2\), uniformly in \(q,B\). More generally when \(d/\log n\to\infty\) the entropy loss from \(2\log_2 n\) is \(O(\log n/\log(d/\log n))\).
+
+Indeed take \(h=\lfloor d/2\rfloor\) and orient \(q\) so \(w=v_p(q)>0\). In each maximal exponent interval of length \(l\ge d\), retain every full block of length \(h\) whose initial element \(b'\) has \(\lfloor v_p(b')/w\rfloor\equiv0\bmod h\). There are at least \(\lfloor l/h\rfloor-1\) retained blocks, so at least a third of all points survive: for \(l\ge2h\), \(\lfloor l/h\rfloor-1\ge l/(3h)\). Along each orbit \(\lfloor v_p(x)/w\rfloor\) increases by exactly one per multiplication by \(q\), so this aligns blocks unambiguously. Now for the retained uniform \(X=B'_0 q^I\), the valuation recovers \(I\) as \(\lfloor v_p(X)/w\rfloor\bmod h\). Thus \(J=0\) in the preceding extension, \(\alpha=1/h\), and \(U\ll\log n/h\) after including \(h_2(1/h)\). Choose \(\delta\) comparable to \(\sqrt{\log n/h}\); the entropy inequality gives the stated loss, using also \(H(X)\ge\log_2(n/3)\). In the polynomial case the loss is \(O_\varepsilon(1)\), proving the positive proportion.
