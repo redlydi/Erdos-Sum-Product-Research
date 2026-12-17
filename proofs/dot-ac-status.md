@@ -1,0 +1,24 @@
+# Rational affine collision program: checkpoint and next tests
+
+**Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
+
+## Latest verified positive results
+
+- [Fixed-dimensional specialization](dot-ac-bounded-dimensional-specialization.md) and [growing-degree extension](dot-ac-growing-degree-budget.md): multiplicative energy \(N^{o(1)}|U|^{-m}\) for bounded-coefficient rational function models in fixed or slowly growing dimension, even when original parameter heights are unbounded. Specialize into an algebraic number field of controlled degree and height, retaining all original collisions, then count ideal supports and units. One normalized endpoint coordinate or slope pool with a sufficiently large such subfamily suffices.
+- [P-adic center graphs](dot-ac-padic-center-graphs.md): an explicit \(2bJ(1+\log_2(2bJ))\) edge bound for local cosets of a common cyclic rational group, and a broader finite-cycle rainbow bound when valuation vectors detect the short junction products. These use exact cycles and do not assume a small-doubling witness.
+- [Exact Fourier cost](dot-ac-exact-fourier-cost.md): conditional Fourier weight optimization equals a constrained maximum entropy of collision tuples. Full (AC) can be written as existence of marginals forcing the requisite total correlation on every collision coupling. An adapted anchor/entropy bound is available, but no universal entropy gap is known.
+- [Rational adelic boxes](dot-ac-rational-adele-boxes.md): one such box is just a finite rational progression. A direct rational-root and divisor argument proves the same near-minimal multiplicative energy for polynomial-length rational progressions, without bounding their offsets or steps.
+
+## Verified limitations
+
+- [Real Slopes](dot-ac-real-slopes-barrier.md) and [real Shifts](dot-ac-real-shifts-and-primes.md) both admit counterexamples for **every sufficiently large fixed moment**, along bounded-root-discriminant towers of unbounded degree. Each example for fixed \(N,m\) also specializes without new collisions to arbitrarily large finite primes. This is not a rational counterexample. It rules out a proof that is field-uniform in either of those senses.
+- The [same-scale spectral upper bound](dot-ac-spectral-gap-cross-scale.md) can miss the actual collision minimum by a polynomial factor in admissible Shifts. Its cross-scale direction is valid with strict exponent slack.
+- The [binary cube support barrier](dot-ac-binary-cube-minimal-support.md) applies even to the best scalar affinity reference pair; [arbitrary padding](dot-ac-witness-padding-barrier.md) can further spoil a given witness. Neither is a counterexample to joint rational (AC).
+- Naively specializing exact equations modulo a bounded prime range fails without height/geometry control, even after projective reconditioning. Large-field estimates cannot simply be lifted back to the rationals.
+
+## Next direct routes
+
+1. **Slopes:** try extracting a large family of ratios from rich lines which admits a bounded or slowly growing rational-function parameter model. The geometric extraction must be proved; dyadic [rectangular witnesses](dot-ac-unweighted-rectangles.md) give overlap, not small total expansion or small parameter dimension. A falsifiable target is the linear-in-moment consequence for sets with a fixed multiplicative saving in the real-Slopes note.
+2. **Shifts:** keep the [correlated-anchor walk](dot-ac-correlated-anchors.md) and try to extract a set of detecting primes with low boundary counts from the affine center graph, or an arithmetic bound on the actual conditional Fourier cost in one orientation. A useful intermediate result must survive arbitrary centers and the fixed-\(B\), arbitrary-large-fixed-moment order.
+3. **Counterexample search:** rationalize a small-growth family only if exact equalities survive; numerical rounding or finite-field lifting is not evidence. Rational adelic boxes and independently factorized unit cubes face explicit obstructions. Try a genuinely different rational construction if the field tower reduction cannot be transferred.
+4. Independently audit any proposed closure in both exact configurations and the graph reduction. The previously checked combinatorial reduction did not establish the external arithmetic estimates; no full rational result and no Lean verification are claimed here.
