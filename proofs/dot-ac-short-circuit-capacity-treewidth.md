@@ -104,3 +104,79 @@ wins at every fixed moment when the number of slopes has exponent
 >4ρ. Hence Rγ<1−6ρ suffices in this case. No restriction on maximum
 degree is needed in either branch. True failure has not been
 shown to force low treewidth or small joint pattern spans.
+
+## Separate maximum-degree test and a genuine dense obstruction
+
+If the short-circuit graph has maximum degree Δ, site percolation
+with p=1/(2(1+Δ)) gives an alternative to low treewidth. A word's
+support is all selected with probability ≥p^R. Conditional on it,
+the expected total size of the selected components touching that
+support is ≤R∑_(j≥0)(pΔ)^j≤2R: trace a simple path from its last
+vertex in the conditioned support. With conditional probability
+≥1/2 the union size is ≤4R. Fix a selection retaining ≥p^R/2 of
+the mass on those good words. Every true collision of good words
+balances separately in each selected connected component, since
+its short minimal circuit blocks lie there. Each support pattern
+of a good word uses at most 4R total anchor indices. Apply the
+same capacity/walk or slope-pivot bounds with 4R as constant
+rank. Thus the preceding exponent thresholds also apply with
+Δ instead of w. This criterion even allows bounded-degree
+expanders, for which treewidth may be large.
+
+Conversely, an arbitrary maximal actual dictionary may have high
+degree and high treewidth even on a dense rational Shifts row
+satisfying AC. Here is a variant of the
+[diagonal palette fixture](dot-ac-shifts-dictionaries-local-witness-obstruction.md).
+Use a sufficiently large fixed m>3/ρ, s≈N^(3/m), m prime columns,
+and s ordinary primes in each column. The core labels are diagonal
+reciprocals of the products of one ordinary prime per column.
+For a palette use m positive families with one free symbol in its
+own column and fixed special primes in the others, and m−1
+negative anchors partitioning all its special factors. Thus
+each core label has its exact signed palette word.
+
+Within each free alphabet, for each ordinary pair x_i,x_j add
+two composite symbols whose valuation vectors are
+x_i+w_ij and x_j+2w_ij in additive notation, using a distinct
+fresh private prime for every unordered pair (the ordinary
+x_i are the single-prime vectors). The two new symbols still
+cannot enter an all-distinct signed cancellation: at their common
+private prime the coefficients 1 and 2 cannot cancel with
+coefficients −1,0,1. After removing all such choices the ordinary
+and special free prime coordinates first force every positive
+family coefficient to zero, then the negative anchors have disjoint
+supports. Thus the palette is still weak-B_m. Its genuine short
+circuit
+  2(x_i+w_ij)−2x_i−(x_j+2w_ij)+x_j=0
+within the relevant positive family induces a clique on the
+s ordinary choices. The fixed-family special factors cancel
+by the same coefficients. This relation is minimal by
+independence of x_i,x_j,w_ij.
+
+Use T=s colors for successive disjoint palettes, each with its
+own special primes. In its free column allow the common ordinary
+and composite symbols and all special prime symbols of later
+colors in that column, never its own. Each successive palette is
+maximal on the remaining labels: target every later label or core
+label by one positive anchor with its free symbol in each column,
+minus all current negative anchors. Its size O_m(s²) is less than
+N^(2ρ). All core signed charts select exactly one ordinary
+family member per column and the same negative anchors. Hence
+their component support is constant on the entire core in every
+palette, as the ordinary choices in each family lie in one clique
+and have noncancelling private ordinary prime coordinates. The
+corresponding joint pattern span contains all numerical core
+labels and their differences, so its rank is ≥m(s−1), despite
+polynomially many disjoint palettes.
+
+Physically realize the core with the integer-center construction
+in the linked fixture at b=N⁴ (reserve half the centers; the
+ordinary products have size N^(3+o(1))). For each noncore label
+u assign a fresh raw pair x→x+1 and two dedicated factors
+x/u,(x+1)/u, choosing raw endpoints distinct greedily.
+There are O_m(s³) such labels, negligible against b. Retain one
+physical edge per label and fill the row with core edges. The
+core law has order-t energy at most (t!)^m s^(−mt) for any
+fixed t by independent prime columns, so this is not AC failure.
+It only disproves trying to infer low width or small common
+pattern spans for arbitrary small maximal actual palettes.
