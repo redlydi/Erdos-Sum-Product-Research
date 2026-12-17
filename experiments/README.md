@@ -149,3 +149,6 @@ For each layer i, pairs inside it retain at least their sum multiplicity
 in B, and their product multiplicity is multiplied by at least
 $1+2\min(i,h-1-i)$. Summing these weights gives at least $h^2/2$.
 Thus $M(A)\gg h^2m^3L$ as well.
+
+
+`python3 experiments/graph-residue-checks.py` reproduces 2,160 graph likelihood tests, 3,678 ordered residue cases, 207,886 affine pair/operation checks, 174,752 peeling pair/operation checks, and 48 exact product counts. These are finite checks, not proofs of the asymptotic statements.
