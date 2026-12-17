@@ -38,3 +38,16 @@ R_upper = (2+k)*log2_bounds(2+k)[1] - 2 - k*log2_bounds(k)[0]
 exponent_lower = h_lower((b,1-b))+(1-b)*(h_lower((p,q,d))-R_upper)
 assert exponent_lower > Q("1.9741638316")
 print("Certified cube exponent > 1.9741638316 > 1.97416")
+
+p, q, d, b = map(Q, ("0.42756", "0.2618", "0.31064", "0.25448"))
+t1, t2, k1, k2 = map(Q, ("0.0292", "0.0068", "0.0002133", "0.00001157"))
+assert p+q+d == 1 and max(p, q) < Q(1, 2)
+v = p*p+q*q
+a1 = (25*p*(1-p)+40*p*q+16*q*(1-q))/41
+a2 = p+q-v-a1
+assert Q("0.00000381932") < v-q+t1*a1+t2*a2 < Q("0.00000381933")
+assert all((1+2*k)**2*(1-t*t)>1 for k,t in ((k1,t1),(k2,t2)))
+R_upper = sum((1+k)*log2_bounds(1+k)[1]-k*log2_bounds(k)[0] for k in (k1,k2))
+exponent_lower = h_lower((b,1-b))+(1-b)*(h_lower((p,q,d))-R_upper)
+assert exponent_lower > Q("1.9746931982")
+print("Certified two-sphere exponent > 1.9746931982 > 1.97469")
