@@ -1,0 +1,103 @@
+# Locally controlled collision laws and synchronized Shifts walks
+
+These are consequences of true all-law failure in the original mixed
+coordinates. The resulting laws are conditioned or correlated laws,
+not the iid law required by (AC). No claim of full AC is made.
+
+Let U be a finite set of actual physical labels or edges, with possible
+duplicate normalized labels. Set d=2m and let C contain exactly the
+ordered true collisions on U. Write e for the optimum iid energy on U.
+Assume e≥N^(−ρd). The
+[exact Fourier variational identity](dot-ac-exact-fourier-cost.md)
+generalizes directly from rational sums to this finite collision set.
+
+## Prescribed marginals and local control can be combined
+
+Fix any physical law λ, restricting to its positive support. There
+is a Gibbs law Q on C all of whose coordinate marginals are λ.
+Indeed minimize log ∑_(v in C) exp(∑_i θ_(v_i)) − d〈λ,θ〉.
+Normalize max θ=0. Constant tuples make the logarithmic term
+nonnegative, so the objective is ≥d min λ (−min θ), which proves
+coercivity and existence. At a minimizer the gradient sets the
+average slot marginal to λ; transitive slot symmetries imply all
+marginals equal λ. Write μ proportional to exp θ; then
+Q is μ^d conditioned on C. The iid lower bound on the partition sum
+and Gibbs variational formula give H(Q)≥dH(λ)+log e, i.e.
+D(Q||λ^d)≤ρd log N.
+
+For any k designated slots, the orbit of their index subset under
+the transitive symmetry group covers each slot equally. Shearer's
+inequality therefore gives D(Q_I||λ^k)≤ρk log N, even when the
+chosen slots do not lie in the same half. There is also pointwise
+local control, up to removing negligible physical mass. For any iid
+μ with Fourier transform of its pushed-forward true labels, and any
+event F in k physical slots, Fourier orthogonality and Hölder give
+  Pr_μ(F and C) ≤ μ^k(F) E_m(μ)^((d−k)/d).
+The constrained Fourier integrand for the k slots is bounded by
+μ^k(F) in modulus and the other factors have modulus
+|μ̂|^(d−k). This accounts for actual physical edges, even when
+their normalized label vectors coincide.
+
+For the Gibbs μ above, discard H={e':μ(e')>T λ(e')} from U.
+Its λ-mass is ≤1/T; with Q probability ≥1−d/T no slot is in H.
+For each F restricted to remaining edges in its k slots,
+  Q(F)≤N^(ρk) T^k λ^k(F).
+Taking T=log N gives simultaneous exact marginals before the
+negligible deletion and local likelihood domination on the good
+set. In particular any mandatory k-slot configuration whose
+independent λ-probability is o(N^(−ρk−ε)) cannot account for
+these collision tuples. This requires an actual geometric event,
+not a bound on the probability of a surrogate collision.
+
+## A synchronized product graph walk
+
+Now consider one Shifts row, on its two copies of the named centers.
+With d=2m take its d-fold bipartite graph, but retain only tuples of
+physical edges with a true normalized collision. Give those edges
+weights Q as above. Make a stationary alternating walk W of length
+l on this weighted product graph, starting from the appropriate
+side's Q center marginal, with transition weights the conditional
+edge weights at the current center. Every edge layer is a true
+collision and has distribution Q. Let P be the corresponding
+ordinary physical walk with edge weights λ. Let I_E=D(Q||λ^d)
+and I_L,I_R be the total correlations of the left and right center
+tuples under Q relative to the products of the physical center
+marginals. Because the weight of a complete path is the product
+of its edge weights divided by the product of its interior
+vertex weights, the exact relative entropy is
+  D(W||P^d)=l I_E−n_L I_L−n_R I_R,
+where n_L+n_R=l−1 with the two counts given by the starting
+orientation. The marginals on individual full paths are not
+assumed to equal P: only their individual edge layers are λ.
+For any k designated trajectories, by the same orbit version
+of Shearer's inequality, their joint divergence from P^k is
+at most (k/d)D(W||P^d)≤ρkl log N. This is a true simultaneous
+walk law, not independent path counting.
+
+For uniform physical λ on M=bN² edges, there is also a fixed
+common boundary of high path entropy. With start on L, set
+a_L=floor(l/2)+1, a_R=ceil(l/2) for the numbers of vertices on
+the two sides including both endpoints. Let H_L,H_R be the
+entropies of the single physical center marginals and
+Δ_s=log b−H_s+I_s/d≥0. Denote the two tuple endpoints by head
+and tail. Subtract their joint entropy from the full path
+entropy to obtain
+  H(W | head,tail)/d
+  ≥ (2−ρ)l log N−log b
+     + a_L Δ_L+a_R Δ_R+I(head;tail)/d.
+The endpoint identity follows from the same product-of-weights
+formula: H(W)=lH(Q)−n_L H(Q_L)−n_R H(Q_R).
+Each full edge layer remains physically uniform before
+conditioning, so removing padding of physical frequency η on
+any slot/layer loses at most dlη in total. Alternatively choose
+λ afresh on a dense retained physical subgraph; the same
+calculation replaces log(bN²) by its log edge count.
+
+At least one fixed pair of endpoint tuples gives the stated
+conditional path entropy; Shearer's inequality on projections
+to k trajectories also bounds the geometric mean of their
+support sizes from below at that boundary. The open step is a
+matching upper count for genuinely synchronized bounded-center
+walks with fixed boundary. Mere determinacy of the last path
+from all others loses only a 1/d proportion and does not
+contradict these bounds at arbitrarily large fixed m.
