@@ -222,3 +222,56 @@ The bounded-length representation is not by a fixed small
 rank group: each list may contain N^t distinct labels of
 unrestricted heights. Its availability alone gives no S-unit
 upper count that closes the unrestricted problem.
+
+## Multiple disjoint exact dictionaries force cross-dictionary divisors
+
+The preceding proof works with any physical subgraph having
+edge-to-vertex ratio at least N^β: the same minimax peeling
+and bounded-radius restriction lose a factor at most
+N^(2t+ε+o(1)) in that ratio. There is still a fixed polynomial
+budget for the physical or split vertices. Thus it can be
+iterated a fixed number of times.
+
+After each localization delete every edge whose normalized
+left or right value appears in the anchor lists just used.
+Each such value occurs at most once per center on its own
+side (raw endpoint distinctness). Since there are O_m(q)
+values in those lists, the deletion removes at most O_m(q)
+times the current vertex count edges. As long as the current
+edge-to-vertex ratio exceeds N^(t+slack), this loses a
+negligible fraction. Prune again if needed, and run localization
+on this smaller graph. After k fixed rounds, for
+2−k(2t+ε)>max(t,2ρ) with strict slack, one obtains a dense
+actual subgraph localized in all k exact word boxes. The
+anchor lists for different boxes have pairwise disjoint
+left-value alphabets and pairwise disjoint right-value alphabets.
+
+Fix a surviving left star and a reference edge in it. For
+each other left value, its ratio to the reference has a
+bounded-length representation in each box, using actual
+within-list anchor quotients in that coordinate. Let L_j
+be the fixed length bound for box j, allowing for subtracting
+the two words. Under failure, only N^(2ρ+o(1)) of the
+distinct ratios on this star can have rational height
+≤K_0^(∏_j L_j), for any K_0≥2 with
+log K_0=o(log N log log N). Otherwise prime-sign thinning
+and the bounded-height fixed-order divisor bound yield a
+uniform law attaining (AC) on these physical edges.
+The star has polynomially larger degree by our choice of k.
+For almost all its values one reduced numerator or denominator
+of the ratio therefore exceeds K_0^(∏ L_j).
+
+In the numerator case that integer divides the product of
+the corresponding oriented reduced numerators of the
+L_j factors in *each* box. For every prime, the minimum of
+the k sums of factor valuations is no greater than the
+sum, over all k-fold factor choices, of the minimum of
+their chosen valuations. This follows iteratively from
+min(a,sum b_i)≤sum min(a,b_i). Hence some k-fold selection
+of anchor factors, one from each disjoint dictionary, has
+a gcd >K_0; otherwise the large numerator would be at most
+K_0^(∏ L_j). The denominator case is identical. This is a
+cross-dictionary rational necessary condition using actual
+physical lists, not merely a rank statement. A useful
+bound on how many such shared divisors or factor choices
+are possible in the unrestricted geometry remains open.
