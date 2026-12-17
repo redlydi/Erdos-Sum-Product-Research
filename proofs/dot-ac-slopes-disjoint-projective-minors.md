@@ -82,3 +82,20 @@ These packed identities encode actual small integer difference
 vectors and survive projective re-centering. Their existence
 alone does not control enough of the geometry of the original
 fibers or rule out rational parameters.
+
+## A positive Slopes configuration with all these obstructions
+
+Take r=1,…,N and 1≤j≤N², with x=(r−1)N²+j and
+y=(r−1)N³+rj. These are valid lines with disjoint abscissa and
+ordinate sets; all x lie in [N³] and y in [N⁴]. For every law,
+even on any subfamily of labels, the planar additive energy is
+≥1/(m²N⁷) by the total box-support count. At each fixed
+m>7/(2ρ) and all large N this activates the full projective
+packing on every restriction with enough slopes. Yet choose
+one point per slope and take uniform weights. An m-product of
+the slopes is at most N^m and has at most N^(o_m(1)) ordered
+factorizations into m positive integers (the fixed-order divisor
+bound). Thus the genuine mixed energy is ≤N^(−m+o_m(1)), well
+within (AC). Even covering every large directional restriction
+with numerical projective minor identities does not distinguish
+true mixed failure from this positive configuration.
