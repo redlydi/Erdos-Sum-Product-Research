@@ -2,6 +2,14 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
+## Third six-agent pass: unrestricted growing savings
+
+- [Growing moment savings in both unrestricted configurations](dot-ac-unrestricted-growing-moment-savings.md): for all sufficiently large fixed m, then large N, the energy exponent grows at least as c_B log m in Shifts and c log m/log log m in Slopes. No height or center assumptions beyond the original test. The savings are not linear and their normalized dyadic sums do not suffice for the integer conclusion.
+- [Bounded toric center obstructions](dot-ac-shifts-local-torus-obstructions.md): every dense physical one-row configuration yields polynomially many short nonformal numerical identities, on disjoint normalized scalar alphabets. No inference to high or low optimized energy is made.
+- [Center-free short additive ratio test](dot-ac-shifts-short-additive-relation-ratios.md): gives a height-free obstruction to dense rows in boxes whenever ratios of terms in minimal short additive relations lie in a small union of low-rank cosets, even if the whole box does not.
+- [Compressed mixed-rank locus](dot-ac-slopes-compressed-rank-locus.md): a failed cube gives a small determinant identity; simultaneously testing coordinate subcubes bounds the dimension of the bad parameter locus by `4ρd+O_m(1)`. The remaining exceptional points are not ruled out.
+- [Weighted line-incidence moments](dot-ac-shifts-weighted-incidence-moments.md): improves the unconditional b=1 numerical bound to each fixed moment below 1,050,000; this is a finite range, not the quantifier required by AC.
+
 ## Six-agent second pass: mixed rank and exact dictionaries
 
 - [Exact joint short-word dictionaries](dot-ac-exact-short-word-dictionaries.md): true failure forces almost all labels into short words on a tiny set of actual labels. For Slopes the dictionary needs at most one point per anchor slope and covers every point on every other slope. This has not forced an arithmetic contradiction.
