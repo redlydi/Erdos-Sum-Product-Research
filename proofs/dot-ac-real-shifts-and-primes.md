@@ -37,3 +37,39 @@ For any *fixed* algebraic example in either case and any fixed moment \(m\), cho
 Exclude the finite list of primes dividing the chosen denominators, or the norms of the finitely many nonzero field elements that record structural distinctness, nonzero requirements, or a selected nonzero coordinate difference for each pair of distinct mixed \(m\)-tuple results. One may clear denominators before taking these norms. At every remaining prime with a root, no required nonzero difference becomes zero under any such evaluation, while all original algebraic equalities survive. Thus the finite-field configurations retain the stated sizes, distinctness, incidence relations and normalized-label equations, with positivity replaced by nonzeroness where group operations require it. The entire collision probability polynomial on the law is identical. In particular these are finite-field counterexamples at arbitrarily large primes for each of the selected \(N,m\). A purported field-uniform proof valid for all sufficiently large primes cannot establish either branch. This does not address estimates restricted to specific prime-size windows or to reductions of **rational** data of controlled height.
 
 These two constructions establish a genuine need for rational arithmetic in *both* branches. They do not prove or disprove rational (AC).
+## 3. Upgrade from infinitely many to every sufficiently large prime
+
+For each sufficiently large fixed power-of-two degree d, take
+N=2^d, and fix any sufficiently large moment m. There are genuine
+counterexamples to both finite-field tests at **every prime**
+p sufficiently large depending on d,m, with the original fixed
+polynomial budget for Shifts. The particular input may depend on p.
+
+Indeed [Bloom–Sawin–Schildkraut–Zhelezov, Lemma 7.1](https://arxiv.org/html/2605.28781v1#S7.SS1)
+gives an absolute bound C^d and for every prime p a totally real
+field of degree d, discriminant ≤C^d, in which p splits completely.
+For fixed d, Hermite's finiteness theorem gives only finitely many
+isomorphism classes of such discriminant-bounded fields, independent
+of p. In each choose one example of each type by the ordinary real
+box constructions, with the same constants because the regulator
+bound, discriminant bound and dimensions are uniform. Do not use
+the additional √2 requirement of the separate rationalization
+gadgets. For sufficiently large d the selections work in every
+field of the list.
+
+For each selected example and fixed m exclude the finite set of
+primes that kill any denominator or the norm of any required nonzero
+structural difference or unequal mixed m-tuple result. The union over
+this finite list of examples is still finite. At every remaining p
+at least one field in the list splits at p; reduce its two examples
+by a degree-one prime as in §2. Both preserve the full law-by-law
+energy polynomial and all required nonzero labels and incidence
+conditions. The constants controlling the supports and the fixed B
+are chosen before p, d, and the sufficiently large fixed m.
+
+This defeats any putative proof of a uniform finite-field (AC)
+estimate by choosing only a favorable sequence of arbitrarily large
+primes after fixing N and m. It does not impose a simultaneous
+rational origin on the examples selected at different primes.
+The split-field lemma is from the cited paper; its application here
+concerns the specific Slopes and Shifts collision tests.
