@@ -18,3 +18,13 @@ If \(x,x'\in X\) are distinct then \(h((x-x')/c)\le2R+\log2\). For distinct \(y,
 by subadditivity of multiplicative height and the sum bound. For different retained shells, label \(y\) from the farther one, whose lower radius is \(S_j\). Then \(h(y/c)>S_j\) and \(h(y'/c)\le S_j/2\). Writing \(y/c=(y-y')/c+y'/c\) gives \(h((y-y')/c)>S_j/2-\log2\). Both lower bounds exceed \(2R+\log2\) since \(S_j\ge8R\) and \(R>2T\ge2\). Thus \(x-x'=\pm(y-y')\) is impossible for distinct entries. The addition and subtraction maps on \(X\times Y\) are both injective, giving \(\min(|A+A|,|A-A|)\ge n^2/(8K^2)\).
 
 In particular, \(K=n^{o(1)}\) and \(DT/\log(2+T)=o(\log n)\) give the target exponent. A general mechanism forcing small \(K\) (or otherwise proving large expansion) for arbitrary \(A\) is missing; the theorem does not impose or infer such a covering bound from multiplicative doubling.
+
+## A class not captured by a global direction cover
+
+Let $m_0\ge2$ grow, $n=m_0^2$, and choose distinct odd primes $p_i$ with $H_i=\log p_i$ satisfying $H_1>100n$ and $H_{i+1}>100H_i$. Set
+$$
+ A=\{p_i 2^a:1\le i,a\le m_0\}.
+$$
+The product set has exactly $\binom{m_0+1}2(2m_0-1)$ elements by factorization. From $p_1 2$, the directions of the differences to $p_i 2$, $i>1$, in the weighted valuation norm of [the earlier theorem](arithmetic.md) have a private coordinate of mass greater than $1/2$. This forces at least $m_0-1$ direction balls there at any threshold $o(\log n\log\log n)$.
+
+In contrast the present $K$ is bounded absolutely with $T=1$. Within a row the metric is $|a-b|\log 2$; across two rows $i<j$ distances lie between $H_j$ and $H_j+m_0\log2$. A ball $B(c,16t)$ meeting only one row can be covered by at most 33 radius-$t$ balls by packing that interval. If it meets multiple rows, let $j$ be the largest row index present. Then $H_j\le16t$, the diameter of that row is less than $t$, and all lower rows together have diameter at most $H_{j-1}+m_0\log2<t$. Two balls suffice. Thus there are cross sums and differences of size $\gg n^2$ even though a single collection of directions requires polynomial size. The example separates hypotheses and does not claim optimal constants or bibliographic priority.
