@@ -2,6 +2,14 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
+## Sixth six-agent pass: heterogeneous local ranks and arithmetic limits
+
+- [Low-rank local stars by minimax](dot-ac-shifts-local-rank-minimax.md): establishes the full-moment Shifts threshold when a positive fraction of the row admits two-sided local low-rank covers, even with polynomially many pieces per center and no common rank restriction. These covers have not been forced from general failure.
+- [Shared divisors and whole-fiber lattice obstructions](dot-ac-small-parameter-determinants.md#simultaneous-shifts-mesh-refinement-and-a-whole-line-slopes-inverse): all-law failure forces compatible refinements of meshes in Shifts and large Smith invariants or low difference rank on many entire slope fibers.
+- [Typical-transversal entropy saturation](dot-ac-slopes-typical-span-counterexample.md): near-maximal entropy and small codimension of the true collision span can coexist on typical transversals with excellent mixed energy. Upper-count strategies must exploit hereditary failure rather than only local geometry.
+- [Rigidity even after dense trimming](dot-ac-slopes-dense-rational-rigidity.md): low-degree rational multiplicative observations can be isolated on every dense subset of a rational configuration satisfying AC. On its full grid actual order-two words generate every exact mixed relation integrally.
+- [Cycle-lift trace with a power saving](dot-ac-projective-spectral-cusp.md#stronger-trace-bound-by-point-line-incidence-and-open-words): almost every positive integer A-cycle yields a different sequence of sum/product labels, with duplicate lifts bounded by O_k(n^(7k/4)). This is not an upper bound on the number of admissible words.
+
 ## Fifth six-agent pass: shared-center constraints and arithmetic windows
 
 - [Synchronized actual Shifts walks](dot-ac-local-collision-laws-and-walks.md): true failure yields simultaneous mixed collisions on physically nondegenerate paths with the same actual start and terminal centers, and gives a lower bound on genuine cross-star collision probabilities along the path. An opposing arithmetic upper count is not proved.
