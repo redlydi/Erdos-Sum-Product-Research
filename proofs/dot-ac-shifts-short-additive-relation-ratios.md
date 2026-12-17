@@ -95,3 +95,39 @@ walk bound then conflicts with E≥b V^ε for all sufficiently large V
 It identifies a necessary abundance of ratios in short numerical
 additive identities for power-density Shifts in a large box, not
 an unconditional restriction on those ratios.
+
+## Robust disjoint escape from specified low-rank cosets
+
+In the original dense one-row setting E=bn² and b≤n^B, fix
+0<η<2. Choose l with η(l+1)>B+2 and then c>0 sufficiently small
+depending on B,η,l. For all sufficiently large n there are
+floor(n^(2−η)) numerical certificates from the center-eliminated
+walk comparisons above, on pairwise disjoint alphabets of
+normalized endpoint scalars, whose marked term ratios can each
+avoid any specified family of O(n^(2−η)) cosets of rank ≤c log n.
+The forbidden family may be chosen adaptively before a step.
+
+Indeed in any retained graph with at least bn²/2 edges the walk
+lower bound is ≫_l n^(2l). If all ratios from its relevant
+center-eliminated comparisons were in K given cosets of rank r,
+the tree reconstruction and S-unit count above give at most
+  O_l(b (2K)^(l+1) exp(C_l(r+1)))
+walks, with inverses allowed by doubling K. With K=O(n^(2−η))
+and r≤c log n the exponent is strictly below 2l by the choices
+of l,c. Hence one comparison has a ratio outside the forbidden
+family. It uses at most three length-l paths, so at most 6l scalar
+endpoint labels. Delete all edges containing any of these scalars
+on either side, at a cost ≤12lb by incident disjointness. Repeat:
+n^(2−η) deletions cost o(bn²). Adding all previously marked ratio
+singletons to the forbidden family makes the new ratios distinct;
+adding their cosets in a fixed allowed subgroup makes the marked
+cosets distinct modulo that subgroup. For varying adaptive
+families only avoidance at the current step is asserted.
+
+If R_l itself is finite, the tree count needs no S-unit estimate:
+there are at most O_l(max(1,|R_l|)^(l+1)) possibilities per
+terminal, since the ratios determine all unknowns. Thus in
+the box-scale notation of the theorem, E≥b V^δ and b≤V^B
+forces |R_l|≫_l V^((δl−B)/(l+1)) for every fixed l>B/δ and
+large V. This still does not determine the normalized pair
+collision energies.
