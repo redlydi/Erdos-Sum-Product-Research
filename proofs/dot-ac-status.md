@@ -13,6 +13,12 @@
 - [Short-circuit capacity and treewidth tests](dot-ac-short-circuit-capacity-treewidth.md): combining several exact dictionaries incurs the energy cost only once; a low-treewidth chart yields the target in both configurations. General failure has not been shown to force such charts.
 - [Every sufficiently large prime obstruction](dot-ac-real-shifts-and-primes.md#3-upgrade-from-infinitely-many-to-every-sufficiently-large-prime): both finite-field tests can fail at every sufficiently large prime along a common N-sequence. Inputs are allowed to vary with the prime; no rational counterexample follows.
 
+- [True mixed birational calibrations](dot-ac-slopes-birational-calibrations.md): a failure has constant-size sets of actual mixed products fixing its projective pole-zero choices up to finitely many alternatives; additive identities alone lack this constraint.
+- [Reverse translation gauge](dot-ac-reverse-translation-gauge.md): a rational additive realization of a finite translation graph can shift every length by the same amount, preserving all bipartite incidences while making lengths multiplicatively independent by private primes. It does not preserve the original mixed relations.
+- [Sparse raw residues and one center side](dot-ac-shifts-sparse-prime-roles.md#one-low-rank-center-side-permits-many-arbitrary-prime-powers): a fixed large prime modulus suffices when only one side of the normalized center code has low rank and raw exceptional prime-coordinate support is small. Neither assumption is known to follow from unrestricted failure.
+
+**Next tests:** in Shifts, connect many short numerical identities on walks between the same centers to efficient simultaneous exact word representations, or derive raw residue sparsity with center-code control from actual mixed failure. In Slopes, use the birational true-collision constraint together with rich point fibers; pure additive rank defects alone persist even when mixed energy is excellent. No full (AC) or Erdős–Szemerédi proof is claimed.
+
 ## Third six-agent pass: unrestricted growing savings
 
 - [Growing moment savings in both unrestricted configurations](dot-ac-unrestricted-growing-moment-savings.md): for all sufficiently large fixed m, then large N, the energy exponent grows at least as c_B log m in Shifts and c log m/log log m in Slopes. No height or center assumptions beyond the original test. The savings are not linear and their normalized dyadic sums do not suffice for the integer conclusion.
