@@ -55,3 +55,12 @@ N^{(2-2t-\epsilon-2\rho)/L-o(1)}
 pairwise disjoint nonzero bounded-integer-coefficient relations, each of \(\ell_1\)-length at most \(2mL\), holding **simultaneously in both normalized endpoint coordinates**. The estimates are uniform in raw heights. This adds a local arithmetic constraint to exact word localization; mere high rank alone cannot yield it.
 
 **OPEN:** the exact localization gives only a polynomial dictionary size; the disjoint short relations have polynomial cardinality with an exponent depending on the fixed word length. They need not reduce the entire dictionary to sublogarithmic rank. An iterative elimination would need to control growth of coefficients/support, and the argument does not establish that. No complete AC or independent Erdős–Szemerédi proof is claimed.
+
+
+## 4. Stronger one-piece conclusion
+
+In fact the disjoint-relations conclusion need not use the bounded-radius subgraph. In the exact-palette proof, each side has at most \(bK\) pieces with \(K=O(N^t\log N)\) and retains a fixed positive fraction of \(bN^2\) edges. Some one left piece contains \(M\gg N^2/K=N^{2-t-o(1)}\) genuine retained edges. Its labels are distinct and all lie in a translate of a **single** test set (at most \(2m\) lists with at most \(O(N^t\log N)\) labels each). Thus one can take \(L=2m\) and obtain the stronger lower bound
+\[
+N^{(2-t-2\rho)/(2m)-o(1)}
+\]
+pairwise disjoint nonzero simultaneous relations of length at most \(4m^2\) in these lists. This removes the ball radius and the extra parameter \(\epsilon\) from this one-star consequence. Bounded-radius localization remains useful when cross-center constraints are needed. For arbitrarily large fixed \(m\), this matching may still be a vanishing fraction of the palette and does not close AC.
