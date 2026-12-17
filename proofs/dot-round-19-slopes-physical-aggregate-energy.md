@@ -1,0 +1,19 @@
+# Physical projection energy for every slope aggregate, not just a quadratic field
+
+**PROVEN.** In an arbitrary original Slopes data set of R distinct positive rational direction names and H distinct actual points on each row, let a,c be fixed nonzero integer gains. Orient distinct row pairs by a fixed row order and keep any collection E of actual endpoint pairs on those rows. Assign to each an arbitrary **physical** certificate b which specifies both the weighted vector sum a v + c w and the slope aggregate r^a u^c (as does an integral anchored certificate on one fixed palette, by both physical identities). Write d_g for the number of oriented row pairs available with aggregate g. Then the number of distinct assigned certificates satisfies
+$$
+ |\{b\}|\gg\frac{|E|^2}{H^2\sum_g d_g^{3/2}+H\sum_g d_g^2}.
+$$
+The same lower bound holds directly for the number of attained pairs (aggregate,weighted vector sum). The absolute constant is independent of m, heights and the slope set.
+
+Indeed positivity and nonzero gains make the row relation in one g a partial matching between the two ordered copies of the row list: the first name determines the second, and conversely. Let μ_g(t) be the number of all underlying physical pairs on its d=d_g row pairs with a v+c w=t. There are at most d representations of t because the two weighted affine directions are not parallel; the total is dH². For each of the d pairs add H lines a ℓ_r+c w in the t-plane (w from the second row). They are distinct in each family, and first row names do not repeat across pairs, so all ≤dH lines are distinct. At least μ_g(t) of them pass through t. The rich-point argument proved in the [quadratic incidence note](dot-round-19-slopes-quadratic-physical-incidence.md) with cutoff max(2,⌈√d⌉) gives
+$$\sum_t \mu_g(t)^2 \ll d^{3/2} H^2+d^2 H.$$
+No disjointness between a first row in one pair and a second row in another is needed. Sum over g, then use Cauchy and the fact that restricting to E only lowers the squared counts.
+
+For a saturated single prefix in the original R=N,H=N² regime of [Round XVII](dot-round-17-slopes-two-point-saturation.md), |E|≫_m (RH)²/s. Since d_g≤R and Σ d_g≤R², at least
+$$ \gg_m R^{3/2} H^2/s^2 $$
+different b are needed (more generally when H≥√R). This improves the old RH²/s lower bound on that prefix by a factor √R/s in the original regime. More precise improvement holds directly with the actual occupancy profile d_g rather than its worst-case partial-matching bounds. If the certificate class only records the multiplicative aggregate but not the actual vector sum, the argument does not bound its size this way.
+
+An iid consequence independent of saturation: with U uniform on all RH physical labels, let Π be the mixed output group with additive planar coordinates and multiplicative slope coordinate. The **subprobability** distribution P of the sum in Π of two independent U conditioned by an indicator that their rows are distinct (not renormalized) has
+$$\|P\|_2^2\ll R^{-3/2}H^{-2}+R^{-1}H^{-3}.$$
+Use the matching bound with a=c=1, including the other orientation by swapping the two points (at most a constant factor). In the case R=N,H=N² this is O(N^(−11/2)). For a fixed m≥6 group the first six iid coordinates into three pairs. Decompose the m-fold aggregate measure according to which pair is the first with distinct rows, or none. Each of the first three summands is a convolution of P with subprobabilities, hence has ℓ² norm at most ||P||₂ by the triangle inequality for translated measures. The all-three-diagonal summand has mass R^(−3) and hence ℓ² norm ≤R^(−3). Thus the raw iid m-energy is O(N^(−11/2)) on every genuine original Slopes configuration, uniformly in m≥6. This is a fixed absolute exponent in N, **not** an exponent growing linearly in arbitrarily large m. It alone does not settle AC.
