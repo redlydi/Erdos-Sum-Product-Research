@@ -147,3 +147,40 @@ both relation families above without using any longer words.
 Thus all exact mixed relations of every order are generated
 already by true order-two parallelograms on the full grid.
 The previous density-trimming rigidity remains a separate claim.
+
+## Almost all uniform collision mass is intrafiber
+
+For uniform sampling on the full grid above, writing d=2m, the
+true energy is Θ_m(N^(−d−1)). The same is true with constants
+depending on η,m for the uniform law on any η-dense subset.
+Moreover almost every true collision under any one of these
+uniform laws is on a single physical line in all d slots.
+
+For the upper count on the full grid, any slope-product balance
+fixes the signed sum of i to zero. The y and x equalities therefore
+reduce to balancing the sums of k 2^i and k 2^(−i).
+Sort the d indices and split them into t clusters at gaps
+larger than L=ceil(log₂(4mN²)). At each such gap the absolute
+signed k2^i sum below it is strictly less than the first
+power of 2 above, while every term above is a multiple of that
+power. Thus the supposed zero sum forces separate balance in
+each cluster. The number of index tuples with t clusters is
+O_m(N^t(dL)^(d−t)), and in each cluster at least one k value
+is determined by the others. Therefore tuples with t≥2 have
+total probability O_m(N^(−d−2) (log N)^d).
+If t=1 but two indices differ, their two columns in the
+joint k2^i,k2^(−i) equations are independent. After revealing
+all other k the two are fixed, yielding conditional probability
+≤N^(−4). There are only O_m(N L^(d−1)) such index tuples,
+so this case is also negligible next to N^(−d−1).
+
+A lower bound of order N^(−d−1) comes simply from all indices
+choosing the same line: on a line, equality of k sums has
+probability at least 1/(mN²) by its support. In an η-dense
+subset there are Ω_η(N) lines of size Ω_η(N²) so the argument
+still works. For the upper bound and the multifiber estimate,
+conditioning independent full-grid draws to fall in E
+costs at most η^(−d), and hence preserves their orders.
+Thus almost none of the uniform collision mass comes from
+the very interline relations that generate the exact
+calibrations and rigidity. This separates mass from rank.
