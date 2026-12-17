@@ -179,3 +179,53 @@ edge walks, not simple cycles. Scale copies by generic distinct
 positive shifts for the full input, keeping one covering center.
 This example works at unbounded fixed multiples of four and
 does not rely on extrapolation from small order.
+
+## Remove the logarithms by splitting matrix vertices
+
+An independent check improves the dictionary bound to
+C_m b^(1+1/m)N^(2ρ) without logarithms. For K≥b split each
+side into pieces of degree at most Δ=ceil(K/b)≤2K/b,
+partitioning its physical incident edges arbitrarily. There
+are at most b+K/Δ≤2b active matrix vertices on either side.
+Keep all original labels and factors: clones are only
+matrix indices. A closed alternating trail in this split
+graph is still one in the original graph. Thus the relevant
+p-orthogonality is inherited. Now Σ deg^m≤2K Δ^(m−1) and
+the geometric norm comparison has l r≤4b², T=K.
+It gives E_m≤C_m b(b/K)^m for the uniform law on all F.
+The case K<b is already below the bound. The same procedure
+can be applied to a dense residual to make all logs from
+degree binning unnecessary in the trace repeat bound.
+
+## Physical colors and pairwise distinct normalized labels
+
+More generally color each physical edge, with no more than q
+edges of one color at any one star (both sides). Group the
+matrix terms by color, d_c=∑_(e in color c) d_e. For each
+character, applying Cauchy–Schwarz at each color and vertex
+gives
+  ∑_c (d_c*d_c+d_cd_c*) ⪯ q diag(deg_v)
+on the two side blocks: for instance square the sum of at
+most q entries of a test vector arriving in any such group.
+Thus its square-function L^(2m) norm to power 2m is at
+most q^m Σ deg^m. The injective-color trace is the count
+of color-rainbow normalized-balanced closed walks, by expansion
+into physical terms and Haar integration. The same partition
+estimate therefore bounds the repeated-color fraction on a
+dense failing residual by
+O_m(q N^(−2+2ρ+B/m+o(1))). In particular one may color by
+the actual normalized pair. That has q=1 because each star
+has distinct values on its own side, even if the global
+same-pair multiplicities are large. Hence almost all the
+trace count under failure admits pairwise-distinct normalized
+labels, not just distinct physical edges. Finitely many such
+rainbow constraints may be enforced together by a union bound.
+
+Taking F maximal with no true closed rainbow word, the
+same proof gives size ≤C_m q b^(1+1/m)N^(2ρ); the color-group
+p-orthogonality holds by its defining vanishing. In the
+normalized-pair coloring the loss factor q is one. Every
+outside edge is reconstructed by an actual opposite-endpoint
+trail whose labels are all distinct, including the target.
+These inverse consequences still leave open the arithmetic
+control of the numerous actual trails.
