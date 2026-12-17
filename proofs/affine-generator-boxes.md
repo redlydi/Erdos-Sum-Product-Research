@@ -29,6 +29,22 @@ Now choose \(h\) disjoint ascending bands of degrees with gaps bigger than \(D\)
 
 There is no loss upon integer evaluation beyond the stated threshold. Each linear factor has sum of coefficient absolute values at most \(K=c(1+W)+|b|\); any difference of two signed \(h\)-term polynomial sums has that norm at most \(2hK^{(k-1)r}\). Its coefficients are integers and its leading coefficient has absolute value at least one unless the difference is zero. The usual Cauchy root bound excludes a real root \(x>1+2hK^{(k-1)r}\). The same bound applied to differences of individual products, which are nonzero by distinct roots, gives \(|A_x|=k^r\). No coprimality is needed for injectivity at such \(x\).
 
+## Elementary numerical bound for binary words
+
+For \(k=2\), the multiplicity input has a short self-contained proof, with \(D=2\lceil\sqrt{2W}\rceil-2\). In fact after removing the initial monomial from a nonzero \(Q\), suppose its first coefficient is \(\pm1\), all the others have absolute value at most one, and its moments through degree \(D\) vanish. Put \(m=\lceil\sqrt{2W}\rceil\). For \(0\le j\le W\) write \(\cos\theta=1-2j/W\) and define
+\[
+ F(j)=\left(\frac{\sin(m\theta/2)}{m\sin(\theta/2)}\right)^4,\qquad F(0)=1.
+\]
+The squared sine ratio is the normalized Fejér kernel, a polynomial of degree \(m-1\) in \(\cos\theta\) (expand the square of a finite geometric sum). Thus \(F\) is a polynomial of degree at most \(2m-2\) in \(j\). For \(j\ge1\), \(\sin^2(\theta/2)=j/W\), so
+\[
+ \sum_{j=1}^{W} F(j)\le (W/m^2)^2\sum_{j\ge1}j^{-2}<1/2.
+\]
+The constant term of \(\sum_j [U^j]Q\,F(j)\) contributes \(\pm1\), and the rest have total magnitude less than \(1/2\), contradicting moment cancellation. Multiplying or dividing \(Q\) by a power of \(U\) preserves the vanishing order at one, justifying the stripping step. The case \(W=0\) has at most one generator and needs no estimate.
+
+For two summands one can use **all** ordered pairs with \(d(e)-d(e')\ge D+1\), not just fixed bands: the degree of the output reads the larger degree, its top coefficients recover that word, and subtraction recovers the other. The sharper evaluation bound works on this whole family because any two representations with the same larger degree both have their other term at least \(D+1\) degrees below it. For binary words the number of such pairs is exactly \(\sum_{j\ge r+D+1}\binom{2r}{j}\) by complementing the second word. The full cube need not be Sidon: consecutive affine generators satisfy \(g_1+g_4=g_2+g_3\) whenever \(r\ge4\).
+
+The larger Cauchy evaluation bound also works for generators \(c_i(x+a_i)\) with separate positive integer slopes: take \(K=\max_i c_i(1+a_i)\) in that bound. After identifying equal degree and equal leading coefficient, divide by the latter before applying the same moment argument. No bound on \(c_i\) is used for the word count, but the stated sharper evaluation bound with common slope is not asserted in this case.
+
 ## Counting words in the bands
 
 If \(D=O(k\sqrt r)\), choose \(h\) bands of width a fixed multiple of \(k\sqrt r\) near the mean degree \(r(k-1)/2\), separated by gaps larger than \(D\). A sum of \(r\) iid uniform digits from \(\{0,\dots,k-1\}\) has standard deviation comparable to \(k\sqrt r\); the standardized third absolute moment of one digit is bounded uniformly in \(k\). Berry–Esseen therefore gives each band positive limiting lower probability, uniformly for the indicated bounds on \(D/(k\sqrt r)\).
