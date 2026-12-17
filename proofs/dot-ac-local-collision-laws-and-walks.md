@@ -173,3 +173,23 @@ any dictionaries. This reformulates the next arithmetic target
 as a uniform opposing upper bound for genuine collisions
 between current stars, rather than a bound on a one-marginal
 or abstract center-count surrogate.
+
+## A ratio-only path statistic loses all the needed information
+
+A genuine dense rational row can have ratio-only path energy one
+for any fixed boundary while its normalized mixed energy is tiny.
+Take b=4N² named centers, split into 2N² distinct primes p_i and
+2N² distinct larger primes q_j>2 max p_i, all of polynomial size.
+Use every pair (i,j) as an edge, precisely bN² edges, with h=1,
+  x=p_i/(q_j−p_i),  y=q_j/(q_j−p_i).
+The raw left endpoints lie in (0,1), the right in (1,2), and
+each side is distinct by uniqueness of the prime quotient q_j/p_i.
+With assigned centers p_i,q_j, the normalized pair is diagonal
+(1/(q_j−p_i),1/(q_j−p_i)). On one left star the distinct
+denominators are ordinary integers of polynomial size; the
+fixed-order divisor bound gives uniform energy N^(−2m+o(1)).
+But along *every* center path the oriented product of the raw
+ratios y/x telescopes, since every edge ratio is q_j/p_i.
+It is determined purely by the two endpoint centers. A valid
+upper estimate for true synchronized paths cannot be replaced
+by an estimate only for that telescoping scalar.
