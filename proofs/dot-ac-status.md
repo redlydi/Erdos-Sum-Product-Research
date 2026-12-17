@@ -2,6 +2,14 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
+## Fourth six-agent pass: rational arithmetic and limits of exact transfer
+
+- [Sparse prime roles in Shifts](dot-ac-shifts-sparse-prime-roles.md): establishes full-moment energy in new unbounded-height classes, one of them for arbitrary center budget. It does not derive prime sparsity and small multiplicity from general failure.
+- [Projectively invariant disjoint Slopes identities](dot-ac-slopes-disjoint-projective-minors.md): true failure yields many nonformal numerical minors on disjoint actual slope alphabets. The same phenomenon occurs for an admissible positive example with mixed energy at the target, so this necessary condition alone cannot finish Slopes.
+- [Constant-size barriers to exact rationalization](dot-ac-real-rationalization-gadgets.md): robust real counterexamples contain mixed equations with no exact rational realization, even preserving most labels. This is not a rational counterexample, and does not address approximate transfer.
+- [Rational quadratic ladders](dot-ac-rational-quadratic-ladders.md): a positive-density subsequence has only permutation product collisions even at arbitrary initial rational heights and arbitrary real-quadratic ladder index spans.
+- [Disjoint short Shifts ratio escape](dot-ac-shifts-short-additive-relation-ratios.md#robust-disjoint-escape-from-specified-low-rank-cosets): for every fixed η>0 (η<2) one can pack n^(2−η) bounded numerical identities on disjoint scalar alphabets escaping prescribed low-rank covers. The link to joint optimized energy remains open.
+
 ## Third six-agent pass: unrestricted growing savings
 
 - [Growing moment savings in both unrestricted configurations](dot-ac-unrestricted-growing-moment-savings.md): for all sufficiently large fixed m, then large N, the energy exponent grows at least as c_B log m in Shifts and c log m/log log m in Slopes. No height or center assumptions beyond the original test. The savings are not linear and their normalized dyadic sums do not suffice for the integer conclusion.
