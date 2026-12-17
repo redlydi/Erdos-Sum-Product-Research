@@ -113,3 +113,9 @@ on positive divisors \(y\mid z\). To sum it, first choose the support of \(y\) f
  \le 2\bar k+\bar k\bigl(\log_2 N+O(1/\delta)\bigr),
 \]
 since \(\omega(XY)\le\omega(X)+\omega(Y)\). Take the expectation over \(X\) for each fixed \(Y=y\) before summing the primes dividing \(y\). Finally \(H(Z)=2N-H(Y\mid Z)\le\log|AA|\), proving (3).
+
+Equivalently, writing \(M=\max\{\min(|A+A|,|A-A|),|AA|\}\) and \(L=\log_2(n^2/M)\), one obtains the unconditional estimate
+\[
+ L=O\bigl(\bar k\log_2(2+N)+\sqrt{\bar k N}\bigr).
+\]
+If \(L>0\), use (3) with \(\delta=L/(2N)\) and solve \(L\le \bar k\log_2 N+O(\bar k N/L)\); \(L=0\) is immediate. The finite [valuation-likelihood audit](../experiments/valuation-likelihood.js) checks residue-shift compatibility and the conditional likelihood normalization with exact rational arithmetic. It is not a formalization of this proof.
