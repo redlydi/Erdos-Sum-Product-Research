@@ -34,7 +34,7 @@ $$
  R_v(Z)=\{r>0:|Z\cap rZ|\ge n^{-v}|Z|\}.
 $$
 
-The sets $T,U$ are finite nonempty rational sets and $Z$ is a finite nonempty positive rational set. The size of each is at most a fixed power of $n$. These powers may be chosen **after** the exponents below. For fixed $0<a\le1$ and sufficiently large $n$ we use the following uniform statements.
+The sets $T,U$ are finite nonempty rational sets and $Z$ is a finite nonempty positive rational set. The size of each is at most a fixed power of $n$. These powers may be chosen **after** the exponents below. Fix $0<a\le1$ and the exponents $u,v$ in the indicated ranges. We use the following statements uniformly over sets for sufficiently large $n$, with threshold allowed to depend on these parameters and the fixed size exponents.
 
 * **I.** If $u\le a/10^4$ and $v\le a/10^5$ are nonnegative then
   $|R_v(Z)\cap(H_u(T)/H_u(U))|<n^a$. Omit zero denominators.
@@ -54,7 +54,7 @@ where the second left side denotes products of $\ell$ elements, $|T'|=|T|^\ell$ 
 
 ## 2. Simultaneous smoothing on a graph
 
-Assume the edge lower bound of (1). Replace $G$ by $G\cup G^\top$, which preserves both images. We will find $E\subset G$ of size at least $n^{2-\gamma}/2$ (using the symmetrized graph), and sets $T,Z$ of polynomial size, such that
+Assume the edge lower bound of (1). Replace $G$ by $G\cup G^\top$, which preserves both images. We will find $E\subset G$ of size at least $n^{2-\gamma}/2$ (here and below $G$ denotes the symmetrized graph), and sets $T,Z$ of polynomial size, such that
 
 * for each sum, its edges in $E$ split into at most $n^\lambda$ groups with first-coordinate differences in $H_{6\gamma}(T)$ within each group,
 * for each product there is a separate splitting into at most $n^\lambda$ groups with first-coordinate quotients in $R_{6\gamma}(Z)$ within each group.
@@ -63,7 +63,7 @@ The two splittings need not agree. For equal products the second-coordinate quot
 
 ### Why independent sampling cannot just be reused
 
-For $n=2m$ take the disjoint union of an interval $[m]$ and $m$ powers of a base greater than $2m$, and put all edges inside each half only. For a uniform edge $(X,Y)$ the mutual information is one bit. Yet $H(X\mid X+Y)\ge(\log m-O(1))/2$, while for an independent copy $X'$ one has $2H(X)-H(X+X')=(\log m)/4+O(1)$. To see this condition on the two branch bits. Interval sums have entropy $\log m+O(1)$, cross sums are injective in each orientation, and power sums determine the unordered pair. Thus adding the mutual information as an error to the independent sum deficit need not suffice.
+For $n=2m$ take the disjoint union of an interval $[m]$ and the powers $B^1,\ldots,B^m$ of an integer $B>2m$, and put all edges inside each half only. For a uniform edge $(X,Y)$ the mutual information is one bit. Yet $H(X\mid X+Y)\ge(\log m-O(1))/2$, while for an independent copy $X'$ one has $2H(X)-H(X+X')=(\log m)/4+O(1)$. To see this condition on the two branch bits. Interval sums have entropy $\log m+O(1)$, cross sums are injective in each orientation, and power sums determine the unordered pair. Thus adding the mutual information as an error to the independent sum deficit need not suffice.
 
 ### Sampling a cube
 
@@ -84,16 +84,16 @@ $$
  b_j^\circ=H(U_1\circ\cdots\circ U_j\mid S_1,\ldots,S_j),\qquad b_0^\circ=0.
 $$
 
-These $b_j$ refer to the current split. The aggregate of the $S_i$ is the operation applied to the two half aggregates. Given it, either half aggregate determines the other. The mutual information between the two half aggregates is at most that of the two arrays. Hence
+These $b_j$ refer to the current split. The aggregate of the $S_i$ is the operation applied to the two half aggregates. Given it, either half aggregate determines the other. Write $U_*,V_*$ for those two aggregates. Conditioning on the full output list is at least as informative as conditioning on its aggregate. The chain rule and subadditivity give
 
 $$
- b_m^\circ\le 2h_t^\circ-h_{t+1}^\circ + 2D_t-D_{t+1}.
+ b_m^\circ\le H(U_*,V_*)-H(U_*\circ V_*)\le 2h_t^\circ-h_{t+1}^\circ.
 $$
 
-Divide by $2^t$ and sum over $0\le t<s$. Both differences telescope, giving at most $(2+s\sigma)L$ for each operation. Choose one split for which
+Divide by $2^t$ and sum over $0\le t<s$. The difference telescopes, giving at most $2L$ for each operation. Choose one split for which
 
 $$
- (b_m^++b_m^\times)/m\le(4/s+2\sigma)L.
+ (b_m^++b_m^\times)/m\le(4/s)L.
  \tag{4}
 $$
 
@@ -110,7 +110,7 @@ follows because $S$ is a function of $e$ and applying $U$ is invertible. Also $I
 
 $$
  d_i+\sum_{\circ}\big[I(e;W\mid R)+I(e;Y\mid S,R)\big]
- \le (4/s+2\sigma+5s\sigma)L<\gamma L/100.
+ \le (4/s+5s\sigma)L<\gamma L/100.
  \tag{6}
 $$
 
