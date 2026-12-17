@@ -29,7 +29,7 @@ Cover the chosen endpoints by their displayed centers with normalized value in \
 \[
  |A^{(m)}|>\frac{N^{2\rho m}}{m(N-1)+1}.
 \]
-Conversely, an asymptotic family violating this necessary inequality at a given moment gives Shifts counterexamples at that moment. To refute the quantified Shifts assertion for one \(B\), bad moments must exclude the existence of arbitrarily large good moments for that \(B\); one isolated bad moment does not refute it. No such input family is supplied here.
+Conversely, an asymptotic family violating this necessary inequality at one fixed moment and fixed \(B\) for unbounded \(N\) would refute the quantified assertion. Indeed on a compact probability dual, \(E_k(\mu)=\int|\widehat\mu|^{2k}\), and \(E_k(\mu)^{1/k}\) is nondecreasing in \(k\) by Hölder. After infimizing over laws the same monotonicity holds. Thus if every law on a configuration fails at moment \(m_0\), the same configuration fails at **every** larger moment. Conversely, success at arbitrarily large fixed moments ensures success at every fixed moment, by choosing a larger good moment before taking \(N\) large. A failure at only one bounded \(N\) still does not refute (AC). No such asymptotic input family is supplied here.
 
 ## 2. Slopes: global disjointness can be enforced at small support cost
 
