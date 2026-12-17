@@ -73,3 +73,49 @@ probability at most p conditional on the previous choices.
 Averaging sequentially yields E_m≤(p+N^(−γ))^d.
 Choose β=γ arbitrarily close below 2/3 and absorb fixed
 constants by the desired ε.
+
+## Stronger expected-mass minimax, allowing a local list of stars
+
+The preceding 2/3 exponent is not optimal for this argument.
+Use payoff a(A,H)=max_z μ_A(z+H), the actual mass rather than
+a badness indicator. Further allow each physical center to
+be initially split into ≤N^σ pieces, possibly different on
+the two sides, and require the o(log N) pair rank only at
+both endpoint pieces of each selected physical edge. Assume
+the selected edge set still has ≥c bN² edges. Whenever fixed
+t,σ obey σ+2t<2 there is one iid law with
+  E_m ≤ N^(−t·2m).
+Thus two-sided local affine covers of exponent σ<2−2ρ suffice
+for (AC), without any relation between the different spaces.
+
+Indeed if no mixture of candidates has E_A a(A,H)≤p=N^(−t)
+for every rank≤dr space H, minimax gives a distribution of H
+with E_H a(A,H)>p for each candidate. There are finitely many
+payoff profiles, since candidate supports are finite and
+their weights are uniform. Draw K=ceil(C N^t log N) independent
+spaces. For each of the initial O(bN^σ) pieces, at every step
+remove its heaviest coset of the just drawn space from its
+remaining edges, assigning that as a piece of this color.
+Stop when at most a tenth remains. Before stopping, the
+expected removal is at least p times the remainder. For the
+process measuring remainder as zero after stopping, the
+expected mass shrinks by a factor at most 1−p at every step.
+With C large enough depending on B,σ, Markov and a union
+bound show that all pieces stop. This leaves at least four
+fifths of selected edges after taking the union of deletions
+on both sides.
+
+There are now V=O(bN^σ K) virtual vertices and K colors.
+As before a component of a color pair has label rank at most
+2dr=o(log N) and thus v^(1+1/l)N^(o(1)) edges. Summing with
+each virtual vertex charged at most K times gives
+  E ≤ K V^(1+1/l) N^(o(1))
+    ≤ b N^(σ+2t+(B+σ+t)/l+o(1)).
+Fix l large, a contradiction. Hence the required mixture
+of candidates exists. Condition on previously chosen
+candidates at each convolution step as above; the conditional
+expectation of the next sup-atom multiplier is now at most p
+directly. Iteration gives p^d with no extra threshold loss.
+There is no need to bound the rank of the union of all stars,
+and the proof does not extract these local covers from
+an arbitrary failure.
