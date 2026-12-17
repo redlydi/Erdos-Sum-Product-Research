@@ -63,3 +63,53 @@ If a single nonbaseline tag coordinate appeared in just one slot then
 raw balance in that coordinate would be impossible; this verifies the
 needed partner condition. Large global frequency on many centers does
 not by itself prevent this certificate.
+
+## Fractional multi-witness trace
+
+This sufficient condition can combine many weak witnesses rather than
+requiring one rare tag at each edge. On at least c bN² selected
+physical Shifts edges, let S_e be the set of raw tests active on e:
+the tests may be homomorphisms on the two multiplicative raw
+coordinates minus fixed baselines, with possibly different targets.
+Give each edge a probability weight w_e on its active tests.
+Assume, for fixed m, for every center vertex and every collection
+P of at most 2m−1 previously exposed physical edges,
+  (1/deg(v)) sum_(e incident to v) N^(η w_e(∪_(f in P) S_f))
+  ≤ N^(o(1)).
+The degrees and averages are on the selected graph before the
+dyadic cell restriction. Then one uniform iid law on a physical
+cell has normalized mixed energy E_m≤b N^(−η m+o(1)).
+Thus at fixed η>2ρ this suffices for all sufficiently large fixed
+m for which the hypothesis is available (then m>B/(η−2ρ)).
+
+As in the local witness criterion, a balanced trace walk has
+both raw product equalities. Every active test of any slot is
+active elsewhere, since its single nonzero value cannot balance
+and the baselines cancel. In chronological order mark at each
+slot the w_e mass of tests already seen in an earlier slot.
+The sum of marked masses in the two opposite orders is at least
+2m, so one orientation has sum ≥m. Count weighted walks in that
+orientation by multiplying by N^(η times the marked mass) per
+transition. Discarding closure only increases the count, and
+the local hypothesis bounds each weighted branching sum by
+N^(o(1)) times the original degree of the current vertex.
+After dyadic binning with total M=bN², cell sides l,r and
+T≫bN²/log² edges, those degrees are ≤2M/l and ≤2M/r on the
+two sides. With at most b starts, the weighted count is therefore
+≤b N^(o_m(1))(4M²/(lr))^m. Pay a factor two for orientation,
+divide by N^(ηm), and apply the trace normalization (lr)^m/T^(2m).
+This gives the claimed energy.
+
+For example, let each edge have s chosen marker tests of equal
+weight, and at most D observed active tests in total. Suppose on
+every star a specified set of t distinct markers occurs jointly
+on at most an R^(−t) fraction of incident edges, for all t needed.
+For any previous union of ≤2mD tests, expand the product of
+factors 1+(N^(η/s)−1) times the indicator of the corresponding
+marker; the local exponential average is at most
+  [1+(N^(η/s)−1)/R]^(2mD).
+If D=o(log N) and R≥N^(η/s), this is N^(o(1)).
+When s grows, each individual marker may therefore give only a
+subpolynomial saving, while the combined witness certifies a
+fixed exponent. No such local joint-marker estimate is known
+for arbitrary dense rational rows.
