@@ -214,3 +214,40 @@ in a single multiplicative coordinate of actual labels, joint
 energy is no larger; using one physical edge per selected value
 supports the original iid statement. No such arithmetic chart
 is forced for all real or rational configurations.
+
+## Quantitative inverse for any multiplicative coordinate
+
+For M distinct reduced positive rationals q_i=n_i/s_i, write
+d_max for the greatest number of indices whose numerator or
+denominator is divisible by one fixed integer d>K, with K≥2 and
+log K=o(log N log log N). There is a law with order-m energy
+  E_m ≤ (max(1,d_max)/M)^m N^(o_m(1)).
+The assertion is uniform under an arbitrary common rational
+gauge. It uses no rank or height assumptions.
+
+If at least half the values have both n_i,s_i≤K^(2m), orient
+primes by sign as before; the retained product count is
+M^(−m)N^(o(1)) by the two integer divisor bounds. Otherwise
+pass to ≥M/4 values large on the same side, say n_i>K^(2m).
+For each choose a divisor D_i>K^(2m) up to K^(2m+1) by
+successively multiplying factors ≤K, or take a single prime
+>K if such factors do not suffice. Join i→j if n_j or s_j
+contains some divisor >K of D_i (test just that prime in
+the single-prime case). The outdegree is at most
+d_max N^(o(1)) by the divisor bound. An independent set has
+size ≥M/(max(1,d_max) N^(o(1))). In a product equality after
+cancelling common labels, coprimality of n_i,s_i forces n_i
+to divide the product of the other participating numerator or
+denominator factors, at most 2m. Some one factor must contain a
+divisor >K of D_i (or the chosen prime), impossible. Thus only
+permutations collide there. This yields the estimate.
+
+As a necessary consequence, under true Shifts failure any one
+center star with M different raw left (or right) endpoint values
+forces a common divisor d>K across ≥M N^(−2ρ−o(1)) gauge-reduced
+numerators or denominators, even when the common scale is chosen
+after inspecting the star. The scale relating the raw coordinate
+to its normalized one is constant on the star. The same test
+can be used on any large injective scalar multiplicative projection
+of normalized pairs. Obtaining divisors compatible across
+different stars is an additional unproved step.
