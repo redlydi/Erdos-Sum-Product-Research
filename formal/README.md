@@ -8,7 +8,7 @@ The direct Alpöge–anonymous proof of Erdős–Szemerédi was checked by [Suth
 
 The local files [ComparatorSignature.lean](ComparatorSignature.lean), [DirectIntegerBridge.lean](DirectIntegerBridge.lean) and [ComparatorSignatureBridge.lean](ComparatorSignatureBridge.lean) check the exact published statement's interface and its specialization to two-fold sums/products and all positive real exponents. The signature file contains only definitions, not an asserted proof. These three files use Lean v4.19.0; they do not import the large external v4.34.1 solution. The externally audited theorem and the checked implication are distinct artifacts.
 
-The [certificate replay script](replay-erdos-szemeredi.sh) downloads the byte-pinned export, checks SHA-256, and replays the proof with nanoda, allowing only Lean's three standard axioms. The export is approximately 2.94 GB uncompressed.
+The [certificate replay script](replay-erdos-szemeredi.sh) downloads the byte-pinned export, checks SHA-256, and replays the proof with nanoda, allowing only Lean's three standard axioms. The export is approximately 2.94 GB uncompressed. Our local run checked **162,845 declarations without errors and exited 0**; the [actual output](erdos-szemeredi-replay.log) confirms the named theorem and the three permitted axioms. The default script uses six workers; set `LEAN_REPLAY_THREADS` for another worker count.
 
 ```bash
 bash replay-erdos-szemeredi.sh
