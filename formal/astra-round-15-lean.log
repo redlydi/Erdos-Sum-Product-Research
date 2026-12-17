@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'AstraRound15.anchor_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.two_edge_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.balanced_four_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.product_row_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.affine_pattern_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.two_residual_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.cubic_stress_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AstraRound15.off_diagonal_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean check exit: 0
