@@ -1,0 +1,9 @@
+Toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Input: formal/RoundNineteenOrbit.lean, passed via lean --stdin with local mathlib oleans.
+
+'RoundNineteenOrbit.balanced_implies_divisible' depends on axioms: [propext, Quot.sound]
+'RoundNineteenOrbit.proper_prime_orbit' depends on axioms: [propext]
+'RoundNineteenOrbit.quartic_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RoundNineteenOrbit.rectangle_identity' depends on axioms: [propext, Quot.sound]
+
+Process exit code: 0
