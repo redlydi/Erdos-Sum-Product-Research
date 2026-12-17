@@ -87,3 +87,27 @@ coordinates generate its function field, its dimension is at most
 ceil(βd)−1. This bound is on the algebraic locus containing all bad
 parameters, not on the rank loss at an individual point. Special
 low-dimensional rational loci still need to be treated separately.
+
+## Stronger version using only planar additive energy
+
+For this locus theorem no multiplicative collision equality is needed
+at all, and two distinct points per line suffice. If the optimized
+energy of the planar additive label law is ≥N^(−2ρm), take the
+unconstrained dictionary on the planar point set (anchors use their
+unit vectors). On each actual line choose one distinct pair of
+points. Its difference is (d_r·X,d_r·Y), with the constant integer
+vector d_r the difference of two words. In particular
+∑ d_r=0, ||d_r||₁≤4m−2 for m≥2, and d_r·X≠0 at the actual point.
+Use only these one-per-line incidence rows, and no collision rows.
+At generic rank agreement the augmented rows continue to ensure
+d_r·X≠0 for a common kernel vector. Now the two scalar value spaces
+are each of dimension at most k−1 because differences of words
+annihilate the all-ones vector (and an upper bound k is enough).
+Hence at most k² formal slope directions survive. This is impossible
+whenever the retained family has >R² slopes. Enumerating possible
+minors needs only the list of formal directions and the bounded sparse
+vectors d_r, still exp(O_m(R log N)) tests on the Boolean cube, without
+tests for spurious slope product equalities. The same subcube argument
+bounds the algebraic locus of failure of **pure additive** energy
+by 4ρd+O_m(1), for two or more points per direction. The mixed law
+inherits any successful pure additive estimate, but not conversely.
