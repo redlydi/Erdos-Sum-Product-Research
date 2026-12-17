@@ -167,3 +167,44 @@ priority claim is made here. What the argument yields is an
 explicit conditional estimate for already supplied parameter
 groups with fixed sparse complexity, including dependent
 specializations, but not a full rational AC or ES proof.
+
+## Bounded positive ratios remove the transversality hypothesis
+
+There is a second unconditional case for sparse rational functions:
+assume f is bounded above in absolute value on the positive orthant
+where defined, or bounded away from zero there. These constants may
+depend on the input coefficients and on N. The same energy conclusion
+holds without needing the full-character transversality of the
+factors. In particular P/Q of positive Laurent polynomials with the
+same support is between the least and greatest ratios of their
+corresponding positive coefficients, and qualifies for arbitrary
+dependencies. This includes finite weighted-mean root carriers
+  f(z)=(∑ R_j z_j)/(∑ z_j),  R_j>0,z_j>0
+with a fixed number of terms and any actual rank-o(log N) parameter
+group, even when the image slopes themselves have large rank.
+
+Indeed on any positive ESS torus stratum, let U be the sum of all
+factor exponent-difference spaces in all slots. As before each
+nonunit factor is shared, so U has an integral rational-basis
+selection with every basis character visible in at least two
+slots. Each slot function, after extracting a monomial z^(a_i),
+is a rational expression in characters of U: normalize the
+individual factors by Laurent units to see this.
+Along any positive one-parameter subgroup annihilating U, starting
+at a defined nonzero point, the rational expression is unchanged.
+The whole value scales by t^(a_i·w), which would violate the assumed
+upper or lower bound as t ranges over positive reals unless
+a_i·w=0. Thus a_i∈U over Q. All output values on the stratum are
+determined by the selected basis values of U, even if they do not
+determine the full torus point. Since the dataset uses one witness
+per output, the tuple of actual input witnesses is determined too.
+The same Shearer two-cover bounds its cardinality by M^m.
+This works even on special subtori where some slots become constant.
+
+Independent audit checked the sparse implicit and positive
+multivariate proofs, including coefficient degeneracies, logarithmic
+derivations, rank budgets, and statistics on positive torus strata.
+This is a theorem for supplied sparse parametrizations rather than
+a result producing a root carrier or a low-rank parameter family
+for all Slopes. In particular the term budget here is fixed and is
+not permitted to grow like log N in the current exponent estimate.
