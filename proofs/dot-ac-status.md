@@ -2,7 +2,13 @@
 
 **Open:** unrestricted rational Slopes and Shifts (AC) with \(\rho=1/300000\), and hence the independent rational route to the original integer sum–product conjecture. The [original quantifiers and graph reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/49b2a83833b4fff0481165cdec04f0bc37db64c9/proofs/affine-collision-test.md) stay unchanged. A useful fixed-\(m\) theorem is not a solution unless it works at arbitrarily large fixed \(m\) for each fixed \(B\), then all sufficiently large \(N\).
 
-## Latest verified positive results
+## Latest research pass: marker capacity and local transport
+
+- [Class capacity and joint modular transport](dot-ac-class-capacity-and-modular-transport.md) (`36e9a6a`): private coordinate markers combine incompatible local collision estimates in one law, and failure forces a weighted bound on the union of universal markers. A genuine designated Slopes transversal meets (AC) jointly although each of its two separate projections fails at large fixed moments. In Shifts, both endpoint errors give one common modular observable, transported along actual center-graph matchings. A separate spaced-depth count handles variable ratios close to translations.
+- [Optional markers](dot-ac-optional-markers.md) (`81cb0af`): replaced a pointwise sparse-envelope condition by an average overlap bound conditioned on the marker being active. The capacity bound applies equally to joint endpoint valuation vectors in Shifts.
+- **Next test, not yet proved:** search for short rational charts that give many moderately frequent optional coordinates with low pairwise conditional overlap, not disjoint full envelopes. For Shifts, test if dense raw rows force either informative matching-weighted modular transport for some prime and scale or a low-overlap pair of endpoint valuations. Track actual edge multiplicity, not merely distinct modular increments. These criteria do not yet follow from unrestricted joint failure.
+
+## Earlier verified positive results
 
 - [Fixed-dimensional specialization](dot-ac-bounded-dimensional-specialization.md) and [growing-degree extension](dot-ac-growing-degree-budget.md): multiplicative energy \(N^{o(1)}|U|^{-m}\) for bounded-coefficient rational function models in fixed or slowly growing dimension, even when original parameter heights are unbounded. Specialize into an algebraic number field of controlled degree and height, retaining all original collisions, then count ideal supports and units. One normalized endpoint coordinate or slope pool with a sufficiently large such subfamily suffices.
 - [P-adic center graphs](dot-ac-padic-center-graphs.md): an explicit \(2bJ(1+\log_2(2bJ))\) edge bound for local cosets of a common cyclic rational group, and a broader finite-cycle rainbow bound when valuation vectors detect the short junction products. These use exact cycles and do not assume a small-doubling witness.
