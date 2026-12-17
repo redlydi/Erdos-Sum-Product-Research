@@ -1,6 +1,6 @@
 # Dot-2 research checkpoint: first independent six-agent pass
 
-**Latest:** [third independent six-agent pass](dot2-third-pass-status.md). Previous: [second pass](dot2-second-pass-status.md).
+**Latest:** [fourth independent six-agent pass](dot2-fourth-pass-status.md). Previous: [third pass](dot2-third-pass-status.md), [second pass](dot2-second-pass-status.md).
 
 **Status.** No new complete proof of integer Erdős–Szemerédi and
 no unconditional (AC) for both original rational configurations.
