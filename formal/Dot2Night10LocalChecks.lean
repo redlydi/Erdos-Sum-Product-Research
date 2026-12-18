@@ -36,6 +36,17 @@ theorem shear_cot_recurrence {x : ℚ} (hx : x ≠ 0) :
     _ = 4*x+(x-1)^2 := by rw [mul_div_cancel₀ _ hn]
     _ = (1+x)^2 := by ring
 
+def poleMass (orders : List ℤ) : ℤ :=
+  (orders.map (fun v => max (-v) 0)).sum
+
+theorem pole_gap_direct :
+    poleMass [6,-3,-3] = 6 ∧ poleMass [3,-3,0] = 3 := by decide
+
+theorem pole_gap_inverse :
+    poleMass [-6,3,3] = 6 ∧ poleMass [-3,3,0] = 3 := by decide
+
+#print axioms pole_gap_direct
+#print axioms pole_gap_inverse
 #print axioms witness_covariant
 #print axioms witness_fixture
 #print axioms witness_fixture_transformed
