@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build original AC modules in import order and audit every local declaration."""
 import argparse
+import concurrent.futures
 import hashlib
 import pathlib
 import re
@@ -34,7 +35,10 @@ def capture(args, cwd):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=pathlib.Path, default=ROOT)
+    parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
     ws = args.workspace.resolve()
     version = capture(["lake", "env", "lean", "--version"], ws)
     rev = capture(["git", "-C", str(ws / ".lake/packages/mathlib"), "rev-parse", "HEAD"], ws)
@@ -58,28 +62,33 @@ def main():
                 cwd=ws, text=True, capture_output=True,
             )
             clean = (raw.stdout + raw.stderr).replace(t + "/", "")
-            print(clean, end="")
-            print(f"{name}: exit {raw.returncode}")
-            if raw.returncode or "sorryAx" in clean or "uses 'sorry'" in clean:
-                raise SystemExit(f"FAILED: {name}")
-            return clean
-        while todo:
-            ready = sorted(n for n in todo if deps[n] <= done)
-            if not ready:
-                raise SystemExit(f"Local import cycle: {todo}")
-            for n in ready:
-                source = paths[n].read_bytes()
-                print(f"--- {n}.lean SHA256 {hashlib.sha256(source).hexdigest()}", flush=True)
-                name = n + ".lean"
-                (build / name).write_bytes(source)
-                # Build the unaltered source so downstream imports use precisely that module.
-                run(name, ["-o", str(build / (n + ".olean"))])
-                check = "Audit_" + name
-                (build / check).write_text("import Lean\n" + source.decode() + "\n" + AUDIT)
-                if "DOT3_AC_AXIOM_AUDIT" not in run(check, []):
-                    raise SystemExit(f"Missing audit report: {name}")
-                todo.remove(n)
-                done.add(n)
+            status = f"{name}: exit {raw.returncode}\n"
+            return clean + status, (raw.returncode == 0 and
+                "sorryAx" not in clean and "uses 'sorry'" not in clean)
+        def verify(n):
+            source = paths[n].read_bytes()
+            summary = f"--- {n}.lean SHA256 {hashlib.sha256(source).hexdigest()}\n"
+            name = n + ".lean"
+            (build / name).write_bytes(source)
+            # Build the unaltered source so downstream imports use precisely that module.
+            transcript, ok = run(name, ["-o", str(build / (n + ".olean"))])
+            if not ok:
+                return summary + transcript, False
+            check = "Audit_" + name
+            (build / check).write_text("import Lean\n" + source.decode() + "\n" + AUDIT)
+            audited, ok = run(check, [])
+            return summary + transcript + audited, ok and "DOT3_AC_AXIOM_AUDIT" in audited
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            while todo:
+                ready = sorted(n for n in todo if deps[n] <= done)
+                if not ready:
+                    raise SystemExit(f"Local import cycle: {todo}")
+                for n, (log, ok) in zip(ready, pool.map(verify, ready)):
+                    print(log, end="", flush=True)
+                    if not ok:
+                        raise SystemExit(f"FAILED: {n}.lean")
+                    todo.remove(n)
+                    done.add(n)
     print(f"PASS: {len(done)} checked source modules; only standard Lean axioms")
 
 if __name__ == "__main__":

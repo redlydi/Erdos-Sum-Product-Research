@@ -1,0 +1,672 @@
+Replayed Lean 4.19.0 with -DwarningAsError=true against Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Main topological batch, additional dependency-linked units, and final umbrella are recorded separately.
+The umbrella was rebuilt with the explicit ESStatement import.
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+--- ACAdaptiveSurvival.lean SHA256 7a91810b2d0301dba95e1c60c36b6e64bdf926e9407d4b70898e6e8e092cd444
+'Dot3AC.AdaptiveSurvival.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.AdaptiveSurvival.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACAdaptiveSurvival.lean: exit 0
+'Dot3AC.AdaptiveSurvival.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.AdaptiveSurvival.survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 37 local declarations
+Audit_ACAdaptiveSurvival.lean: exit 0
+--- ACDefinitions.lean SHA256 2b7c6758bb508f2eebd5b5b879c06f5055ddab830f0cec43edf1f0294815b077
+'Dot3AC.Law.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.Law.pushMass_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_eq_pushMass_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.affineCollision_of_allFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACDefinitions.lean: exit 0
+'Dot3AC.Law.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.Law.pushMass_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_eq_pushMass_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.affineCollision_of_allFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 88 local declarations
+Audit_ACDefinitions.lean: exit 0
+--- ACGroupedKernel.lean SHA256 be006c39de49e1b94a953a8c0ead99e227aace71ebcb12e90b2c7942e30869ad
+'Dot3AC.GroupedKernel.kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.GroupedKernel.kernel_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.GroupedKernel.detailed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACGroupedKernel.lean: exit 0
+'Dot3AC.GroupedKernel.kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.GroupedKernel.kernel_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.GroupedKernel.detailed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 23 local declarations
+Audit_ACGroupedKernel.lean: exit 0
+--- ACMultiplicityLift.lean SHA256 aa5f20c0f3b3cb3072281d1901f22286c122aae8e5dc390b6fabf83647b7a6ce
+'Dot3AC.MultiplicityLift.packed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_return_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.add_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.mul_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACMultiplicityLift.lean: exit 0
+'Dot3AC.MultiplicityLift.packed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_return_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.add_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.mul_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 25 local declarations
+Audit_ACMultiplicityLift.lean: exit 0
+--- ACNoiseRounding.lean SHA256 e78c040a3a8c7df86ebd4910a2e2aaa0c622810f368f0eaf98402f69b7b87800
+'Dot3AC.NoiseRounding.finite_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.NoiseRounding.finite_overlap_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACNoiseRounding.lean: exit 0
+'Dot3AC.NoiseRounding.finite_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.NoiseRounding.finite_overlap_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 6 local declarations
+Audit_ACNoiseRounding.lean: exit 0
+--- ACShiftMargin.lean SHA256 0836de5735e141c454574235087f45cb4fbe2fa108b23ddd08f8c09cd89df07a
+'Dot3AC.eventually_physicalShift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACShiftMargin.lean: exit 0
+'Dot3AC.eventually_physicalShift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 4 local declarations
+Audit_ACShiftMargin.lean: exit 0
+--- CommonMovesAtom.lean SHA256 a51071e0365e1883f3231a8763f89877fe332347befd3beee438cb89ad7b7cfc
+'Dot3AC.CommonMoves.translated_match_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonMovesAtom.lean: exit 0
+'Dot3AC.CommonMoves.translated_match_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 7 local declarations
+Audit_CommonMovesAtom.lean: exit 0
+--- CommonMovesKernel.lean SHA256 6935899e64236ad8f562c2977426d71902e1e99e241164eb98dfc456c5ad3fe9
+'Dot3AC.CommonMoves.evenMass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonMovesKernel.lean: exit 0
+'Dot3AC.CommonMoves.evenMass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 26 local declarations
+Audit_CommonMovesKernel.lean: exit 0
+--- Dot3FixedMoment.lean SHA256 f00b8b80f8f83ae7cb454c1abfd3cfa88f83cee90c6cd288019084c96d7f57bd
+'Dot3FixedMoment.rounds_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.walk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.fixed_m_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.shift_entropy_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.congruence_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.haar_union_margin' depends on axioms: [propext, Quot.sound]
+Dot3FixedMoment.lean: exit 0
+'Dot3FixedMoment.rounds_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.walk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.fixed_m_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.shift_entropy_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.congruence_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.haar_union_margin' depends on axioms: [propext, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 17 local declarations
+Audit_Dot3FixedMoment.lean: exit 0
+--- Dot3SmoothingGlue.lean SHA256 b1a69feca718026e28c18e3f5f08a6d07b209ea4784893c6992b4bacafba37ec
+'Dot3Smoothing.common_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.common_index_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.translate_kl_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.kl_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.mixture_entropy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.entropy_push_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.entropy_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.entropy_joint_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.conditional_entropy_coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.independent_half_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.simultaneous_good_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.weighted_reference_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.observed_half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3SmoothingGlue.lean: exit 0
+'Dot3Smoothing.common_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.common_index_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.translate_kl_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.kl_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.mixture_entropy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.entropy_push_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.entropy_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.entropy_joint_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.conditional_entropy_coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.independent_half_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.simultaneous_good_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.weighted_reference_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.observed_half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 42 local declarations
+Audit_Dot3SmoothingGlue.lean: exit 0
+--- ESStatement.lean SHA256 d53d0d8c3fb43def380e89248e271165d9460dbf7aa60873f582e1b92ba147f9
+'Dot3ES.IntegerTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.PositiveRationalTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalLarge_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalTarget_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_positiveRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ESStatement.lean: exit 0
+'Dot3ES.IntegerTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.PositiveRationalTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalLarge_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalTarget_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_positiveRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 23 local declarations
+Audit_ESStatement.lean: exit 0
+--- LayoutExtraction.lean SHA256 d4c19dcccc634cc222c02a92d4cb30975b84f0ddc841baef5ce36fd68a4495a7
+'Dot3Layout.exists_fresh_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.retained_slope_pair' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.partner_fiber_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.mem_recon_iff' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.recon_length_le' depends on axioms: [propext]
+'Dot3Layout.walk_mass_upper' depends on axioms: [propext, Quot.sound]
+LayoutExtraction.lean: exit 0
+'Dot3Layout.exists_fresh_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.retained_slope_pair' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.partner_fiber_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.mem_recon_iff' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.recon_length_le' depends on axioms: [propext]
+'Dot3Layout.walk_mass_upper' depends on axioms: [propext, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 187 local declarations
+Audit_LayoutExtraction.lean: exit 0
+--- QiuFixedDifference.lean SHA256 3d9f18722b83d7095713aa26a0e4fab268369c0db1d1db99c05b74fff080249a
+'Qiu.FixedDifference.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qiu.FixedDifference.close_nondegenerate' depends on axioms: [propext]
+'Qiu.FixedDifference.telescope' does not depend on any axioms
+'Qiu.FixedDifference.cumul_injective' depends on axioms: [propext]
+'Qiu.FixedDifference.finite_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QiuFixedDifference.lean: exit 0
+'Qiu.FixedDifference.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Qiu.FixedDifference.close_nondegenerate' depends on axioms: [propext]
+'Qiu.FixedDifference.telescope' does not depend on any axioms
+'Qiu.FixedDifference.cumul_injective' depends on axioms: [propext]
+'Qiu.FixedDifference.finite_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 110 local declarations
+Audit_QiuFixedDifference.lean: exit 0
+--- ACCollisionGroup.lean SHA256 d1f2ee9e3a0529699eb75502b4558d8d12d464d52826a333bba4592e823e50a4
+'Dot3AC.physicalSlope_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalShift_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.product_return_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACCollisionGroup.lean: exit 0
+'Dot3AC.physicalSlope_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalShift_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.product_return_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 32 local declarations
+Audit_ACCollisionGroup.lean: exit 0
+--- ACLawTransport.lean SHA256 2b38969a044149ac74a8c51366e3cabd052957ee5e98931bb18f845c827d7829
+'Dot3AC.Law.pushMass_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_uniformShiftRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.fixedMomentAC_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACLawTransport.lean: exit 0
+'Dot3AC.Law.pushMass_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_uniformShiftRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.fixedMomentAC_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 24 local declarations
+Audit_ACLawTransport.lean: exit 0
+--- ACMultiplicityCounts.lean SHA256 c37608ae60958cbda35b3e944d90c148ba5a29b1314f84a49cfe90a3159ebfe7
+'Dot3AC.MultiplicityCounts.countSlots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityCounts.countEncode_return_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityCounts.exists_mul_count_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityCounts.exists_add_count_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACMultiplicityCounts.lean: exit 0
+'Dot3AC.MultiplicityCounts.countSlots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityCounts.countEncode_return_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityCounts.exists_mul_count_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityCounts.exists_add_count_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 16 local declarations
+Audit_ACMultiplicityCounts.lean: exit 0
+--- ACNoiseProduct.lean SHA256 fd090e9aa9c98e63ce18689f2ae7391dd34e00cc68314752399a343962f7dabb
+'Dot3AC.mergePositiveNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACNoiseProduct.lean: exit 0
+'Dot3AC.mergePositiveNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 4 local declarations
+Audit_ACNoiseProduct.lean: exit 0
+--- ACNoiseWords.lean SHA256 17256ec5ad32b4e191f5014726c90db84af92dd1a292122a410861e19a9e2d5c
+'Dot3AC.linearNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.multiplicativeNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACNoiseWords.lean: exit 0
+'Dot3AC.linearNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.multiplicativeNoise' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 5 local declarations
+Audit_ACNoiseWords.lean: exit 0
+--- ACWordConvolution.lean SHA256 1b4d487459158d63198d2db77c844622908ffff8b4c59dfd63e7c0c9e19e02c8
+'Dot3AC.wordValueMass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordValueMass_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordValueMass_eq_convolutionMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_eq_convolutionSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.convolutionMass_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACWordConvolution.lean: exit 0
+'Dot3AC.wordValueMass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordValueMass_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordValueMass_eq_convolutionMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_eq_convolutionSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.convolutionMass_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 22 local declarations
+Audit_ACWordConvolution.lean: exit 0
+--- CommonMovesPath.lean SHA256 72df596fb094410fa1ea35a7a0fb7322e7112d4f31b44751328988a6eca07536
+CommonMovesPath.lean: exit 0
+DOT3_AC_AXIOM_AUDIT 66 local declarations
+Audit_CommonMovesPath.lean: exit 0
+--- Dot3ACAdapter.lean SHA256 71735b1f2c02714b371fc03dd119c9312fb8d459ee48348c8f400bfa8a965f5d
+'Dot3AC.allFixed_of_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.no_obstruction_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3ACAdapter.lean: exit 0
+'Dot3AC.allFixed_of_layouts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.no_obstruction_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 8 local declarations
+Audit_Dot3ACAdapter.lean: exit 0
+--- Dot3FixedMomentReal.lean SHA256 6f009cc52486050cf5f13eb61b1d2ea94c34fa0c3484753962da065e63e28855
+Try this: ring_nf
+'Dot3FixedMomentReal.calibrated_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.calibrated_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.floor_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.return_bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.eventually_floor_return_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3FixedMomentReal.lean: exit 0
+Try this: ring_nf
+'Dot3FixedMomentReal.calibrated_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.calibrated_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.floor_ge_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.return_bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMomentReal.eventually_floor_return_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 8 local declarations
+Audit_Dot3FixedMomentReal.lean: exit 0
+--- Dot3SmoothingUniform.lean SHA256 96715584e14aec975b1727809bcedabf871aed4ec6b559267b7e907b6f0aae8f
+'Dot3Smoothing.uniform_current_fiber_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.actual_past_uniform_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.weighted_reference_center_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.observedRows_coarsen_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.afterOutput_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.finite_support_translate_kl_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.simultaneous_smoothing_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3SmoothingUniform.lean: exit 0
+'Dot3Smoothing.uniform_current_fiber_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.actual_past_uniform_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.weighted_reference_center_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.observedRows_coarsen_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.afterOutput_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.finite_support_translate_kl_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.simultaneous_smoothing_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 20 local declarations
+Audit_Dot3SmoothingUniform.lean: exit 0
+--- LayoutACBridge.lean SHA256 49dbb973c2c498c9a44b5060c47ccf60e30e6db7670aa88a7f5d354faa4e7a2f
+'Dot3LayoutIndexed.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3LayoutIndexed.shifts_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3LayoutIndexed.slopes_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+LayoutACBridge.lean: exit 0
+'Dot3LayoutIndexed.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3LayoutIndexed.shifts_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3LayoutIndexed.slopes_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 28 local declarations
+Audit_LayoutACBridge.lean: exit 0
+--- PhysicalShiftWalk.lean SHA256 51c7429f99d322598a42c39e1de60bd4ba5d1b19f58603e4ac34c0c6f4fde8c8
+'Dot3AC.PhysicalShifts.Row.term_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.tell_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.records_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.closing_has_no_proper_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.physical_walk_of_one_block_atlases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Dot3AC.PhysicalShifts.Row.endScale_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.monTerms_snoc' depends on axioms: [propext]
+'Dot3AC.PhysicalShifts.Row.atlas_of_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.physical_walk_of_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysicalShiftWalk.lean: exit 0
+'Dot3AC.PhysicalShifts.Row.term_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.tell_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.records_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.closing_has_no_proper_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.physical_walk_of_one_block_atlases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Dot3AC.PhysicalShifts.Row.endScale_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.monTerms_snoc' depends on axioms: [propext]
+'Dot3AC.PhysicalShifts.Row.atlas_of_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShifts.Row.physical_walk_of_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 131 local declarations
+Audit_PhysicalShiftWalk.lean: exit 0
+--- RationalWalkConstraints.lean SHA256 c3c3b5fcec774715091b4b72440f42f7192b6a41cc407be5b0c2bd11c57bbd26
+'Dot3Residual.affine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.guarded_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.encode_recovers' depends on axioms: [propext]
+'Dot3Residual.affine_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.sum_partner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.ratio_partner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.ratio_pair_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.ratio_degree_mass_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.full_ball_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.centers_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.overlap_normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RationalWalkConstraints.lean: exit 0
+'Dot3Residual.affine_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.guarded_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.encode_recovers' depends on axioms: [propext]
+'Dot3Residual.affine_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.sum_partner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.ratio_partner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Residual.ratio_pair_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.ratio_degree_mass_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.full_ball_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.centers_card_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Partner.overlap_normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 56 local declarations
+Audit_RationalWalkConstraints.lean: exit 0
+--- ACConvolutionRatio.lean SHA256 cc6189db088a59858457895530206440dae0c8632eeea135cbc72f03a6dc8762
+'Dot3AC.ConvolutionRatio.P_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.weighted_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.exists_popular_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.popular_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.noise_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.noise_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.project_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.projected_noise_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.physical_popular_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACConvolutionRatio.lean: exit 0
+'Dot3AC.ConvolutionRatio.P_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.weighted_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.exists_popular_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.popular_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.noise_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.noise_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.project_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.projected_noise_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ConvolutionRatio.physical_popular_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 47 local declarations
+Audit_ACConvolutionRatio.lean: exit 0
+--- ACReturnBoards.lean SHA256 5a5126f18ab80994fe6907ee69f594f58dbc701341d6f239dadc06c7f3551efa
+'Dot3AC.unitBoard_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.slopeBoard_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.shiftBoard_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACReturnBoards.lean: exit 0
+'Dot3AC.unitBoard_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.slopeBoard_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.shiftBoard_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 14 local declarations
+Audit_ACReturnBoards.lean: exit 0
+--- ACShiftNormalization.lean SHA256 8cdda1498927aafaa403289359637e3270ea1d91b8af9a420f2a96e115a7c9b7
+'Dot3AC.PhysicalShifts.ArithmeticNormalization.normalize_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Dot3AC.PhysicalShifts.ArithmeticNormalization.cardinal_normalizedOutput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ACShiftNormalization.lean: exit 0
+'Dot3AC.PhysicalShifts.ArithmeticNormalization.normalize_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Dot3AC.PhysicalShifts.ArithmeticNormalization.cardinal_normalizedOutput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DOT3_AC_AXIOM_AUDIT 10 local declarations
+Audit_ACShiftNormalization.lean: exit 0
+--- ACShiftRow.lean SHA256 a42f5e8074f9b124433a52ac2288cfe8caaa782d078da0b495cc79c67b8db67a
+'Dot3AC.physicalRow_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalRow_oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACShiftRow.lean: exit 0
+'Dot3AC.physicalRow_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalRow_oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 15 local declarations
+Audit_ACShiftRow.lean: exit 0
+--- BadLayoutBranches.lean SHA256 0cbafb16426b35e8b6a4164e9313777b82544fe0e29cd70fefa9288f4485abff
+'Dot3LayoutBad.slopes_from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3LayoutBad.shifts_from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+BadLayoutBranches.lean: exit 0
+'Dot3LayoutBad.slopes_from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3LayoutBad.shifts_from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 14 local declarations
+Audit_BadLayoutBranches.lean: exit 0
+--- CommonMoves.lean SHA256 79db5fae9c531f018716640e2ea2d466ac9b0c67954417a22733d3d7157d4c41
+'Dot3AC.CommonMoves.common_moves_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonMoves.lean: exit 0
+'Dot3AC.CommonMoves.common_moves_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 15 local declarations
+Audit_CommonMoves.lean: exit 0
+--- Dot3ACScale.lean SHA256 451a6975454c6403af2aff706f99a7fb51471347fa043f4c6780edbbc4de4876
+'Dot3AC.eventually_no_obstruction_at_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.exists_common_calibrated_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3ACScale.lean: exit 0
+'Dot3AC.eventually_no_obstruction_at_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.exists_common_calibrated_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 5 local declarations
+Audit_Dot3ACScale.lean: exit 0
+--- Dot3GaugeBudget.lean SHA256 51d500fca33c3ab21a267c077fe0c11e39e0d472ebed25ad086133db6a735a37
+'Dot3GaugeBudget.gaugeExponent_lower' depends on axioms: [propext, Quot.sound]
+'Dot3GaugeBudget.eventually_floor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3GaugeBudget.calibrated_gauge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3GaugeBudget.lean: exit 0
+'Dot3GaugeBudget.gaugeExponent_lower' depends on axioms: [propext, Quot.sound]
+'Dot3GaugeBudget.eventually_floor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3GaugeBudget.calibrated_gauge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 9 local declarations
+Audit_Dot3GaugeBudget.lean: exit 0
+--- Dot3SmoothingActual.lean SHA256 4c6ae1361824d2dbdc350619c46325925b50592c9d650f03b2f978997da45d83
+'Dot3Smoothing.push_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.actual_independent_half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3SmoothingActual.lean: exit 0
+'Dot3Smoothing.push_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Smoothing.actual_independent_half_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 10 local declarations
+Audit_Dot3SmoothingActual.lean: exit 0
+--- RealWalkBounds.lean SHA256 194e84844f193ac357d330c8c0cd62c9319cdf7b237c092861d7d0e6ac7312d1
+'Dot3RealWalk.mem_ratioWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.sum_ratioWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.weighted_affine_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.real_total_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.replay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.kept_replay_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+RealWalkBounds.lean: exit 0
+'Dot3RealWalk.mem_ratioWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.sum_ratioWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.weighted_affine_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.real_total_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.replay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3RealWalk.kept_replay_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 38 local declarations
+Audit_RealWalkBounds.lean: exit 0
+--- ACUniformNoise.lean SHA256 40acfd0f248810d4cd12100095005ab0fda780856558f481b25f816a846ad523
+'Dot3AC.UniformNoise.noise_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.denominator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.numerator_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.integer_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.popular_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACUniformNoise.lean: exit 0
+'Dot3AC.UniformNoise.noise_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.denominator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.numerator_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.integer_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.UniformNoise.popular_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 35 local declarations
+Audit_ACUniformNoise.lean: exit 0
+--- CommonMovesWord.lean SHA256 3823cec817bea84b55c3f3313be7eb84af72d82320d3c4db1ea69ca39c0949b0
+'Dot3AC.CommonMoves.common_moves_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+CommonMovesWord.lean: exit 0
+'Dot3AC.CommonMoves.common_moves_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 25 local declarations
+Audit_CommonMovesWord.lean: exit 0
+--- Dot3SmoothingPosterior.lean SHA256 ebe1e4729d57ade5918c30e8310a40188f4ab98db9d6f028c075d70bb484fe97
+'Dot3Smoothing.actual_uniform_current_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3SmoothingPosterior.lean: exit 0
+'Dot3Smoothing.actual_uniform_current_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 8 local declarations
+Audit_Dot3SmoothingPosterior.lean: exit 0
+--- ACPhysicalShifts.lean SHA256 bc15746b73af220df5f0a13a8e2eaaeb1ce09fd56b4e287195b026d4adfdc12b
+'Dot3AC.PhysicalShiftAssembly.coordinate_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShiftAssembly.row_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShiftAssembly.every_row_of_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShiftAssembly.shiftsUniformEventually_of_oneBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ACPhysicalShifts.lean: exit 0
+'Dot3AC.PhysicalShiftAssembly.coordinate_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShiftAssembly.row_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShiftAssembly.every_row_of_one_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.PhysicalShiftAssembly.shiftsUniformEventually_of_oneBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DOT3_AC_AXIOM_AUDIT 30 local declarations
+Audit_ACPhysicalShifts.lean: exit 0
+--- Dot3PhysicalReturn.lean SHA256 0a9a22471ae81c43d1ecedb204f29d4510ff1b3810fd6f56185678e50a4a068f
+'Dot3AC.returns_subtype_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalSlope_commonReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalShift_commonReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.finiteBoard_obstructs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.exists_common_moment_no_calibrated_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3PhysicalReturn.lean: exit 0
+'Dot3AC.returns_subtype_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalSlope_commonReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalShift_commonReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.finiteBoard_obstructs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.exists_common_moment_no_calibrated_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 9 local declarations
+Audit_Dot3PhysicalReturn.lean: exit 0
+--- Dot3ACParameters.lean SHA256 158dff5910734c8901d09f6dc0cb682519330107611e705fb648ee393cf13fbb
+'Dot3AC.exists_rational_calibrated_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3ACParameters.lean: exit 0
+'Dot3AC.exists_rational_calibrated_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 8 local declarations
+Audit_Dot3ACParameters.lean: exit 0
+
+--- Additional dependency-linked replays
+ACWalkMargin.lean: 7c6b1bc0d8484770818b2414b886bf74412c0e1d84561ec876165352d74f1144
+Try this: ring_nf
+'Dot3AC.eventual_walk_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACWalkMargin.lean: exit 0
+Try this: ring_nf
+'Dot3AC.eventual_walk_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 4 local declarations
+Audit_ACWalkMargin.lean: exit 0
+ActualWalkAdapter.lean: a5fbaf19083a829266f3cc3895bc3d5937cbc111b5e1261c210769fd81f4b14a
+'Dot3AC.ActualWalk.word_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.word_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.weight_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.adaptive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.survival_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ActualWalkAdapter.lean: exit 0
+'Dot3AC.ActualWalk.word_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.word_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.weight_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.adaptive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalk.survival_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 22 local declarations
+Audit_ActualWalkAdapter.lean: exit 0
+
+ACJoin.lean: dc7216e110ededaafd5ecec133b1cd051d3c88f599d1fa585b67811f90af784c
+'Dot3AC.affineCollision_of_slopesUniform_oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACJoin.lean: exit 0
+'Dot3AC.affineCollision_of_slopesUniform_oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 4 local declarations
+Audit_ACJoin.lean: exit 0
+ActualWalkCensor.lean: 93cdd5234803b83471fed1dc73d3b1d3f0394c99c98ac3b5b03d2b14a9478361
+'Dot3AC.ActualCensor.survival_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.count_without_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.weighted_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.ratios_word' depends on axioms: [propext, Quot.sound]
+'Dot3AC.ActualCensor.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.kept_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.kept_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.surv_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.row_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+ActualWalkCensor.lean: exit 0
+'Dot3AC.ActualCensor.survival_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.count_without_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.weighted_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.ratios_word' depends on axioms: [propext, Quot.sound]
+'Dot3AC.ActualCensor.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.kept_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.kept_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.surv_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualCensor.row_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 37 local declarations
+Audit_ActualWalkCensor.lean: exit 0
+
+ActualWalkMain.lean: dee13b1a678e458363c7cfc34307f3d710d886779f40f27c2b632600f87632da
+'Dot3AC.ActualWalkMain.ratKernel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalkMain.all_pathCaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalkMain.layout_of_weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ActualWalkMain.lean: exit 0
+'Dot3AC.ActualWalkMain.ratKernel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalkMain.all_pathCaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.ActualWalkMain.layout_of_weighted_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 18 local declarations
+Audit_ActualWalkMain.lean: exit 0
+
+--- Umbrella
+--- Dot3RoundV.lean SHA256 d258014cc1d181463e0728818a529acf24043b9283d756e17743524025238cd1
+Dot3AC.PhysicalShiftAssembly.shiftsUniformEventually_of_oneBlock (B m : ℕ) (hm : 0 < m)
+  (arith : Dot3AC.PhysicalShiftAssembly.OneBlockArithmetic B m) : Dot3AC.ShiftsUniformEventually B m
+Dot3AC.exists_rational_calibrated_plan (h : Dot3AC.AffineCollision) (ε : ℝ) (he : 0 < ε) :
+  ∃ b,
+    1 < b ∧
+      1 / ↑b < ε ∧
+        let δ := 1 / ↑b;
+        let lam := δ / 16;
+        let γ := δ ^ 2 / 100000000;
+        let k := Dot3FixedMoment.rounds 1 b;
+        let B := Dot3GaugeBudget.gaugeExponent 1 b;
+        1 ≤ B ∧
+          ∀ (J : ℕ),
+            ∃ m,
+              1 ≤ m ∧
+                Dot3AC.FixedMomentAC B m ∧
+                  ∀ᶠ (n : ℝ) in Filter.atTop,
+                    n ≤ ↑⌊n ^ (3 * lam)⌋₊ ^ B ∧
+                      ¬Dot3AC.FiniteBoardAt B ⌊n ^ (3 * lam)⌋₊ (n ^ (-(6 * ↑(k + 1) * γ))) (n ^ ↑((k + 1) * J))
+Dot3AC.slopeBoard_of_scalar {N k : ℕ} (X : Dot3AC.SlopesLayout N) (T Z : Finset ℚ) (hT : T.Nonempty) (hZ : Z.Nonempty)
+  (hpos : ∀ x ∈ Z, 0 < x) (coeff : Fin k → ℚ) (ds : Dot3AC.Addr N (N ^ 2) → Fin k → ℚ)
+  (he : ∀ (a : Dot3AC.Addr N (N ^ 2)), X.x a = ∑ i, coeff i * ds a i) (q : ℝ) (hq : 0 ≤ q)
+  (hx : ∀ (a : Dot3AC.Addr N (N ^ 2)) (i : Fin k), q * ↑T.card ≤ ↑{z ∈ T | z + ds a i ∈ T}.card)
+  (hy : ∀ (a : Dot3AC.Addr N (N ^ 2)), q * ↑T.card ≤ ↑{z ∈ T | z + X.y a ∈ T}.card)
+  (hr : ∀ (a : Dot3AC.Addr N (N ^ 2)), q * ↑Z.card ≤ ↑{z ∈ Z | z * X.slope a.1 ∈ Z}.card) :
+  ∃ W,
+    W.Nonempty ∧
+      W.card = T.card ^ (k + 1) * Z.card ∧
+        ∀ (a : Dot3AC.Addr N (N ^ 2)), q ^ (k + 2) * ↑W.card ≤ ↑{z ∈ W | z + Dot3AC.slopeGroupLabel X a ∈ W}.card
+Dot3AC.shiftBoard_of_scalar {N b : ℕ} (X : Dot3AC.ShiftsLayout N b) (T Z : Finset ℚ) (hT : T.Nonempty) (hZ : Z.Nonempty)
+  (hpos : ∀ x ∈ Z, 0 < x) (q : ℝ) (hq : 0 ≤ q) (hl hr : Dot3AC.ShiftAddr N b → Fin 2 → ℚ)
+  (hel : ∀ (a : Dot3AC.ShiftAddr N b), X.x a / X.gauge (X.leftGauge a) = ∏ i, hl a i)
+  (her : ∀ (a : Dot3AC.ShiftAddr N b), X.y a / X.gauge (X.rightGauge a) = ∏ i, hr a i)
+  (hnl : ∀ (a : Dot3AC.ShiftAddr N b) (i : Fin 2), hl a i ≠ 0)
+  (hnr : ∀ (a : Dot3AC.ShiftAddr N b) (i : Fin 2), hr a i ≠ 0)
+  (hretL : ∀ (a : Dot3AC.ShiftAddr N b) (i : Fin 2), q * ↑Z.card ≤ ↑{z ∈ Z | z * hl a i ∈ Z}.card)
+  (hretR : ∀ (a : Dot3AC.ShiftAddr N b) (i : Fin 2), q * ↑Z.card ≤ ↑{z ∈ Z | z * hr a i ∈ Z}.card)
+  (hs : ∀ (a : Dot3AC.ShiftAddr N b), q * ↑T.card ≤ ↑{z ∈ T | z + X.shift a.1 ∈ T}.card) :
+  ∃ W,
+    W.Nonempty ∧
+      W.card = T.card * Z.card ^ 4 ∧
+        ∀ (a : Dot3AC.ShiftAddr N b), q ^ 5 * ↑W.card ≤ ↑{z ∈ W | z + Dot3AC.shiftGroupLabel X a ∈ W}.card
+Dot3Smoothing.actual_independent_half_budget.{u_1, u_2, u_3, u_4, u_5, u_6} {α : Type u_1} {β : Type u_2} {U : Type u_3}
+  {V : Type u_4} {R : Type u_5} {Y : Type u_6} [DecidableEq U] [DecidableEq V] [DecidableEq R] [DecidableEq Y]
+  (A : Finset α) (B : Finset β) (U₀ : Finset U) (V₀ : Finset V) (R₀ : Finset R) (Y₀ : Finset Y) (μ : α → ℝ) (ν : β → ℝ)
+  (u : α → U) (v : β → V) (r : α × β → R) (c : R → Y) (f : U × V → Y) (hμ : ∀ a ∈ A, 0 ≤ μ a) (hν : ∀ b ∈ B, 0 ≤ ν b)
+  (hm : ∑ a ∈ A, μ a = 1) (hn : ∑ b ∈ B, ν b = 1) (hu : ∀ a ∈ A, u a ∈ U₀) (hv : ∀ b ∈ B, v b ∈ V₀)
+  (hr : ∀ x ∈ A ×ˢ B, r x ∈ R₀) (hc : ∀ a ∈ R₀, c a ∈ Y₀) (hf : ∀ x ∈ U₀ ×ˢ V₀, f x ∈ Y₀)
+  (hcoarse : ∀ x ∈ A ×ˢ B, c (r x) = f (u x.1, v x.2))
+  (hcancel : ∀ x ∈ U₀ ×ˢ V₀, ∀ y ∈ U₀ ×ˢ V₀, f x = f y → x.1 = y.1 → x = y) :
+  let S := A ×ˢ B;
+  let m := fun x => μ x.1 * ν x.2;
+  let p := Dot3Smoothing.push A u μ;
+  let q := Dot3Smoothing.push B v ν;
+  ∑ a ∈ R₀,
+      Dot3Smoothing.push S r m a * Dot3Smoothing.entropy U₀ (Dot3Smoothing.observedRows S m r (fun x => u x.1) p a) ≤
+    Dot3Smoothing.entropy U₀ p + Dot3Smoothing.entropy V₀ q -
+      Dot3Smoothing.entropy Y₀ (Dot3Smoothing.push (U₀ ×ˢ V₀) f fun x => p x.1 * q x.2)
+Dot3ES.integerTarget_of_positiveRational (h : Dot3ES.PositiveRationalTarget) : Dot3ES.IntegerTarget
+Dot3AC.affineCollision_of_slopesUniform_oneBlock (slopes : ∀ (m : ℕ), 1 ≤ m → Dot3AC.SlopesUniformEventually m)
+  (arith : ∀ (B m : ℕ), 1 ≤ B → 1 ≤ m → Dot3AC.PhysicalShiftAssembly.OneBlockArithmetic B m) : Dot3AC.AffineCollision
+Dot3AC.ActualWalk.survival_incompatible.{u_1} {X : Type u_1} [Fintype X] (π : X → ℝ) (hπ₁ : ∑ x, π x = 1)
+  (L : (n : ℕ) → Dot3AC.AdaptiveSurvival.Hist X n → X → ℝ) (err : ℕ → ℝ)
+  (hloss : ∀ (n : ℕ), ∑ e, Dot3AC.AdaptiveSurvival.weights π L n e * (1 - ∑ x, L n e x) ≤ err n) (k : ℕ) (C : ℝ)
+  (hupper : Dot3AC.AdaptiveSurvival.total π L (2 * k) ≤ C) (hmargin : C < 1 - ∑ j ∈ Finset.range (2 * k), err j) : False
+'Dot3AC.PhysicalShiftAssembly.shiftsUniformEventually_of_oneBlock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Dot3AC.exists_rational_calibrated_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_positiveRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dot3RoundV.lean: exit 0
