@@ -612,6 +612,32 @@ fewer than the original \(bN^2\) records per row for polynomial
 would require extracting favorable aligned scales from the
 canonical uniform collision estimate or its inverse.
 
+**Coupling the packing to the compact joint witness.** Suppose
+\(W\) is the witness of §1 with translate fraction at least \(p_0\)
+for every label. Fix a true shift \(h\) and a start
+\(w=(H,U,V,n)\in W\). The successful records of this shift land
+in the fixed destination height-and-auxiliary slice
+\(S=(H+h,n)\) of \(W\). Let \(R_S\) be the number of ratios \(U'/V'\)
+in that slice and \(K_S^*=\min_p\max_s |\{V'\text{ in }S:
+v_p(V')=s\}|\) for distinct right-coordinate values (set both
+counts to zero if the slice is empty). On successful records
+take \(t_e=v_e=V'/V\), where \(v_e\) is the original normalized
+right endpoint of the record. Then \(y/t_e=c_{j(y)}\) while
+\(x/t_e=c_{j(x)}(V/U)(U'/V')\). Therefore the aligned set \(D\)
+has at most \(b(1+R_S)\) members. The packing bound controls
+the number of successful records from this start by
+\(O(b(1+R_S)K_S^*\log(2b(1+R_S)))\): it holds for every prime,
+so the prime can be selected anew in each slice. On the other
+hand summing successful records over starts gives at least
+\(p_0|W|bN^2\). Thus every true height imposes a necessary
+lower bound \(\gg p_0N^2\) on the mean over starts of
+\((1+R_S)K_S^*\log(2b(1+R_S))\). In particular, if all reached
+slices use at most \(L\) rays, some reached slice has
+\(K_S^*\gg_{B,m}p_0N^2/((1+L)\log N)\) using the polynomial
+size of \(W\). This is an actual shared-center consequence
+of failure, but the witness may still be that large at arbitrary
+fixed \(m\).
+
 ## Audit and next frontier
 
 1. Duality: exact Fourier optimizer and compact joint witness;
