@@ -147,3 +147,8 @@ Independent diagnostics checked 432 signed pair order profiles, all 13,824 small
 **Full rational AC and a new independent full Erdős–Szemerédi proof remain OPEN.** No finished external solution used. Final proof commit of this pass is `ba4c760f4168fa4400ab930ca48aadbc670b7430`, followed by this checkpoint.
 
 **Next:** prioritize a genuinely nonsigned H leg in residual \(2+3\), potentially split rank-one Fourier-zero and current dense fixed-G cases with a new dominant-cusp charge; do not extend the signed menus by analogy. In Slopes, the uniform sublinear theorem and fixed exponent-six ladder are now settled for this pass; seek a feature forcing *linear* savings rather than incremental cutoff tuning. In unrestricted Shifts, try using the uniform escort's sheet escape against a real large numerical core or quotient-affinity inverse; physical vertices and same-law comparisons essential. Direct: look for an actual contradiction for low-rank-in-degree rich trades, not only further trade existence. No overlapping passes or work after 08:00 local.
+
+
+## Night pass 9 — active, started 2026-12-18 04:30 UTC+03
+
+Starting HEADs: Dot-1 `fced0d38ef1a170fb7d1a21eb3e11cc36e908263`, Dot-2 `5222d85568db15603d5b2cd72f22caa077d3e2e2d`, Astra `605e7a0d0697427c77049e6c28ab3d9982fe3093`. Other teams unchanged since pass 8; reread the exact original AC. Six actual internal GPT-6.2 Astra Ultra workers: algebraic Slopes, spectral Shifts, cycle charts, physical incidences, direct integer proof, independent auditor. No Codex or paid model APIs. If this pass is still live at the next scheduled wake, do not duplicate workers.
