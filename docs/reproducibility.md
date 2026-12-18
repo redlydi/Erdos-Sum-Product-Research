@@ -7,15 +7,15 @@ Ubuntu 24.04. A cold proof build needs network access to the pinned
 dependencies and substantial disk space and time.
 
 ```sh
-git clone --branch release/scientific-repository \
+git clone --branch v1.0.1 \
   https://github.com/redlydi/Erdos-Sum-Product-Research.git
 cd Erdos-Sum-Product-Research
+test "$(git rev-parse HEAD)" = 40df5fb8339221c610c5933f4611af7584a117ae
 elan toolchain install leanprover/lean4:v4.34.1
 bash scripts/verify.sh --cache --log-dir /tmp/sum-product-proof-evidence
 ```
 
-For a published release, fetch and check out its exact commit or tag **in a
-Git clone** instead of using a moving branch. The generated GitHub archive for the
+These commands select the exact [published `v1.0.1` tag](https://github.com/redlydi/Erdos-Sum-Product-Research/releases/tag/v1.0.1) **in a Git clone**, not a moving branch. The versioned [Zenodo DOI](https://doi.org/10.5281/zenodo.25394494) identifies the preprint, not the proof checkout. The generated GitHub archive for the
 automatic Zenodo deposit contains the manuscript only. The separate
 Apache-scoped distribution omits two rights-excluded adapters. Neither
 is a full verification checkout; see
@@ -56,7 +56,9 @@ consult the Lean workflow for that same commit.
 
 ## Release artifact
 
-The [manual release workflow](../.github/workflows/release.yml) can be
+For the published version, [download the assets and `SHA256SUMS`](https://github.com/redlydi/Erdos-Sum-Product-Research/releases/tag/v1.0.1) into the same directory and verify them with the command below. The release tag and archive need not be recreated.
+
+For maintainers only: the [manual release workflow](../.github/workflows/release.yml) can be
 dispatched on `release/scientific-repository` once the workflow file is
 available on the repository's default branch (GitHub's requirement for
 manual dispatch). Before that, use the local commands above and the

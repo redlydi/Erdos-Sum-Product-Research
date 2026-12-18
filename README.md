@@ -1,5 +1,7 @@
 # A spectral affine-collision proof of the integer sum–product bound
 
+[![Zenodo DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25394494-1682D4)](https://doi.org/10.5281/zenodo.25394494) [![Lean CI](https://github.com/redlydi/Erdos-Sum-Product-Research/actions/workflows/lean-proof.yml/badge.svg?branch=main)](https://github.com/redlydi/Erdos-Sum-Product-Research/actions/workflows/lean-proof.yml)
+
 **Author:** Ivan Blondin (Independent Researcher). **Corresponding author:** [Ivan Blondin](mailto:blondivan52@gmail.com).
 
 This repository gives a Lean formalization of the two-fold Erdős–Szemerédi sum–product bound for positive integers. For every real $\varepsilon>0$, there is a constant $c_\varepsilon>0$, independent of the set, such that every nonempty finite $A\subset\mathbb Z_{>0}$ satisfies
@@ -46,6 +48,8 @@ The argument uses pinned arithmetic results from [Xihe Qiu’s Lean development]
 
 ## Reading and reproduction
 
+- [Zenodo preprint, version 1.0.1](https://doi.org/10.5281/zenodo.25394494) · [PDF](https://github.com/redlydi/Erdos-Sum-Product-Research/releases/download/v1.0.1/Erdos-Szemeredi-v1.0.1.pdf) · [GitHub release](https://github.com/redlydi/Erdos-Sum-Product-Research/releases/tag/v1.0.1)
+
 - [Manuscript source](paper/main.tex)
 - [Bibliography](paper/references.bib)
 - [Proof overview](docs/proof-overview.md)
@@ -55,7 +59,7 @@ The argument uses pinned arithmetic results from [Xihe Qiu’s Lean development]
 - [Licensing scope and exceptions](LICENSE)
 - [Upstream rights review and Zenodo metadata](docs/licensing.md)
 
-The automatic Zenodo deposit for this edition is manuscript-only. GitHub’s generated source archive contains the PDF and original manuscript text, not the Lean checkout. To verify Lean, use a full Git clone; the Apache-scoped software subset is a separate release asset.
+The automatic Zenodo deposit for this edition is manuscript-only. GitHub’s generated source archive contains the PDF and original manuscript text, not the Lean checkout. To verify the published Lean sources, use a full Git clone at [`v1.0.1`](https://github.com/redlydi/Erdos-Sum-Product-Research/tree/v1.0.1); the Apache-scoped software subset is a separate release asset.
 
 Original code is Apache-2.0, with two upstream-related adapter files excluded. Original manuscript content is CC BY 4.0. These are scoped grants, not a license for the repository as a whole.
 
