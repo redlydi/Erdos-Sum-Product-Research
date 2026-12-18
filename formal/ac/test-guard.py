@@ -6,8 +6,18 @@ import subprocess
 import sys
 import tempfile
 
-lean = sys.argv[1] if len(sys.argv) > 1 else 'lean'
-source = Path(__file__).with_name('ACDependencyGuard.lean')
+project = Path(__file__).resolve().parent
+# Resolve the selected compiler while still inside the pinned Lake project.
+# A bare elan shim in the isolated fixture directory has no toolchain file.
+selector = sys.argv[1] if len(sys.argv) > 1 else 'lean'
+prefix = Path(subprocess.run(
+    [selector, '--print-prefix'], cwd=project, check=True,
+    text=True, capture_output=True,
+).stdout.strip())
+lean = prefix / 'bin' / ('lean.exe' if os.name == 'nt' else 'lean')
+if not prefix.is_absolute() or not lean.is_file():
+    raise SystemExit(f'Cannot resolve Lean compiler from {prefix}')
+source = project / 'ACDependencyGuard.lean'
 with tempfile.TemporaryDirectory(prefix='dot3-guard-') as name:
     path = Path(name)
     env = dict(os.environ, LEAN_PATH=str(path))
