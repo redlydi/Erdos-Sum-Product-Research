@@ -1,0 +1,39 @@
+# Slopes XXVII supplement: all block counts on arbitrary finite grids under weak Lang
+
+This strengthens the fixed-(k<h−2) count of the [positive Kummer note](dot-round-27-slopes-positive-kummer.md). It uses the same divisorial lemma and the same conditional uniform cut, not any AC or sum-product estimate.
+
+**Theorem.** Assume weak Bombieri–Lang over number fields. For fixed integers h≥4 and k≥1, monic squarefree rational polynomials f_i of degree h, C∈Q×, and arbitrary (not necessarily common) alphabets A_i⊂Q of cardinality ≤M, the number of ordered vectors z∈∏ A_i such that all f_i(z_i)≠0 and
+\[
+                        C^{-1}\prod_{i=1}^k f_i(z_i)\in(\mathbb Q^\times)^h
+\]
+is O_{h,k}(M^{⌊k/(h−2)⌋}). The implicit constant has no coefficient or alphabet dependence. The count is for a product with **all factors on the same side**; it cannot be applied without modification to signed unit relations or collision energies.
+
+### Uniform cuts on the rich-projection case
+
+On the open cyclic cover X of the preceding note, take a geometrically irreducible positive-dimensional subvariety V; write r(J)=dim(proj_J V) for the transcendence rank of its indicated z-coordinates. If r(J)>|J|/(h−2) for *all* nonempty J, take a rational α>1/(h−2) with r(J)≥α|J| for all J. There is a rational distribution on coordinate transcendence bases I with each coordinate belonging to I with probability at least α. Indeed, for nonnegative weights v_i, the greedy maximum-weight basis has weight obtained by integrating the rank of the superlevel sets, at least α∑v_i; separation of the convex hull of basis indicators from the orthant [α,∞)^k would contradict this (a separating functional can be taken nonnegative). All polytopes are rational. Apply the divisorial inequality on a smooth projective resolution of V,
+\[
+                     K_V \succeq (h-2)\sum_{i\in I}L_i-\sum_i L_i .
+\]
+This notation refers throughout to the canonical divisor of the resolution. Averaging proves that this canonical divisor is big. This argument applies over any algebraically closed characteristic-zero base field. No assertion about general type is needed for strata with a deficient J.
+
+For reference the precise conditional uniformity fact required here is this: within any fixed finite-type algebraic family of geometrically integral subvarieties of bounded degree with such rich projections, for every rational parameter the fiber's rational points in the indicated open locus lie on a hypersurface of uniformly bounded degree **not containing that fiber**. Here is the full deduction. Use an affine embedding and stratify the parameter base over Q into integral locally closed strata with geometrically integral fibers and fixed dimensions of the finitely many projections. (Geometric irreducibility and constructibility of dimensions for finite type families, on spreading out, suffice.) For a stratum with rich ranks the geometric generic fiber has a smooth projective general-type model by the preceding argument. Resolve that generic fiber in characteristic zero and spread out the smooth proper model and a birational correspondence after shrinking the base. [Abramovich's fibered power theorem, Thm 0.1](https://arxiv.org/abs/alg-geom/9604024) gives a dominant rational map from a high fibered power to a positive-dimensional general-type variety. One may work over a single finite number field of definition of the map and its target. By weak Lang the rational tuples lie in a proper closed subset of the dominant component of this fibered power. Include the indeterminacy and the complement of the dense open of birational correspondence, and restrict to the original affine model. Thus one may choose a polynomial in the coordinates of the n generic fiber points, with coefficients regular over a further open in the base, vanishing on rational tuples but not identically on the fibered power. After shrinking again it is nonidentically zero on every such fiber power. All rational fibers in the complementary proper closed subsets of the base are handled by Noetherian induction (and by the finitely many geometric components over a finite extension if necessary). Its multidegree is therefore bounded in the original bounded family.
+
+For a fixed rational fiber and a set S of its rational points, if no polynomial of degree ≤that multidegree vanishing on S cuts the fiber properly, any polynomial of that bound in each variable-group vanishing on S^n must vanish on the whole fiber power: replace variables successively by arbitrary points of the fiber, using the hypothesis on the remaining variable. This contradicts the preceding polynomial. One can choose a cutting equation over Q: kernels of evaluations on rational points are rational vector spaces, as is the subspace of equations vanishing identically on the rationally defined fiber. No bound on heights of the cutting equation is required. This argument is purely on the open locus; boundary subvarieties need not be of general type.
+
+### Finite-grid induction
+
+Prove the theorem by induction on k, then within a fixed k descend dimension inside X (starting with its degree bounded in h,k). More precisely the estimate for subvarieties of degree ≤D at the same k may have a constant depending on D; each dimension drop only changes that degree by a bounded amount. Bounded-degree varieties in fixed ambient dimension are parametrized by bounded algebraic families, for instance by Chow forms. Use geometrically integral Q-defined pieces; rational points on a non-Q geometric component also lie on a distinct conjugate, hence occur in a lower-dimensional intersection of degree bounded by Bézout. Such intersections can be gathered into a rationally defined union of bounded degree. This reduction terminates, and all degree-zero-dimensional strata have bounded cardinality.
+
+If some nonempty J satisfies r(J)≤|J|/(h−2), its coordinate image closure has bounded degree by linear projection, and meets ∏_{i∈J}A_i in O_D(M^{r(J)}) points. The grid bound follows by slicing a nonconstant coordinate on each component, then iterating with the degree sum bounded by Bézout. Fix one such rational J-value occurring on the locus. All its factors are nonzero. After dividing C by their product, the remaining k−|J| coordinates satisfy exactly the original Kummer condition for this new C, whose height is unrestricted. By the outer induction (with the empty tuple count defined to be one) their number is
+\[
+ O_{h,k}\big(M^{\lfloor(k-|J|)/(h-2)\rfloor}\big).
+\]
+Since r(J)≤⌊|J|/(h−2)⌋, the bound follows. We need only count projected z-vectors; even counting the extra rational w costs at most h. A stratum with no such J obeys the rich-projection hypothesis, so apply the uniform cut, intersect, and continue the inner dimension induction. The finitely many bounded construction stages give a uniform constant for the original family.
+
+### True-word consequence
+
+On k blocks of h slopes each with its own fixed ordered affine shape normalized at its first two entries, z_b=r_{b1}/(r_{b2}−r_{b1}). Every such coordinate lies in an alphabet of size ≤N² determined by the row names. Apply the theorem with M=N² to the **one** common numerical terminal product and then expose one scale using one row name for each of the first k−1 blocks; the final scale has at most h choices. The true ordered slope-word count, with neither coefficients nor numerical heights bounded, is
+\[
+                      O_{h,k}\bigl(N^{k-1+2\lfloor k/(h-2)\rfloor}\bigr).
+\]
+In particular at a true terminal positive core with original mass ≥N^{-2σj-o(1)}, j=kh, on all distinct rows, any precharged menu of H independent block-shape specifications covers at most O_{h,k}(H) N^{-(1-2σ)j+k-5+2⌊k/(h−2)⌋+o(1)} of the conditional core. This extends the no-grid restriction threshold k<h−2. There remains no proof that an arbitrary physical layout has a cheaply specified global menu of local shapes.

@@ -1,0 +1,14 @@
+# Slopes XXVII: sharpness of the positive Kummer grid exponent for four marked slopes per block
+
+This is an unconditional arithmetic obstruction for positive words. It is not a counterexample to the Slopes energy statement.
+
+Let E be the elliptic curve y²=x³−36x, and take P=(12,36). Its double has abscissa 25/4, by the tangent formula. In particular P is not torsion, by Nagell–Lutz for this integral short Weierstrass equation. Among its multiples there are infinitely many distinct rational points with x>7: the compact group E(R) has a subsequence of distinct multiples converging to the identity (take differences of a convergent subsequence), near which the real x-coordinate tends to positive infinity. Discard y=0. Set z=1/(x−7)>0 and u=|y|z²>0. Direct substitution yields
+\[
+ u^2=z(1+7z)(1+z)(1+13z)=91 f(z),
+ \qquad f(T)=T(T+1)(T+1/7)(T+1/13).
+\]
+Thus infinitely many distinct positive rationals z satisfy f(z)^2=(1/91²)u⁴. Fixing M of them and allowing two coordinate alphabets consisting of these z gives at least M solutions on the positive-product locus (z,z). For k=2q blocks, choose q independent copies of such a diagonal pair. Their product belongs to 91^{-2q}(Q×)^4 and there are at least M^q normalized parameter vectors. For odd k, append a fixed nonroot positive coordinate and multiply C by its f-value. The exponent ⌊k/(4−2)⌋ in the all-k theorem therefore cannot be decreased in general, even for one and the same monic squarefree split polynomial throughout.
+
+To see that these parameters really are compatible with positive physical slope labels sharing an exact product (not merely raw fourth-power classes), use normalized affine shape (0,1,1/7,1/13) in each of two successive blocks. The slopes are z+λ_i and (z+λ_i)/u respectively. Their common numerical eightfold product is identically 1/91². The same holds for q replicated pairs after taking products. In each pair, the one-block role values are distinct; a cross-block collision is a rational-point solution of u=(z+λ_i)/(z+λ_l), hence occurs only at finitely many z by squaring and comparing degrees with 91f. Across different values and replicated pairs, disjoint alphabets can also be chosen recursively: every individual slot function is nonconstant on E (within the second block square it and compare degrees), hence assumed at only finitely many points for a fixed rational target. Fixing at most 8qM values per slot group still excludes only finitely many points at each choice. Use separate disjoint M-element parameter alphabets per pair, which the grid theorem allows. The total row alphabet then has size O_k(M).
+
+No conclusion about near-base collision probability follows: producing the positive slope products does not provide the required physical abscissa and ordinate filling multiplicities.
