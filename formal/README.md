@@ -10,6 +10,7 @@ The complete paper route is indexed in [proof dependencies](../docs/PROOF_DEPEND
 | Module | What is checked | Explicit boundary |
 |---|---|---|
 | [SlopesSpectralSelection.lean](SlopesSpectralSelection.lean) | Finite heavy/rare valuation-filter tree, rare-depth bound, weighted energy unrolling and extraction of a large leaf. Compiled and independently rerun under Lean 4.19.0; exit 0. | The one-step analytic norm inequality is a local premise; no Fourier layer construction or full Slopes proof is assumed. |
+| [SlopesRecordSelection.lean](SlopesRecordSelection.lean) | Finite orientation and common-high-cell selection, including actual triangular iteration and distinct cell addresses. Independently rerun under Lean 4.19.0; exit 0. | The near-ball and separating-record bounds are explicit local premises, not a proof of the arithmetic table. |
 | [SlopesTriangularMass.lean (Astra, pinned)](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) | Finite decoding and collision cap; the source audit records exit 0. | The residue readings and their fiber bounds must still be constructed. |
 
 To check the new local finite module from a matching Lean/Mathlib workspace, run:
@@ -17,9 +18,10 @@ To check the new local finite module from a matching Lean/Mathlib workspace, run
 ~~~bash
 cd formal
 lake env lean SlopesSpectralSelection.lean
+lake env lean SlopesRecordSelection.lean
 ~~~
 
-The three reported theorems rare_depth, energy_from_leaves, and exists_large_leaf use only propext, Classical.choice, and Quot.sound. A root rerun against the same source confirmed exit code 0.
+The three reported theorems rare_depth, energy_from_leaves, and exists_large_leaf use only propext, Classical.choice, and Quot.sound. A root rerun against the same source confirmed exit code 0. The independent rerun of SlopesRecordSelection likewise reported only these three standard axioms for exists_split and select.
 
 The following sections document the separate external certificate and historical local modules. They are retained for reproducibility, not presented as the new AC-route proof.
 
