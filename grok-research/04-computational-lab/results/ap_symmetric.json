@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "M": 3,
+      "m": 2,
+      "grid_Q": 30,
+      "weights": [
+        28,
+        19,
+        28
+      ],
+      "energy": "1442909/6328125",
+      "duality_lower": "480691/2109375",
+      "certified_optimal": false,
+      "uniform_energy": "19/81",
+      "beats_uniform": true,
+      "gap_ratio": 0.00057938511714876,
+      "improvement_over_uniform": 0.02793498947368421
+    },
+    {
+      "M": 3,
+      "m": 3,
+      "grid_Q": 20,
+      "weights": [
+        19,
+        10,
+        19
+      ],
+      "energy": "185258885/1019215872",
+      "duality_lower": "184617335/1019215872",
+      "certified_optimal": false,
+      "uniform_energy": "47/243",
+      "beats_uniform": true,
+      "gap_ratio": 0.0034629918019856375,
+      "improvement_over_uniform": 0.06023063558213254
+    },
+    {
+      "M": 3,
+      "m": 4,
+      "grid_Q": 12,
+      "weights": [
+        7,
+        3,
+        7
+      ],
+      "energy": "1080175987/6975757441",
+      "duality_lower": "1078648307/6975757441",
+      "certified_optimal": false,
+      "uniform_energy": "41/243",
+      "beats_uniform": true,
+      "gap_ratio": 0.0014142880589697834,
+      "improvement_over_uniform": 0.082247525260743
+    },
+    {
+      "M": 4,
+      "m": 2,
+      "grid_Q": 16,
+      "weights": [
+        13,
+        8,
+        8,
+        13
+      ],
+      "energy": "36341/222264",
+      "duality_lower": "4013/24696",
+      "certified_optimal": false,
+      "uniform_energy": "11/64",
+      "beats_uniform": true,
+      "gap_ratio": 0.006163836988525357,
+      "improvement_over_uniform": 0.048705388841443265
+    },
+    {
+      "M": 4,
+      "m": 3,
+      "grid_Q": 8,
+      "weights": [
+        7,
+        3,
+        3,
+        7
+      ],
+      "energy": "409249/3200000",
+      "duality_lower": "76373/640000",
+      "certified_optimal": false,
+      "uniform_energy": "145/1024",
+      "beats_uniform": true,
+      "gap_ratio": 0.06691280858352738,
+      "improvement_over_uniform": 0.09682979310344828
+    },
+    {
+      "M": 5,
+      "m": 2,
+      "grid_Q": 8,
+      "weights": [
+        7,
+        4,
+        4,
+        4,
+        7
+      ],
+      "energy": "29123/228488",
+      "duality_lower": "28539/228488",
+      "certified_optimal": false,
+      "uniform_energy": "17/125",
+      "beats_uniform": true,
+      "gap_ratio": 0.020052879167668167,
+      "improvement_over_uniform": 0.06279670756296636
+    },
+    {
+      "M": 5,
+      "m": 3,
+      "grid_Q": 5,
+      "weights": [
+        5,
+        2,
+        2,
+        2,
+        5
+      ],
+      "energy": "413531/4194304",
+      "duality_lower": "402905/4194304",
+      "certified_optimal": false,
+      "uniform_energy": "1751/15625",
+      "beats_uniform": true,
+      "gap_ratio": 0.025695776132865493,
+      "improvement_over_uniform": 0.12020387069488647
+    },
+    {
+      "M": 6,
+      "m": 2,
+      "grid_Q": 6,
+      "weights": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "energy": "107/1024",
+      "duality_lower": "95/1024",
+      "certified_optimal": false,
+      "uniform_energy": "73/648",
+      "beats_uniform": true,
+      "gap_ratio": 0.11214953271028037,
+      "improvement_over_uniform": 0.0724529109589041
+    }
+  ]
+}
