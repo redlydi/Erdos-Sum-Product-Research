@@ -1,0 +1,57 @@
+name: Publish the approved v1.0.1 manuscript release
+on:
+  push:
+    branches: [release/publish-zenodo-v1.0.1]
+    paths: [.github/workflows/publish-zenodo-v1.0.1.yml]
+permissions:
+  contents: write
+  actions: read
+concurrency: publish-zenodo-v1.0.1
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify the approved draft, then publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: 40df5fb8339221c610c5933f4611af7584a117ae
+          PDF_HASH: e72f4e52b3a500a08abe72d64984198df56c84fe0f0ab717832f947be2b08ce6
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          tag=v1.0.1
+          [ "$repo" = redlydi/Erdos-Sum-Product-Research ]
+          for spec in "50357597445:Release tree hygiene" "50357597488:Manuscript"; do
+            id="${spec%%:*}"
+            name="${spec#*:}"
+            while :; do
+              run="$(gh api "repos/$repo/actions/runs/$id")"
+              jq -e --arg sha "$TARGET" --arg name "$name" '.head_sha == $sha and .head_branch == "main" and .name == $name' <<<"$run" >/dev/null
+              if jq -e '.status == "completed"' <<<"$run" >/dev/null; then
+                jq -e '.conclusion == "success"' <<<"$run" >/dev/null
+                echo "$name: successful run $id"
+                break
+              fi
+              sleep 15
+            done
+          done
+          for id in 50344346362 50356538180; do
+            gh api "repos/$repo/actions/runs/$id" --jq .conclusion | grep -Fx success
+          done
+          gh api "repos/$repo/compare/1148ab07104e6960c2d54eb55b975543b3a05809...$TARGET" |
+            jq -e '.status == "ahead" and (.files|length)<300 and ([.files[].filename]|all(test("(^|/)(lean-toolchain|lakefile[^/]*|lake-manifest\\.json)$|\\.lean$")|not))' >/dev/null
+          [ -z "$(git ls-remote --refs "https://github.com/$repo.git" "refs/tags/$tag")" ]
+          draft="$(gh api "repos/$repo/releases/488252271")"
+          jq -e --arg sha "$TARGET" --arg tag "$tag" --arg pdf "sha256:$PDF_HASH" '
+            .draft and (.prerelease|not) and .tag_name == $tag and .target_commitish == $sha and
+            (.assets|length)==11 and
+            any(.assets[]; .name == "Erdos-Szemeredi-v1.0.1.pdf" and .digest == $pdf) and
+            any(.assets[]; .name == "SHA256SUMS")' <<<"$draft" >/dev/null
+          [ "$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)" = "$TARGET" ]
+          gh api --method PATCH "repos/$repo/releases/488252271" -F draft=false -f make_latest=true --jq .html_url
+          gh api "repos/$repo/releases/tags/$tag" |
+            jq -e --arg sha "$TARGET" '.id == 488252271 and (.draft|not) and (.prerelease|not) and .target_commitish == $sha' >/dev/null
+          [ "$(git ls-remote --refs "https://github.com/$repo.git" "refs/tags/$tag" | cut -f1)" = "$TARGET" ]
+          echo "PUBLIC_RELEASE_VERIFIED $tag $TARGET"
