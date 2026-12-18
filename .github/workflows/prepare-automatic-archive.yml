@@ -1,0 +1,50 @@
+name: Verify the manuscript-only Zenodo archive preview
+
+on:
+  push:
+    branches: [release/prepare-zenodo-v1.0.1]
+    paths: ['.github/workflows/prepare-automatic-archive.yml', '.github/release/prepare-automatic-archive.sh']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos-szemeredi-zenodo-v1.0.1-preview
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'redlydi/Erdos-Sum-Product-Research' && github.ref == 'refs/heads/release/prepare-zenodo-v1.0.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Check out preview tooling
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check out archival allowlist and proof baseline
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e1df9e096b13d41ac884b9b9ea4572777725c8af
+          fetch-depth: 0
+          path: prepared-tree
+          persist-credentials: false
+      - name: Install PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Check and update the unpublished release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/release/prepare-automatic-archive.sh "$PWD/prepared-tree" "${RUNNER_TEMP}/zenodo-preview"
+      - name: Preserve the exact automatic archive preview for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zenodo-v1.0.1-manuscript-archive-preview
+          path: |
+            ${{ runner.temp }}/zenodo-preview/Zenodo-Archive-Preview.zip
+            ${{ runner.temp }}/zenodo-preview/Zenodo-Metadata.json
+            ${{ runner.temp }}/zenodo-preview/COMMIT
+          if-no-files-found: error
