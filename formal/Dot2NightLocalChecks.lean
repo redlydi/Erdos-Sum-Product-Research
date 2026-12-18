@@ -83,6 +83,48 @@ theorem strong_branch_strict_at_log_upper_bound :
       (85 : ℚ)/2 * (1 - (19 : ℚ)/125000 * (1761/2 + 640 * (119/16))) := by
   norm_num
 
+
+/-- Two centered minimum-gap lists sharing their smallest gap cannot have
+Eisenstein norm difference nine, as required for effective unimodular cusps. -/
+theorem shared_gap_forbidden {d a b : ℤ} (hd : 1 ≤ d) (ha : d ≤ a)
+    (hb : d ≤ b) (hdiv : 3 ∣ a - b) :
+    (a - b) * (a + b - d) ≠ 9 ∧ (a - b) * (a + b - d) ≠ -9 := by
+  obtain ⟨k, hk⟩ := hdiv
+  rcases lt_trichotomy k 0 with hn | hz | hp
+  · have hb3 : a + 3 ≤ b := by omega
+    have d1 : 3 ≤ b-a := by omega
+    have d2 : 4 ≤ a+b-d := by omega
+    have hprod : 12 ≤ (b-a)*(a+b-d) := by
+      nlinarith [mul_nonneg (show 0 ≤ b-a-3 by omega)
+        (show 0 ≤ a+b-d-4 by omega)]
+    constructor <;> intro H <;> nlinarith
+  · have hab : a=b := by omega
+    simp [hab]
+  · have ha3 : b + 3 ≤ a := by omega
+    have d1 : 3 ≤ a-b := by omega
+    have d2 : 4 ≤ a+b-d := by omega
+    have hprod : 12 ≤ (a-b)*(a+b-d) := by
+      nlinarith [mul_nonneg (show 0 ≤ a-b-3 by omega)
+        (show 0 ≤ a+b-d-4 by omega)]
+    constructor <;> intro H <;> linarith
+
+/-- If one minimum-gap list repeats its smallest gap, a strictly higher
+second centered list differs in its Eisenstein norm by more than nine. -/
+theorem double_gap_forbidden {d a b : ℤ} (hd : 1 ≤ d) (ha : d < a)
+    (hb : d < b) (hdiv : 3 ∣ d) (hcenter : 3 ∣ a + b) :
+    9 < a^2 - a*b + b^2 - d^2 := by
+  have hd3 : 3 ≤ d := by omega
+  have hs : 3 ≤ (a-d)+(b-d) := by omega
+  have hlin : 9 ≤ d*((a-d)+(b-d)) := by
+    nlinarith [mul_nonneg (show 0 ≤ d-3 by omega)
+      (show 0 ≤ (a-d)+(b-d)-3 by omega)]
+  have hpos : 1 ≤ (a-d)*(b-d) := by
+    nlinarith [mul_nonneg (show 0 ≤ a-d-1 by omega)
+      (show 0 ≤ b-d-1 by omega)]
+  nlinarith [sq_nonneg (a-b)]
+
+#print axioms shared_gap_forbidden
+#print axioms double_gap_forbidden
 #print axioms strong_branch_log_base_check
 #print axioms strong_branch_strict_at_log_upper_bound
 #print axioms shifted_products_pin_pair
