@@ -1,0 +1,534 @@
+# Shifts: dictionary holonomy, gauge defects, and rational decoder fibers
+
+**Scope.** Dot‑2 only, six GPT-6.2 Astra Ultra in one sustained pass.
+Start commits: Dot‑2 168e9d0, Dot‑1 8ea9432, Astra 1797456.
+Other branches read only. No Codex, paid API, new autolaunch,
+merge, or unrestricted proof. We use the [original Shifts](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/605e7a0d0697427c77049e6c28ab3d9982fe3093/proofs/affine-collision-test.md)
+and [weighted exact decoder result](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/168e9d099a0208a06926cdab69f7058338f4505e/proofs/dot2-shifts-rank-center-and-recovery.md).
+A physical address is \((h,x,y)\), \(y-x=h\ne0\), positive
+endpoint-disjoint across the configuration. It is labeled by
+\((h,u,v)=(h,x/c_i,y/c_j)\) with prescribed actual centers. There
+are \(N\) rows and \(bN^2\) records per row with \(b\le N^B\).
+Use \(U\) the true uniform physical law, \(n=bN^3\),
+\(\rho=1/300000\). The task is \(E_m(U)<N^{-2\rho m}\) at
+arbitrarily large fixed \(m\), then sufficiently large \(N\).
+We never substitute a selected witness law for the full law.
+
+## 1. Short holonomy: every decoder obeys an extra scale equation
+
+Assume one uniform failure \(E=E_m(U)\ge N^{-2\rho m}\).
+Use the previous core carrying \(1-o(1)\) of the real collision mass.
+It has at least \(c_m n E^{1/(2m)}\ge c_m bN^{3-\rho}\)
+physical records, by the one-slot marked estimate. Thus some actual
+row has at least \(c_m bN^{2-\rho}\) edges in the core.
+For **each** exact short dictionary \(D\) for the core, choose one
+signed exponent word \(w_e\) recovering each edge of this row.
+The signed total is one and its \(\ell^1\)-length is at most \(2m-1\).
+Let \(X_i,Y_i\) be independent formal variables for the normalized
+start/finish legs of dictionary seed \(i\).
+Divide actual centers by this row's \(h\) and use the forward
+affine edge map
+\[
+             z\longmapsto (X/Y)^{w_e}z+Y^{-w_e}.
+\]
+It carries the actual \(c_i/h\) to \(c_j/h\) after specialization.
+The reverse uses its inverse. Use a bipartite graph of starting and
+ending center names; at either vertex the color \(w_e\) is proper:
+the same word gives the same normalized endpoint, then the same raw
+endpoint and physical record. Parallel edges cause no issue.
+
+We use the following elementary walk observation. In a properly
+colored multigraph with \(v\) vertices and minimum degree \(d\),
+there are at least \((d-k)^k\) rainbow walks of length \(k\)
+from a chosen root (rainbow here means no repeated edge color).
+An endpoint reached by a given unordered color set accounts for
+at most \(k!\) of the walks, as each ordered color sequence from
+the root determines at most one walk. If \((d-k)^k>v k!\), two
+walks with different color sets meet at an endpoint. Following
+one and reversing the other gives a rooted closed walk of length
+at most \(2k\) with at least one color occurring exactly once.
+Remove all its colors (losing at most \(2k\) edges per vertex)
+and repeat from the same root. In our graph prune to minimum
+degree \(\gg_m N^{2-\rho}\), at most \(2b\le2N^B\) vertices;
+a fixed \(k>B+2\) suffices for two such walks. Their color sets
+are disjoint.
+
+Freeze **all actual dictionary directions** \(d_i=X_i/Y_i\) and
+let \(Y_i=Z_i\) vary formally. A rooted closed walk \(C\) has gain
+\(A_C>0\) constant and translation
+\[
+        B_C(Z)=\sum_{\text{walk steps }e}\pm a_e(d) Z^{-w_e},
+        \qquad a_e(d)>0 .
+\]
+A singleton color yields a surviving Laurent monomial, so \(B_C\)
+is nonzero as an expression in the free scales, for any actual
+directions. The two walks \(C,D'\) have disjoint monomial supports.
+If one gain is 1, use its \(B\) as the equation. Otherwise use
+\[
+             (1-A_{D'})B_C-(1-A_C)B_{D'}=0.
+\tag{1}
+\]
+It vanishes at the actual scales because the two maps fix the same
+true root center divided by \(h\). It is nonzero formally by
+disjoint supports. Before freezing directions (and clearing
+denominators), (1) is a bounded-complexity Laurent-polynomial
+relation in both legs of \(O_B(m)\) seeds. The relation mentions
+neither gauge values nor shifts, and remains nontrivial as a
+polynomial in the scales after substituting the **exact** direction
+vector. Thus it cannot be dismissed by direction equalities alone.
+Every exact dictionary has such a relation, and the original
+row-disjoint dictionary packing gives them on disjoint seed row sets.
+
+This is not a claim of independent equations after one substitutes
+all the raw shifts and repeated center variables. A nonzero
+relation in independent leg variables could become tautological on
+particular affine lines. Nor does one equation in each dictionary
+give a weighted contradiction.
+
+### Real additive certificates survive all multiplicative word substitutions
+
+There is a stronger, independent way to certify that an equation is not
+a disguised multiplicative identity. Let \(\Gamma\subset\mathbb Q_{>0}\)
+be the multiplicative group generated by the actual two legs of a
+row's core labels (or by the full core). In the group algebra
+\(\mathbb Q[\Gamma]\) use \([g]\) for the *formal* monomial of the actual
+rational \(g\); \([g][g']=[gg']\). Distinct group elements are still
+independent as additive basis elements. The numerical evaluation
+\([g]\mapsto g\in\mathbb Q\) can, and does, have an additive kernel.
+In the fraction field \(K=\operatorname{Frac}\mathbb Q[\Gamma]\), try
+to assign a potential \(F_i\) to each start/end copy of a center with
+\[
+                        [v_e]F_j-[u_e]F_i=1
+\tag{6}
+\]
+on every edge of a fixed row. The true scaled centers solve the
+numeric system but need not solve this formal system.
+
+**Formal realizability is sparse:** any formally solvable such
+graph has \(O(b\log(2b))\) edges. Use a total monomial order on
+the free abelian group \(\Gamma\), e.g. lexicographic on a lattice
+basis, and take leading degrees of nonzero rational functions as
+numerator degree minus denominator degree. If one potential is zero,
+or the two terms in (6) have different leading degrees, one nonzero
+term of highest degree must have degree zero. Charge that edge to
+its corresponding vertex: its departure/arrival normalized value
+is fixed by the potential's degree and physical endpoint uniqueness
+allows at most one such incident edge. This accounts for \(O(b)\).
+On the remaining edges let \(d_i\in\Gamma\) be the leading group
+element at vertex \(i\) (ignore leading coefficient), so
+\(u_e d_i=v_e d_j\). After dividing \(F_i\) by \([d_i]\), the
+increment on that edge is exactly the additive unit coordinate
+\([1/(u_e d_i)]\). In each graph component the rearranged potentials
+lie on a translate of a finite-dimensional integer grid in independent
+monomial coordinates. Along a given coordinate each vertex has
+at most one incident edge of that coordinate: at either endpoint the
+relevant normalized value is fixed. Multiple vertices can map to the
+same grid site. If \(a_x\) vertices map to site \(x\), a grid bond
+has multiplicity at most \(\min(a_x,a_y)\). Layer over
+\(S_t=\{x:a_x\ge t\}\). For a finite grid set \(S\) of size \(s\),
+the elementary bound on its unit bonds is \(s\log_2 s/2\):
+split along a nonconstant coordinate at an integer threshold,
+use induction on the two parts, and bound crossing bonds by the
+smaller part. The difference between the two induction bounds and
+the asserted bound is \(sH_2(s_1/s)/2\ge\min(s_1,s_2)\).
+Summing over \(t\) costs \(O(b\log(2b))\), since there are at most
+\(2b\) named vertices in all. No rainbow-cycle theorem is needed.
+
+**Bounded local witness for almost every collision-weighted address.**
+Fix \(0<\eta<2-\rho\) and \(B\). Any per-row subset with
+\(\gg bN^\eta\) edges has a subsystem of \(O_{B,\eta}(1)\) records
+inconsistent over \(K\). Indeed peel to minimum degree
+\(\gg N^\eta\). Within bounded distance of a root there is a ball
+with \(|B_{j+1}|\le N^{\eta/2}|B_j|\); otherwise the sizes would
+exceed \(2b\le2N^B\). The induced ball \(B_{j+1}\) has average
+degree \(\gg N^{\eta/2}\), exceeding the formal-solvability cap.
+To detect inconsistency, propagate affine expressions for all
+potentials in the ball from the root, along a breadth-first tree.
+Each residual edge gives a linear equation for the one formal root
+potential. Either one equation has zero slope and nonzero offset,
+or two have different solutions. Take their root paths and residual
+edges; their union is bounded and already inconsistent.
+
+In each case clearing and eliminating the root gives a **nonzero
+Laurent polynomial in the group algebra of actual labels**, vanishing
+on numerical evaluation (true centers satisfy the numeric system).
+Take an inclusion-minimal bounded inconsistent subsystem. Apply the
+same extremal inference to the subset of edges that belong to no
+such subsystem in the full row. It has at most \(O_{B,\eta}(bN^\eta)\)
+edges. Thus in the previous heavy core, all but
+\(O_m(N^{-2+\rho+\eta})+o(1)\) conditional single-slot mass is on
+addresses belonging to such real local certificates, by the marked
+Fourier estimate. Numerical monomials that agree have already been
+combined in \(\mathbb Q[\Gamma]\); the certificate is not a
+multiplicative identity in that group. When each of its records is
+replaced by one decoder's exact signed monomial word, it stays
+nonzero **modulo every actual multiplicative relation** of those
+decoder values, since the map to \(\mathbb Q[\Gamma]\) is exactly the
+monomial map on the recovered records. Different disjoint decoders
+therefore give short, genuinely additive relations, not merely
+formal identities caused by the dictionary. No contradiction to
+rationality follows just from such additive relations.
+
+### Why the physical lift cannot be encoded just by collision statistics
+
+In any genuine complete row, even without high energy, choose an
+integer \(\theta\) so \(s=u^\theta v^{1-\theta}\) separates all
+distinct positive label pairs in that row. This is possible since
+each undesirable equality between distinct pairs forbids at most
+one integer. Put \(d=u/v\) and deform
+\[
+        (u,v)\mapsto (d^{1-\theta}s^\tau,d^{-\theta}s^\tau),
+               \qquad \tau=1,2,\ldots .
+\]
+This is an injective homomorphism on positive pairs, preserving and
+reflecting **every** equality of products and leaving \(h\) and
+directions untouched. Yet, outside a finite set of positive integers
+\(\tau\), that entire row with its original \(bN^2\) record count
+cannot be physically realized with at most \(b\) centers, **under
+any reassignment**.
+
+Indeed any such realization again gives two short, color-disjoint
+walks as above, now colors are numerical input pairs (equivalently,
+their original pairs). For any candidate lists of ordered physical
+edges and directions, the gains depend only on \(d\); the translations
+are signed linear combinations of \(s_e^{-\tau}\) with nonzero
+fixed coefficients before collecting repeated colors. Singleton
+colors and disjoint supports ensure that the required fixed-root
+identity is a nonzero exponential polynomial. A nonzero sum of
+\(L\) exponentials with distinct positive bases has at most \(L-1\)
+real zeros: divide by one exponential, differentiate, induct and
+apply Rolle's theorem. The count of candidate walk lists is finite,
+at most \(O_B((bN^2)^{4k})\). Thus almost every integral \(\tau\)
+destroys the lift while preserving exact joint collision statistics
+for all laws and fixed moments. It does not show anything about
+failure of AC for the original or for any other physical realization.
+
+**A rank statement in target scale coordinates (not seed Jacobians).**
+With the actual gains \(u/v\) of each color fixed, the possible
+vectors of reciprocal scales \(1/v\) lie in a linear subspace
+defined by the existence of gauge potentials. Any independent
+set of its color coordinates carries \(O(b\log(2b))\) physical
+edges: if it were denser, the elementary two-walk argument
+with \(k\asymp\log(2b)\) would give a nonzero linear equation
+among those free coordinates. This works for every subset
+of colors, even with repeated numerical labels. For fixed
+\(b\le N^B\), repeating the bounded-length walk argument on a
+dense row while deleting every used color yields
+\(\gg_{B,m}N^{2-\rho}\) scale equations on mutually disjoint
+color sets (each color costs at most \(b\) edges and a bounded
+certificate deletes \(O_{B,m}(1)\) colors).
+They have independent gradients in **target-scale** coordinates.
+After substitution of one chosen dictionary word per color, distinct
+colors give distinct words, so they still have disjoint Laurent
+monomial supports as expressions in the dictionary scales.
+Independent gradients in the **seed** variables do not follow.
+
+A bounded menu of powers also illustrates the distinction between
+collision-only and physical-lift arguments if gauge names are kept.
+A row subset realizable at many distinct powers of its two legs
+with its original assigned names would have each one of the
+bounded non-toric certificates above satisfied at all those powers.
+Such a certificate, after grouping actual rational elements, is a
+nonzero exponential polynomial with a bounded number \(C\) of terms.
+Any \(C\) distinct powers can therefore share at most
+\(O_{B,\eta}(bN^\eta)\) realizable addresses in a row.
+For a fixed menu of \(T\) powers choose, at each power, any new
+center values to maximize its weighted retained mass
+(allow independent choices per row). Since all \(C\)-fold
+intersections have negligible collision-slot mass, the average
+retained mass is at most \((C-1)/T+o(1)\).
+This variant permits discarding different addresses at each power;
+it holds with the old gauge names, unlike the arbitrary
+reassignment statement above for an entire row.
+
+## 2. Numerical gauge defect and exact reduction at zero defect
+
+Augment each genuine label by the two actual numerical centers:
+\[
+      (h,u,v)\mapsto (h,u,v,c_i,c_j).
+\]
+Write \(E_0\) for the augmented energy and \(E\) for the normalized
+energy. For a normalized collision define its **numerical gauge
+defect** \(d=(\prod c_{\rm start}^+/\prod c_{\rm start}^-,
+\prod c_{\rm end}^+/\prod c_{\rm end}^-)\).
+Equality of raw products holds exactly when this defect is
+neutral. Thus \(E_0\le E_m(U_{\rm raw})\), where \(U_{\rm raw}\)
+has labels \((h,x,y)\). Choose \(N^2\) real records uniformly from
+every \(bN^2\)-record row, and give these records the single gauge
+1. The average of their sampled physical laws is \(U_{\rm raw}\).
+Fourier-norm convexity (Jensen) proves
+\[
+       E_0\le \max_{\text{actual one-center restrictions}}
+                       E_m(U_{\rm single})
+\tag{2}
+\]
+at **the same \(N\) and moment**, with no numerical powers or
+logarithmic loss. The same proof works with arbitrary prototype
+assignment \(d(z)\) from at most \(b'\le b\) positive values on
+each actual endpoint: augment by the numerical corrections
+\(c(z)/d(z)\); at neutral defect the locally re-gauged labels
+collide. Averaging over \(b'N^2\)-record restrictions in each
+row bounds the zero-defect mass by the best genuine re-gauged
+\(b'\)-center restriction. This includes undoing tags if their
+normalized collisions force fresh tag products to match, but
+does not assert that a useful prototype assignment exists.
+
+Write \(\pi(z,g)\) for the joint law of the true normalized
+\(m\)-terminal \(z\) and the two numerical center products \(g\).
+For a fixed \(d\) the defect-\(d\) mass among collisions is
+\(\sum_{z,g}\pi(z,g)\pi(z,g/d)\le\sum_{z,g}\pi(z,g)^2=E_0\).
+A stronger, physically adaptive statement holds. If a predictor
+is given \(t\) specified physical draws of a true \(2m\)-collision,
+and guesses its defect as an arbitrary function of those draws,
+then for \(t\mid m\), \(1\le t\le m\),
+\[
+  \Pr[\text{guess correct}\mid\text{collision}]
+                 \le (E_0/E)^{1-t/(2m)} .
+\tag{3}
+\]
+For a list of at most \(J\) guesses, multiply by \(J\).
+To prove (3), combine the \(t\) signed marked labels into their
+summed physical label and augmented defect, then subtract the
+predicted value from the latter. The resulting law \(V\) projects
+to the unchanged signed law of \(t\) normalized labels, with
+Fourier magnitude \(|\widehat U|^t\) in projection.
+The exponent \(2m/t\) is an even integer, so
+\(\|\widehat V\|_{2m/t}\le E^{t/(2m)}\) by nonnegative collision
+counting after dropping the extra coordinates. Multiply by
+the remaining \(2m-t\) augmented Fourier factors and use Hölder.
+Divide by \(E\).
+In particular even the entire first word, including its gauge
+assignments, is not enough to predict the second word's numerical
+center products at appreciable probability if \(E_0/E\) is small.
+Equivalently, conditional on the common normalized terminal the
+two shores have independent identical distributions of center
+products. Its collision probability averaged over the squared
+terminal weights is exactly \(E_0/E\).
+
+These are **conditional reductions** to smaller gauges. For example
+if an original failure occurs at fixed \(m_0\), log convexity
+and \(E_1(U)\le N^{-3}\) give polynomial slack above the
+original threshold at \(2m_0\). If the one-center restrictions
+at that test moment all pass, then \(E_0/E\) is polynomially small.
+A universal equal-decoder or “same gauge products” argument must
+therefore target actual weighted representations and cannot
+just count all height/prime repairs. There is no proof here that
+the one-center restrictions always pass.
+
+
+**Same starting moment, per-target menus.** Let \(f(z,g)\) be the
+probability law of an independent signed decoder word of length
+\(2m-1\) (with \(m\) positive and \(m-1\) negative factors), retaining
+both normalized terminal \(z\) and its numerical gauge product ratio
+\(g\). Then \(\sum_{z,g}f(z,g)^2=E_{2m-1}(\widetilde U)\), where
+\(\widetilde U\) denotes the augmented law: take the difference of
+two independent decoder words. For each actual target address \(a\),
+allow up to \(J\) guesses for \(g\), chosen by any procedure including
+after inspecting the decoders and the address; let \(p_a\) be the
+decoder mass at its label \(\ell(a)\) captured by these guesses.
+If the guesses cover a fraction \(\beta\) of the collision mass
+at order \(m\), then \(\mathbb E_a p_a\ge\beta E_m(U)\);
+equality holds for unrestricted iid words. Since
+\(U(\ell(a)=z)\le b/n=N^{-3}\) for each true label value (fix \(h,u\);
+the starting gauge pins \(x\)), Cauchy–Schwarz and Jensen give
+\[
+ E_{2m-1}(\widetilde U)
+ \ \ge N^3\mathbb E_a\sum_g f(\ell(a),g)^2
+ \ \ge N^3\,\beta^2E_m(U)^2/J.
+\tag{7}
+\]
+If one-center (or a proposed \(b'\)-prototype) restrictions all pass
+at \(2m-1\), (2) at that moment gives
+\[
+               \beta \le \sqrt J\,N^{-(3-2\rho)/2}.
+\]
+Thus even \(N^2\) guesses per physical target see only \(o(1)\) of the
+**weighted** decoder law at the original failed moment.
+This does not require the guessed event to survive interpolation
+to another experiment, nor condition decoders to be independent
+after selecting a bridge. The actual law and count in (7) are iid
+before selection, and repeats only increase its upper bound.
+
+**A quantitative class where the transfer reduces the problem.**
+If the set of possible numerical two-leg gauge defects at order
+\(\ell\) has size \(D_\ell\), then \(E_0\ge E_\ell(U)/D_\ell\)
+by the fixed-defect inequality. If
+\(\liminf_{\ell\to\infty}\limsup_{N\to\infty}
+(\log_N D_\ell)/\ell=0\), interpolation from a literal
+fixed-order failure gives polynomial slack sufficient to absorb
+these defect counts at arbitrarily large fixed \(\ell\) in
+that subsequence. Hence such an input has a heavy true one-gauge
+restriction at those moments. This applies, for example, to a
+uniform fixed-rank multiplicative progression of centers with
+polynomial exponent ranges, regardless of the generators' heights
+(the order-\(\ell\) defect count is \(N^{O(1)}\ell^{O(1)}\)).
+It is not a global bound on numerical defect growth.
+
+**Direct decoder-list consequence at the original failed moment.**
+Let \(f(z,g)\) be the actual distribution of a signed decoder word
+of length \(2m-1\), \(m\) positive and \(m-1\) negative. Here \(z\)
+is its normalized label value and \(g\) its numerical center
+product ratio, or those of the prototype corrections above.
+For each target physical address \(a\), prescribe at most \(D\)
+possible values of \(g\), and let \(p_a\) be the mass of its
+decoder words whose histogram product is on the menu. Repetitions
+or nonrainbow words may be counted on the right, which is an
+upper bound on the same event with the corresponding restrictions.
+If the menu covers a fraction \(\beta\) of actual collision mass,
+\(\mathbb E_a p_a=\beta E_m(U)\). Since every normalized label
+atom of \(U\) is at most \(b/n=N^{-3}\) and
+\(\sum_{z,g}f(z,g)^2=E_{2m-1}(\widetilde U)\) by Parseval
+(\(\widetilde U\) the augmented law), Cauchy–Schwarz gives
+\[
+      E_{2m-1}(\widetilde U)
+          \ge N^3\mathbb E_a\sum_g f(\ell(a),g)^2
+          \ge N^3\beta^2 E_m(U)^2/D .
+\tag{4}
+\]
+If one-center (or chosen prototype) restrictions pass at \(2m-1\),
+(2) at that moment implies
+\(\beta\le \sqrt D\,N^{-(3-2\rho)/2}\) under the original failure.
+So even choosing one candidate glue product from every exact
+dictionary does not necessarily see the actual weighted decoder
+law; the estimate does not need the menu's event to persist on
+interpolation to a higher moment. Interpolation is useful in (3),
+but (4) instead combines two **actual \(m\)-decoders**.
+ 
+## 3. Regular repairs lead to high-degree rational-square tests
+
+Let \(E\ge N^{-2\rho m}\) and use the exact decoder core with
+its minimum signed link degree \(\delta E n^{2m-1}\), up to a
+constant, where \(\delta=1/\log N\). Define the raw shape
+\(t=x/h\) on genuine nonzero shifts.
+On each row the shape identifies at most one record.
+For any fixed core anchor, the fraction of its actual collision
+links with two equal shapes is \(o(1)\), uniformly in the anchor.
+Indeed fix the anchor and two marked seed slots, the latter
+having unconditional probability at most \(1/(bN^2)\) of equal
+shape. The remaining Fourier factors cost at most
+\(E^{1-3/(2m)}\). Relative to anchor degree this is
+\(O_m(\delta^{-1} E^{-3/(2m)}/(bN^2))=o(1)\).
+A match with the anchor uses only two pins and is no larger.
+Therefore the same short-link codegree proof permits all exact
+dictionaries to use only links with pairwise distinct shapes.
+Alternatively each anchor admits \(\gg_m \delta N E^{1/m}\)
+individual repairs disjoint by rows **and** by shapes off the anchor:
+greedily prohibit previously used rows and shapes, of total physical
+mass \(O_m(L/N+L/(bN^2))\) after \(L\) repairs; the mark of a
+forbidden seed in an anchored link costs only
+\(O_m(\delta^{-1}E^{-1/m})\) times that mass. This last assertion is
+about individual anchored repairs, not shared dictionaries.
+
+For an anchor of shape \(T_0\) choose two positive-sign seed
+slots in a repair and freeze all metadata and all other coordinates.
+Write their actual shapes \(a,b\), all distinct from each other
+and \(T_0\). As one varies the anchor shape \(T\), the two
+unknown shapes \(z,w\) must satisfy
+\[
+ zw=pT,\qquad (1+z)(1+w)=q(1+T),\qquad
+ p=ab/T_0,\quad q=(1+a)(1+b)/(1+T_0).
+\]
+Here \(p,q\ne0\) are rational, with signs allowed. Gauge factors
+and other seeds are fixed and have canceled using the actual
+repair at \(T_0\). The discriminant for the two roots is
+\[
+ D(T)=((q-p)T+q-1)^2-4pT .
+\tag{5}
+\]
+Its value at \(T_0\) is the nonzero square \((a-b)^2\).
+The Jacobian with respect to the two shape variables is invertible
+at that point (its determinant is a nonzero signed copy of \(a-b\)).
+Hence **all finitely many disjoint decoders** admit a simultaneous
+local real deformation of the anchor and their respective two
+pivots, preserving those identities, gauges, and heights. Positivity
+and physical endpoint distinctness are open around the actual finite
+configuration. This is not a deformation preserving every other
+collision or exact dictionary equality, nor is it necessarily
+rational. Independent regular Jacobian constraints on separate
+repair variables do not by themselves contradict existence.
+
+Over the rationals, (5) gives a different conclusion. If \(q=p\)
+the polynomial is linear, not square. Otherwise its discriminant
+as a polynomial in \(T\) is
+\[
+ 16pq(p+1-q)
+ =16\,F_{T_0}(a)F_{T_0}(b)/(T_0^2(1+T_0)^2),\qquad
+ F_t(x)=x(x+1)(x-t).
+\]
+In particular a repeated root (hence geometric square)
+would imply \(a=T_0\) or \(b=T_0\), excluded.
+Each geometric odd branch divisor is thus a two-element set
+(use \(\infty\) for the other branch of a linear polynomial).
+At fixed \(T_0\) every \((p,q)\) pins its unordered pivot pair.
+At most four \((p,q)\)'s can give a fixed projective polynomial (5):
+when \(q-1\ne0\), its coefficients determine \((q-p)/(q-1)\)
+up to sign, and then \(p/(q-1)^2\) determines a quadratic equation
+for \(q-1\). If \(q=1\), the ratio \(p/(1-p)^2\) gives at most
+two choices, with \(p=1\) the separate linear case. Thus \(L\)
+shape-disjoint pivot pairs give \(\gg L\) different branch edges.
+The \(\mathbb F_2\)-rank of these edge divisors is
+\(\sum_i(v_i-1)\) over components of their branch graph.
+A simple graph of such rank \(r\) has at most \(\binom{r+1}{2}\)
+edges. Consequently \(r\gg\sqrt L\).
+
+Choose \(r\) geometrically independent squareclasses and take
+the smooth completed multiquadratic cover \(y_i^2=D_i(T)\) over
+\(\mathbb Q\). It has degree \(2^r\); at each of the \(V\)
+geometric branch places inertia is 2 (all units are squares in
+the completed algebraically closed characteristic-zero local field).
+Riemann–Hurwitz gives \(g=1+2^{r-2}(V-4)\).
+Its geometric gonality is at least \(2^{r-2}\):
+for any nonconstant \(f\) of degree \(d\), either \(f\) is
+invariant under all inertia involutions (which generate the deck
+group), hence \(d\ge 2^r\), or some inertia involution \(\sigma\)
+has \(f\ne f\circ\sigma\). The two functions agree at the
+\(2^{r-1}\) fixed points above that branch value; their coincidence
+divisor has degree \(2d\), so \(2d\ge2^{r-1}\).
+In particular with at least five branch places the rational possibilities
+for the common target shape in one fixed exposed system are finite
+by [Faltings' theorem](https://geodesic.mathdoc.fr/item/IM_1983__73_143051/).
+There is **no uniform bound as the exposed data change**, and an
+actual single target already supplies one rational point. Neither high
+genus nor real deformation closes the weighted count. This identifies
+a rational obstruction that a real-dimensional argument would miss.
+
+An optional strengthening: if \(q-p\ne0\) and
+the two \(F_{T_0}\)-values have distinct rational squareclasses,
+(5) is irreducible quadratic over \(\mathbb Q\). Its two conjugate
+roots cannot be shared by a different irreducible rational quadratic
+unless proportional. A collection of such distinct quadratic factors
+therefore gives linear geometric squareclass rank. General data
+can have all pivots in the same squareclass (a twisted elliptic
+curve); no uniform extraction of cross-squareclass pairs is proved.
+
+
+## Audit and next decision
+
+* Dictionary and center teams proved nontrivial holonomy equations
+  on disjoint decoders, and isolated true additive certificates
+  that remain nonzero after quotienting all multiplicative
+  relations. Independent review checked the two rooted walk
+  construction and scale deformation argument.
+* The numerical gauge-defect bounds and addressed menu estimate
+  were independently audited; they use actual numerical center
+  products, not just histogram labels, and transfer to smaller
+  gauges on the same row count by genuine physical averaging.
+* The rational decoder analysis and independent Kummer gonality
+  audit found arithmetic restrictions despite an easy local real
+  deformation; no uniform rational point estimate was obtained.
+* Constructive adversarial work confirmed the distinction between
+  deterministically chosen exact decoders and genuinely random
+  physical representatives. Finite checks are illustrative, not
+  the proofs: 35 cube/power tests (7,690 distinct physical endpoints),
+  a rational square-cover check on 15 distinct discriminants with
+  30 distinct rational pivots, and one 65,536-word gauge-defect
+  example. No Lean certificate.
+
+**Remaining step:** control the weighted decoder law *jointly*
+with the genuine additive center obstruction. Showing that
+center-free polynomial equations exist in each dictionary, or
+that each fixed exposed fiber has only finitely many rational
+points, does not bound the average number of continuations as
+their actual metadata vary. The no-loss reduction at neutral
+numerical defect allows one to focus on the one-center problem
+or on high-entropy gauge products; neither case is eliminated.
