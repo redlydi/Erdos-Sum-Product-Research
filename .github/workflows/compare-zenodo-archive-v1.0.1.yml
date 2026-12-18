@@ -1,0 +1,29 @@
+name: Compare Zenodo deposit with the approved manuscript archive
+on:
+  push:
+    branches: [release/publish-zenodo-v1.0.1]
+    paths: [.github/workflows/compare-zenodo-archive-v1.0.1.yml]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Confirm the public Zenodo archive has only approved manuscript files
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 25 https://zenodo.org/records/25394494/files/redlydi%2FErdos-Sum-Product-Research-v1.0.1.zip -o zenodo.zip
+          curl -fsSL --retry 2 --max-time 25 "https://codeload.github.com/$GITHUB_REPOSITORY/zip/refs/tags/v1.0.1" -o github.zip
+          python3 - <<'PY'
+          import hashlib
+          import zipfile
+          def contents(path):
+              with zipfile.ZipFile(path) as z:
+                  return {n.split("/", 1)[1]: hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if not n.endswith("/")}
+          zenodo, github = contents("zenodo.zip"), contents("github.zip")
+          assert zenodo == github, sorted(set(zenodo) ^ set(github))
+          assert len(zenodo) == 12
+          assert zenodo["paper/manuscript.pdf"] == "e72f4e52b3a500a08abe72d64984198df56c84fe0f0ab717832f947be2b08ce6"
+          print("ZENODO_MANUSCRIPT_ARCHIVE_VERIFIED", sorted(zenodo))
+          PY
