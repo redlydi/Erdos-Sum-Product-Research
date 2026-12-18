@@ -1,0 +1,24 @@
+# Round XXIX: relative restriction of genuine fills modulo an unrestricted projective scalar
+
+Available assuming the auxiliary relative unit restriction [(RU)](dot-round-28-unit-restriction-modulo-nuisance.md), not either final estimate of Qiu. No general Slopes closure follows.
+
+Fix a true positive terminal on \(j\ge2\) distinct assigned row names, each with a bank of at most \(Q=N^2\) actual points; the row tuple, roles and terminal are held fixed. Subtract the fixed intercepts in the second sum. After an optional fixed translation of each role's abscissa, every filling gives
+\[
+ x_i>0,\quad\sum_i x_i=T,\quad\sum_i r_i x_i=U .
+\]
+These role translations change \(T,U\) by known constants and not the set of filling addresses. They can ensure \(C=U/T\notin\{r_i\}\): choose positive sufficiently large offsets outside the finitely many proper hyperplanes (proper since not all row slopes agree). If no offsets are used the result below applies as stated when these guards already hold. Conclusions concern the chosen calibrated abscissae, not an assertion of translation invariance of their products.
+
+Let \(D\) denote the whole diagonal multiplicative group \(\{(t,\ldots,t):t\in\mathbb Q_{>0}\}\), of unbounded ambient rank. In addition let \(H\subset(\mathbb Q_{>0})^j\) have rank \(O(\log N)\), not necessarily saturated. In the actual homogeneous relation \(\sum_i(r_i-C)x_i=0\) choose a partition into minimal zero blocks (ties resolved deterministically). Fix a pattern with \(b\) blocks. For every fixed \(\ell\), arbitrary complex weights on the actual fills of this pattern obey
+\[
+ \left\|\sum_x a_x\chi_{x(HD)}\right\|_{2\ell}
+    \le N^{o(1)} Q^{(b-1)/2}\,\|a\|_2. \tag{1}
+\]
+The bound does not replace the diagonal by a fictitious rank-one subgroup: different scalars can use arbitrarily many independent primes.
+
+In each block \(B\) fix \(i_B\), and form the ratios \(z(x)=(x_i/x_{i_B})_{B,\ i\in B\setminus\{i_B\}}\). The ratios in each block solve a nondegenerate unit equation after fixed rescaling (including the coefficient signs). To apply (RU) modulo the *joint* image \(z(H)\), one may project further to the product of the projected nuisances in each block. This can only increase the moment for nonnegative weights by the collision expansion; at the start dominate arbitrary complex weights by absolute values. Each projected nuisance has rank \(O(\log N)\). The Cartesian product of the block image sets has weighted restriction norm \(N^{o(1)}\) in the product quotient: iterate Fourier restriction on one character factor and Minkowski in \(L^\ell\) for the others, using (RU) on the original distinct numerical block values with their address multiplicities retained. Each block has at most \(Q^j\) raw values and the number of blocks is fixed. The \(e^{\varepsilon \operatorname{rk} H}\) and \(|S|^\varepsilon\) costs can be made arbitrarily small powers of \(N\) by choosing the fixed (RU) tolerance accordingly. The group homomorphism to this product quotient kills both \(H\) and \(D\), so true product coincidences modulo \(HD\) imply coincidences in the counted quotient.
+
+The remaining weight loss is only for repeated *numerical* full ratio vectors \(z(x)\). Once these are fixed, let \(s_B=x_{i_B}\). Each scale has at most \(Q\) choices, and \(\sum_B s_B\sum_{i\in B}x_i/s_B=T\) determines the last scale from the others because all abscissae are positive. Thus at most \(Q^{b-1}\) actual fills have the same raw numerical ratio vector. Cauchy–Schwarz on these fibers gives (1). When \(b=1\) every actual filling is encoded by a nondegenerate block up to unrestricted scale, and no loss \(Q^\alpha\) occurs.
+
+For a fixed partition the \(b\) zero-block equations and the first total \(\sum x_i=T\) have joint rank \(b+1\): the block rows have disjoint support, nonzero coefficients, and each block has at least two distinct \(r_i\), precluding the all-one row from their span. Thus this partition has at most \(Q^{j-b-1}\) admissible fills by freezing nonpivots. If the true fiber has \(F\ge Q^{j-c}\) fills, then, under its uniform conditional law, the fraction with \(b>c+g-1\) is \(O_j(Q^{-g})\) for every \(g>0\). Remove those and combine the boundedly many retained patterns by triangle and Cauchy–Schwarz. This is a true physical posterior statement; no independent re-pairing of abscissa and ordinate banks is assumed.
+
+**Limit.** At fixed rows the normalized ordinate and abscissa word vectors are already in the same multiplicative coset modulo their fixed row tuple and a scalar. The alignment between the two normalized catalogs may be a matching of arbitrarily many records. Even a nearly diagonal multiplicative moment bound in the projective quotient is consistent with that matching. No extraction of extra crossed alignments from the genuine full mixed posterior is proved.
