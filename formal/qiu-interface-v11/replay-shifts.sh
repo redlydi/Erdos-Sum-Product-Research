@@ -22,17 +22,8 @@ while read -r hash file; do
 done < "$port/SHA256-physical-verification.txt"
 run_lean -j2 -DwarningAsError=true --root="$port" "$port/ACNativeShiftsV9Audit.lean"
 
-run_lean -j2 -DwarningAsError=true --stdin <<'LEAN' | tee "$log"
-import PrimeCover
-import ACNativeShiftsV9Endpoint
-
-theorem qiuPhysicalShiftsClosed (B m : ℕ) (hm : 0 < m) :
-    Dot3AC.ShiftsUniformEventually B m :=
-  Dot3AC.PhysicalShifts.Monomialization.physical_threshold_of_qiuCover
-    Erdos52.Cover.covering B m hm
-
-#print axioms qiuPhysicalShiftsClosed
-LEAN
+run_lean -j2 -DwarningAsError=true --root="$port" \
+  -o "$build/ACNativeShiftsClosed.olean" "$port/ACNativeShiftsClosed.lean" | tee "$log"
 python3 - "$log" <<'PY'
 import re,sys
 s=open(sys.argv[1]).read()
@@ -41,3 +32,7 @@ assert m, "No axiom report for the closed Shifts endpoint"
 assert set(m[1].split(', ')) <= {'propext','Classical.choice','Quot.sound',''}, m[1]
 print("Closed physical Shifts: standard axioms only.")
 PY
+
+# The closed proof-body scope scan is independent of the earlier
+# parameterized endpoint scan and the closed theorem's axiom report.
+run_lean -j2 -DwarningAsError=true --root="$port" "$port/ACNativeShiftsClosedAudit.lean"

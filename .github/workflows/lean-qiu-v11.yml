@@ -49,3 +49,6 @@ jobs:
       - name: Discharge the recorded covering premise of physical Shifts
         shell: bash
         run: bash formal/qiu-interface-v11/replay-shifts.sh qiu-v11-work formal/qiu-interface-v11/shifts-434
+      - name: Replay native Slopes table and actual quotient-fibre auxiliaries
+        shell: bash
+        run: bash formal/qiu-interface-v11/replay-slopes-native.sh qiu-v11-work formal/qiu-interface-v11/slopes-434
