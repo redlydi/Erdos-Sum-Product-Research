@@ -1,0 +1,62 @@
+name: Verify the exact v1.0.1 release
+
+on:
+  push:
+    branches: [release/audit-v1.0.1]
+    paths: [.github/workflows/audit-release-v1.0.1.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-proof-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: refs/tags/v1.0.1
+          persist-credentials: false
+      - name: Assert the exact published source
+        run: test "$(git rev-parse HEAD)" = 40df5fb8339221c610c5933f4611af7584a117ae
+      - name: Check release tree and verification-driver regressions
+        run: |
+          python3 scripts/check-release-tree.py
+          python3 scripts/test-verify-driver.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Real Lean guard regressions
+        run: python3 scripts/test-lean-guards.py
+      - name: Clean package build, literal types, ancestry, and kernel replay
+        run: bash scripts/verify.sh --cache --log-dir "${RUNNER_TEMP}/sum-product-verification"
+      - name: Print final theorem axioms
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean --stdin <<'LEAN' | tee "$RUNNER_TEMP/sum-product-verification/final-axioms.log"
+          import SumProduct
+          #print axioms AffineCollision.slopesUniform_closed
+          #print axioms AffineCollision.shiftsUniform_closed
+          #print axioms AffineCollision.affineCollision_closed
+          #print axioms SumProduct.erdos_szemeredi_integers
+          #print axioms SumProduct.erdos_szemeredi_positive_integers
+          LEAN
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lean-verification-v1.0.1-40df5fb8
+          path: ${{ runner.temp }}/sum-product-verification
+          if-no-files-found: ignore
