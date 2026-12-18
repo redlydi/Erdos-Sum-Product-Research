@@ -1,0 +1,41 @@
+name: Publish verified scientific release v1.0.0
+
+on:
+  push:
+    branches: [release/publish-v1.0.0]
+    paths: ['.github/workflows/publish-release-v1.0.0.yml', '.github/release/publish-release-v1.0.0.sh']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos-szemeredi-v1.0.0-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'redlydi/Erdos-Sum-Product-Research' && github.ref == 'refs/heads/release/publish-v1.0.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out publication instructions
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check out exact verified main tree
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1148ab07104e6960c2d54eb55b975543b3a05809
+          path: stable-tree
+          persist-credentials: false
+      - name: Install LaTeX for the standalone source archive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Verify the three main CI runs, assemble assets, and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/release/publish-release-v1.0.0.sh "$PWD/stable-tree" "${RUNNER_TEMP}/scientific-v1.0.0"
