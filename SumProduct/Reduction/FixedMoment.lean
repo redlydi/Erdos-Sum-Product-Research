@@ -52,7 +52,7 @@ theorem fixed_m_margin (a b J m : Nat) (ha : 0 < a) (hab : a < b)
     calc
       100000000*(k+1)*J*b*b = (4000000*b*(k+1)*J)*(25*b) := by
         rw [show (100000000 : Nat) = 4000000 * 25 by decide]
-        simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+        ac_rfl
       _ ≤ m*(25*b) := Nat.mul_le_mul_right _ hm
       _ = 1*(25*b*m) := by simp [Nat.mul_left_comm, Nat.mul_comm]
       _ ≤ a*(25*b*m) := Nat.mul_le_mul_right _ ha

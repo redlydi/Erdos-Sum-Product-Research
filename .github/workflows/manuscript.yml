@@ -29,9 +29,21 @@ jobs:
         run: |
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           test -s main.pdf
-      - name: Preserve the PDF
+      - name: Assemble sources, PDF, and checksums for this revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/scientific-edition"
+          mkdir "$out"
+          git archive --format=tar --prefix=erdos-szemeredi/ "$GITHUB_SHA" | gzip -n >"$out/source.tar.gz"
+          cp paper/main.pdf "$out/manuscript.pdf"
+          printf '%s\n' "$GITHUB_SHA" >"$out/COMMIT"
+          cd "$out"
+          sha256sum source.tar.gz manuscript.pdf COMMIT >SHA256SUMS
+          sha256sum --strict --check SHA256SUMS
+      - name: Preserve the manuscript and synchronized source archive
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: manuscript-${{ github.sha }}
-          path: paper/main.pdf
+          name: scientific-edition-${{ github.sha }}
+          path: ${{ runner.temp }}/scientific-edition
           if-no-files-found: error

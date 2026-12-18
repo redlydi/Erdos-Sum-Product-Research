@@ -46,7 +46,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 The output is `paper/main.pdf` from the repository root.
 [Manuscript CI](../.github/workflows/manuscript.yml) checks the PDF
-separately. A successful PDF build is not proof verification.
+separately and publishes a source archive, PDF, commit, and checksum list
+under the same revision. A successful PDF build is not proof verification;
+consult the Lean workflow for that same commit.
 
 ## Release artifact
 

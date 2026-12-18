@@ -1,7 +1,10 @@
 # Source history
 
 This edition reorganizes the formalization; it does not strengthen, weaken, or
-replace the mathematical statement. The [verified source baseline][proof]
+replace the mathematical statement. One finite-moment proof script uses
+explicit associativity/commutativity normalization instead of relying on the
+simplifier's name-sensitive ordering; the displayed equality is unchanged. The
+[verified source baseline][proof]
 is the exact source checked by the [baseline workflow][ci]. The
 [pre-release research snapshot][snapshot] preserves the previous working tree
 and its verification notes. Both snapshots retain their original commits,
