@@ -2,6 +2,8 @@ import SlopesBlockRecords
 import Mathlib.GroupTheory.QuotientGroup.Defs
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
+set_option autoImplicit false
+
 /-! Actual additive quotient readings for the selected block records.
 The rational convention (v_p(0)=0) in Mathlib is handled by explicitly
 including zero in every deep subgroup. -/
@@ -94,6 +96,18 @@ theorem read_kills_high (U : Finset X) (h k : X → I → ℤ)
   change ((rationalCoord r.1 (v x) : ℚ) : ℚ ⧸ deep (p i) (hp i) (r.2.2 i + width i)) = 0
   rw [QuotientAddGroup.eq_zero_iff]
   exact Or.inr (by rw [hcoord]; exact H)
+
+
+/-- For each selected head, its physical additive reading vanishes on every
+individual member of each later cell. This relation includes the tail with
+its own (possibly different) reading. -/
+def ReadsLaterZero {Y : Type*}
+    (p : I → ℕ) (hp : ∀ i, (p i).Prime) (width : I → ℤ)
+    (cell : X → Finset Y) (v : Y → ℚ × ℚ) : List (X × Record I) → Prop
+  | [] => True
+  | (_, r) :: tail =>
+    (∀ yr ∈ tail, ∀ z ∈ cell yr.1, read p hp width r (v z) = 0) ∧
+      ReadsLaterZero p hp width cell v tail
 
 end Dot3AC.SlopesBlockQuotients
 

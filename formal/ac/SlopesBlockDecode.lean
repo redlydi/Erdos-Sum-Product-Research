@@ -5,6 +5,8 @@ import Mathlib.Data.Finset.Dedup
 import Mathlib.Logic.Encodable.Basic
 import Mathlib.Data.Rat.Encodable
 
+set_option autoImplicit false
+
 /-! Plug actual additive quotient characters into the checked finite
 left-to-right decoder. Only the arithmetic per-cell residue-fiber bound
 remains a premise here; the actual reading and its vanishing are supplied. -/

@@ -1,6 +1,8 @@
 import SlopesBlockQuotients
 import SlopesRecordSelection
 
+set_option autoImplicit false
+
 /-! Plug the proved coarse-key coding and record-count interfaces into Dot-1's
 finite selector. The final theorem kills every actual member of every later
 cell using its exact valuations, not a surrogate representative. -/
