@@ -1,0 +1,252 @@
+[
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "monomial fiber uniqueness",
+    "detail": "full-rank frozen monomial system has at most one positive rational completion; a repeated equation leaves a positive ray",
+    "witness": {
+      "unique_solution": [
+        "3",
+        "2",
+        "3"
+      ],
+      "ray": [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "4",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "permutation-only two-term blocks",
+    "detail": "positive two-term minimal blocks are opposite signs of one value; size >= 3 exists; excess over b/2 is at least 1/2-4*rho > 0",
+    "witness": {
+      "minimal_triple": [
+        "1",
+        "3",
+        "4"
+      ],
+      "excess_at_3": "37499/75000",
+      "rho": "1/300000"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "dissociation sampling exponent",
+    "detail": "independent sampling at p=N^{-2rho-eps} makes a (k-1)-pivot packet contribute N^{-eps(k-1)} <= N^{-eps}",
+    "witness": {
+      "checked_k": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "eps": "1/10"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "all-law dual witness quantifier",
+    "detail": "a single dual lower bound on every slope needs every convex combination bounded away from 0; three vectors averaging to 0 refute dropping the every-law hypothesis",
+    "witness": {
+      "cancelling_average": [
+        "(2,0)",
+        "(-1,1)",
+        "(-1,-1)"
+      ],
+      "half_plane_min_dot": "1"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "weaker toric bound needs beta>2rho",
+    "detail": "the q<=k/2 estimate is worst at d=k/2 only when beta>2rho; at or below 2rho the large-rank end dominates",
+    "witness": {
+      "beta": "1/100000",
+      "exponent_gap": "1/100000",
+      "low_beta_reversal": "1/100000"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "transverse value is an injective Mobius map",
+    "detail": "on one rational line a zero-sum word has transverse/projected ratio (u'+v'r)/(u+vr); independent forms make it injective, dependent forms can ignore r",
+    "witness": {
+      "random_hits": 30,
+      "injective_samples": 58
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "reciprocal pair poles are sign-locked",
+    "detail": "r_i r_j=c^2 and opposite weights cancel only for equal signs, to the constant -1/c; identical weights cancel only for opposite signs; unequal absolute weights stay nonconstant",
+    "witness": {
+      "powers": [
+        1,
+        2,
+        3
+      ],
+      "constant": "-1/3"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "projected-gap multiplicity dichotomy",
+    "detail": "equal-step rows share one horizontal gap on all N lines; lacunary steps T^{j} with T=N^2 have a nonzero pair gap and, by a nonzero leading term (t-s)bc T^{s+t}, no nonzero gap on any three rows",
+    "witness": {
+      "equal_step_multiplicity": "N",
+      "lacunary_multiplicity": 2,
+      "pair_witness": {
+        "N": 4,
+        "u": "496",
+        "v": "-240",
+        "h": "4096",
+        "T": 16
+      }
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "gap exponent 5 rho is sharp for this block accounting",
+    "detail": "for j=2 the pair pattern saturates at 4 rho and two triple blocks saturate at 5 rho; replacing 5 rho by 4 rho leaves a 4 rho shortfall on the double-triple pattern",
+    "witness": {
+      "shortfall": "1/75000",
+      "pair_threshold": "1/75000",
+      "triple_threshold": "1/60000"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "algebraic eliminant is nonzero and degree grows",
+    "detail": "the sum-of-ordinates eliminant on a bounded-degree plane model is not the zero polynomial, vanishes on genuine matches, and its total degree increases with D; U=-X F_X/F_Y is nonconstant",
+    "witness": {
+      "degrees": {
+        "2": "4",
+        "3": "9",
+        "4": "16"
+      },
+      "hyperbola_separates_01": true
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "algebraic observable slot inequality",
+    "detail": "for every pattern of constants, pairs and blocks of size >= 3, the saved exponent is at least k*min(beta/2, 2(beta-2rho)/3) when beta>2rho",
+    "witness": {
+      "patterns_ok": true,
+      "rhos": [
+        "1/300000",
+        "1/20",
+        "1/9"
+      ]
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "non-rational component contributes O(1) rational points",
+    "detail": "the only rational point of Y=1+sqrt(2)X is (0,1), the intersection with its conjugate; an absolutely irrational branch does not hide an infinite rational palette",
+    "witness": {
+      "intersection": "(0,1)"
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "mixed-character no-go on tested rational maps",
+    "detail": "the 2:2 padding identity holds for r |-> r^e and fails on explicit points for maps that read x or y; r-monomials cannot separate abscissae on one row; a one-point set does not witness the identity",
+    "witness": {
+      "failures": {
+        "x-coordinate": [
+          "24",
+          "28"
+        ],
+        "y-coordinate": [
+          "30",
+          "40"
+        ],
+        "r*x": [
+          "36",
+          "60"
+        ],
+        "y-r*x": [
+          "0",
+          "3"
+        ]
+      }
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "cyclic-cover Jacobian inequality",
+    "detail": "when a+b is a positive multiple of h and a>0, h(a-1) >= (h-1)a - b, with slack a+b-h; the averaged canonical coefficient is zero at l=h-2 and positive for l<h-2",
+    "witness": {
+      "instances": 1884
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "Kummer product identity and k>=h infinitude",
+    "detail": "prod f_b(z_b) * (prod s_b)^h equals the slope product; k=h with equal z gives infinitely many rational solutions, so k<h-2 cannot be dropped; a positive rational h-th root is unique",
+    "witness": {
+      "sample_z": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "h": 4
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "menu exponents and non-economical shapes",
+    "detail": "the conditional-mass exponents in the Kummer and cofactor notes match the filling count Q^{j-2}/(NQ)^j; distinct affine shapes of 4-tuples in {1..N} grow with N, so an unextracted menu is not economical",
+    "witness": {
+      "shape_counts": {
+        "4": 1,
+        "5": 4,
+        "6": 10,
+        "7": 19,
+        "8": 34,
+        "9": 52,
+        "10": 79
+      }
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "high-rank packet is not a bounded subrelation",
+    "detail": "d+1 explicit valuation vectors have every proper subset multiplicatively independent, so no fixed-format relation sees the only dependence; the cross-ratio packet that does exist has exponent rank exactly 3 and is rare on {1..12}",
+    "witness": {
+      "d": 6,
+      "minimal_relation_length": 7,
+      "cross_ratio_rank": 3,
+      "cross_ratio_hits": 22,
+      "cross_ratio_tuples": 495,
+      "persistent_images": [
+        "3/4",
+        "4/5",
+        "6/7",
+        "8/9"
+      ]
+    }
+  },
+  {
+    "status": "PROVEN INDEPENDENTLY",
+    "name": "horizontal gaps need a shared difference",
+    "detail": "lacunary steps at T=N^2 have pairwise disjoint positive difference sets, so no horizontal gap is shared; equal steps share every difference 1..N^2-1",
+    "witness": {
+      "N": 4
+    }
+  }
+]
