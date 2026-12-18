@@ -15,9 +15,10 @@ bash scripts/verify.sh --cache --log-dir /tmp/sum-product-proof-evidence
 ```
 
 For a published release, fetch and check out its exact commit or tag **in a
-Git clone** instead of using a moving branch. Git-generated source archives
-and the Apache-scoped distribution omit two rights-excluded adapters.
-These archives are not full verification checkouts; see
+Git clone** instead of using a moving branch. The generated GitHub archive for the
+automatic Zenodo deposit contains the manuscript only. The separate
+Apache-scoped distribution omits two rights-excluded adapters. Neither
+is a full verification checkout; see
 [licensing and scopes](licensing.md). Use a new or empty log directory
 for each run. The script prints where it wrote the evidence. It
 materializes the committed Lake lockfile; there is no need to run

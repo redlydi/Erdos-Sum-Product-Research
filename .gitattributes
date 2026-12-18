@@ -1,4 +1,12 @@
-# Keep unlicensed upstream-derived adapters out of generated release archives.
-# They remain in the Git verification checkout; see docs/licensing.md.
-/SumProduct/Arithmetic/RelativeBlockSampling.lean export-ignore
-/SumProduct/Arithmetic/RelativeDigits.lean export-ignore
+# The automatic Zenodo deposit is manuscript-only, under CC BY 4.0.
+# Keep the entire verification checkout in Git; limit generated archives.
+* export-ignore
+/.zenodo.json -export-ignore
+/README-ZENODO.md -export-ignore
+/LICENSES -export-ignore
+/LICENSES/CC-BY-4.0.txt -export-ignore
+/paper -export-ignore
+/paper/manuscript.pdf -export-ignore
+/paper/main.tex -export-ignore
+/paper/sections -export-ignore
+/paper/sections/*.tex -export-ignore

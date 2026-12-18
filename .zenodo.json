@@ -1,0 +1,34 @@
+{
+  "creators": [
+    {
+      "name": "Blondin, Ivan",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "version": "1.0.1",
+  "language": "eng",
+  "keywords": [
+    "Erdős–Szemerédi conjecture",
+    "Sum-product problem",
+    "Additive combinatorics",
+    "Affine collision",
+    "Number theory",
+    "Lean 4",
+    "Formal verification",
+    "AI-assisted mathematics"
+  ],
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/redlydi/Erdos-Sum-Product-Research",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "title": "A spectral affine-collision proof of the integer sum–product bound",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "description": "We present a proof of the integer sum–product bound through rational affine collisions, together with a Lean formalization. On Slopes, a failed physical collision estimate supplies one bounded-density Fourier measure and genuine secants on many lines. Auxiliary arithmetic bounds constrain residue fibers of those same secants. An absolute-value stopping rule and triangular residue count then contradict the Fourier mass. On Shifts, a walk on physical pairs produces injectively decodable Laurent monomial records in a nondegenerate equation. We give the reduction from both layouts to the integer bound, including the common-moment and cardinality estimates. The arithmetic inputs are the standalone covering and Laurent cancellation theorems used in Qiu's work, not his final affine estimates.",
+  "notes": "Corresponding author: Ivan Blondin (Independent Researcher), blondivan52@gmail.com. This automatic deposit is manuscript-only. The GitHub archive contains the manuscript PDF, original LaTeX text and a rights notice, not the Lean software or third-party adapters. AI substantially assisted the mathematical research, proof development and Lean formalization; no AI system is listed as an author. No independent peer review or claim of priority is asserted."
+}

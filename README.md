@@ -55,6 +55,8 @@ The argument uses pinned arithmetic results from [Xihe Qiu’s Lean development]
 - [Licensing scope and exceptions](LICENSE)
 - [Upstream rights review and Zenodo metadata](docs/licensing.md)
 
+The automatic Zenodo deposit for this edition is manuscript-only. GitHub’s generated source archive contains the PDF and original manuscript text, not the Lean checkout. To verify Lean, use a full Git clone; the Apache-scoped software subset is a separate release asset.
+
 Original code is Apache-2.0, with two upstream-related adapter files excluded. Original manuscript content is CC BY 4.0. These are scoped grants, not a license for the repository as a whole.
 
 The project is AI-assisted. Machine verification is not a substitute for human peer review; no independent human peer review of this release has been verified. This release makes no priority claim.
