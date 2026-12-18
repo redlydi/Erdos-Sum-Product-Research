@@ -1,0 +1,16 @@
+Original-law bridge, independent root exact-source replay, 18 December 2026.
+Lean 4.19.0 / Mathlib v4.19.0.
+Source Git blob: 02d09e4087343f3d6675211498144a034da666bd
+Source SHA-256: 86fc8c7b9b575709152758db95f5b93c8e7ee40b2a38a03959329293da55b78b
+Runtime: matching Mathlib workspace; locally compiled missing standard Mathlib modules for Lp and l2Space in an overlay of the cached modules.
+Command (in a complete matching workspace): lake env lean SlopesOriginalLawBridge.lean
+The exact downloaded source was compiled with the equivalent Lean executable and the complete Mathlib overlay on LEAN_PATH.
+'SlopesOriginalLawBridge.mass_eq_ordered_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesOriginalLawBridge.physical_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesOriginalLawBridge.genuine_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesOriginalLawBridge.physical_collision_to_common_secants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesOriginalLawBridge.endpoints_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesOriginalLawBridge.mass_off_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesOriginalLawBridge.rationalLabel_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Process exit code: 0.
+Scope: original-law moment, norm-ratio, actual secant extraction and finite-support statements, not end-to-end Slopes or AC.
