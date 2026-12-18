@@ -1,0 +1,42 @@
+name: Check public archive and Zenodo DOI for v1.0.1
+on:
+  push:
+    branches: [release/publish-zenodo-v1.0.1]
+    paths: [.github/workflows/check-zenodo-v1.0.1.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public release, published archive, and DOI
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          tag=v1.0.1
+          sha=40df5fb8339221c610c5933f4611af7584a117ae
+          curl -fsSL "https://api.github.com/repos/$repo/releases/tags/$tag" |
+            jq -e --arg sha "$sha" '.id == 488252271 and .target_commitish == $sha and (.draft|not)' >/dev/null
+          curl -fsSL "https://codeload.github.com/$repo/zip/refs/tags/$tag" -o paper.zip
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          with zipfile.ZipFile("paper.zip") as archive:
+              names = {name.split("/", 1)[1]: name for name in archive.namelist() if not name.endswith("/")}
+              assert set(names) == {".zenodo.json", "LICENSES/CC-BY-4.0.txt", "README-ZENODO.md", "paper/main.tex", "paper/manuscript.pdf", *("paper/sections/" + s + ".tex" for s in ("01-statements", "02-arithmetic", "03-slopes", "04-shifts", "05-reduction", "06-verification", "07-weighted-appendix"))}, sorted(names)
+              assert hashlib.sha256(archive.read(names["paper/manuscript.pdf"])).hexdigest() == "e72f4e52b3a500a08abe72d64984198df56c84fe0f0ab717832f947be2b08ce6"
+              m = json.loads(archive.read(names[".zenodo.json"]))
+              print("PUBLIC_ARCHIVE_VERIFIED", json.dumps({k:m.get(k) for k in ("title", "version", "license", "publication_type", "creators")}, ensure_ascii=False))
+          PY
+          curl -fsSL "https://github.com/$repo/releases/download/$tag/Erdos-Szemeredi-v1.0.1.pdf" -o release.pdf
+          echo "e72f4e52b3a500a08abe72d64984198df56c84fe0f0ab717832f947be2b08ce6  release.pdf" | sha256sum --strict -c -
+          for i in 1 2 3; do
+            curl -sS -L --max-time 15 -o /dev/null -w 'Zenodo badge status %{http_code}, final URL %{url_effective}\n' https://zenodo.org/badge/latestdoi/1500160247 || true
+            code="$(curl -sS --max-time 15 -G -o records.json -w '%{http_code}' --data-urlencode 'q=title:"A spectral affine-collision proof of the integer sum–product bound"' https://zenodo.org/api/records || true)"
+            echo "Zenodo API HTTP $code"
+            if [ "$code" = 200 ]; then
+              jq -c '[.hits.hits[] | {doi, links: {html:.links.html}, metadata: {title:.metadata.title, version:.metadata.version, creators:.metadata.creators, resource_type:.metadata.resource_type, rights:.metadata.rights, related_identifiers:.metadata.related_identifiers}}]' records.json
+              if jq -e 'any(.hits.hits[]; .doi and (.metadata.version == "1.0.1" or .metadata.version == "v1.0.1"))' records.json >/dev/null; then break; fi
+            fi
+            if [ "$i" != 3 ]; then sleep 12; fi
+          done
