@@ -1,0 +1,27 @@
+# Fresh shallow primes on actual slope collisions
+
+Status: elementary deduction conditional only on the ordinary, degree-one P^1, {0,1,infinity} instance of truncated Vojta (rational abc). Neither Qiu estimate, a sum-product theorem, nor uniformity over a moving divisor is used. The auxiliary input is explicit to avoid claiming a new proof of abc. No proof in Lean of the deductions below is claimed.
+
+**Primitive normalization.** For four distinct finite rational slopes x_1,...,x_4 let
+P=( (x_1-x_2)(x_3-x_4), (x_1-x_3)(x_2-x_4), (x_1-x_4)(x_2-x_3) ).
+All are nonzero and P_1-P_2+P_3=0. Let t=P_1/P_2 and write t=A/B in lowest terms with B>0, C=B-A; set h=log max(|A|,B). The triple (A,B,C) is pairwise coprime. For each prime p put
+D_p=max_i v_p(P_i)-min_i v_p(P_i).
+Clearing denominators via homogeneous determinants multiplies the three P_i by the same nonzero scalar and changes no D_p. Their normalized valuations are either (0,0,0) or a permutation of (0,0,D_p), and therefore D_p=v_p(|ABC|). Thus sum D_p log p=log |ABC|<=3h+log 2.
+
+For any eta>0 rational abc gives (1-eta)h<=sum_{D_p>0} log p+O_eta(1). This is exactly the K+D=O(1) (degree one), discriminant-zero, truncated-count specialization on the fixed standard integral P^1 model, with the three sections removed; its proper Zariski exceptional locus away from the boundary is finite and absorbed into O_eta(1). For integer L>=4, subtract the contribution from D_p>=L, at most (3h+log 2)/L. Hence
+\[
+  \sum_{0<D_p<L}\log p \ge (1-3/L-\eta)h-O_\eta(1).                 \tag{1}
+\]
+The case L=4 bounds the product of shallow split primes, not their number. Prime exponents measured before primitive normalization would be incorrect.
+
+**True posterior.** Use the standard globally uniform row law U with N distinct row names/slopes on a finitely generated torsion-free abelian mixed group, each row name of prior mass 1/N. The 2m labels initially are iid, conditioned on an m:m signed group collision of probability E=integral |Uhat|^{2m} on the probability-normalized dual. Let fixed m>=2, E>=N^{-2 rho m}, rho<1/4. For ANY event on any four prescribed slots, its conditional probability is <= its prior probability times E^{-2/m}. Indeed freeze four labels and bound the Fourier coefficient for the remaining sum by integral |Uhat|^{2m-4} <= E^{1-2/m} (also valid m=2). Three distinct slopes and the signed cross ratio determine the fourth injectively via a nonconstant fractional linear map. There are O(exp(2H)) rationals of height <=H, counting signs too. Consequently for any fixed c<(1-4rho)/2 the posterior probability that any four slopes repeat or have h<=c log N is O_m(N^{-1+2c+4rho}); taking c positive suffices. For fixed m, with posterior probability 1-o(1), simultaneously every quartet is distinct and satisfies (1) with h>c log N. In particular with L=4 and arbitrary epsilon>0,
+\[
+ \prod_{1\le D_p\le3}p \ge N^{1/8-\rho/2-\epsilon}                \tag{2}
+\]
+for each quartet. Constants can depend on fixed m,rho,epsilon; no growing-m statement.
+
+**Adaptive prime-list avoidance (elementary).** For any n distinct finite rationals, any prime p and integer L>=2, at least n^{1/L} of them have ALL pair-difference valuations congruent to one another modulo L. Indeed recursively split each nontrivial subset B into equivalence classes v_p(x-y)>h_B with h_B the minimum valuation over distinct pairs; label the branch by h_B mod L. The relation is an equivalence if equality of points is allowed. Distinct children have cross-difference valuation exactly h_B, and recursion terminates. Let a_j(B) be the largest size of a subset whose pairwise valuations all equal j mod L. A singleton has a_j=1; at a node of color i, a_i is the sum of child a_i, and for j!=i, a_j is the maximum of child a_j. Induction gives |B|<=product_j a_j(B), since the sum of products for children is bounded by the sum in the i coordinate times the products of maxima of the others. Some a_j>=|B|^{1/L}.
+
+Iterate for ANY list of u primes, including one chosen after seeing all the slopes or sequentially from surviving points. One retains a subset of size >= n^{L^{-u}} on which, separately at each listed prime, all pair differences have equal valuations mod L. Thus each quartet's P_i valuations are equal mod L, so no listed prime has 0<D_p<L. On the common true collision event above, take n=2m, L=4. Whenever (2m)^{4^{-u}}>3, each possible list of u primes can be evaded by a quartet whose shallow radical OUTSIDE the list is at least (2). In fact every quartet on the retained subset does so. Given any integer R>=4 with R^{4^{-u}}>3 and R<=2m, applying this to every R-set and double-counting gives at least binom(2m,4)/binom(R,4) different escaping quartets per list; the lists need not be fixed before conditioning. In particular the shallow primes across the collision cannot all belong to a set of u primes. This is a divergence in fixed m (roughly log log m), not in N at fixed m. It does not bound individual prime size, prove a power-saving in the terminal count, or solve unrestricted Slopes.
+
+Auxiliary source: the public [Truncated Vojta formal theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/ComparatorChallenges/TruncatedVojta.lean#L247-L264); [MIT theorem and checker information](https://math.mit.edu/~drew/vojta/). We use only the displayed fixed P^1 specialization; we have not replayed its external certificate. A separate exact rational finite sanity check is not a proof of (1).
