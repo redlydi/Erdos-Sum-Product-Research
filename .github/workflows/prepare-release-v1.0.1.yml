@@ -1,0 +1,44 @@
+name: Prepare licensing release draft v1.0.1
+
+on:
+  push:
+    branches: [release/prepare-v1.0.1]
+    paths: ['.github/workflows/prepare-release-v1.0.1.yml', '.github/release/prepare-release-v1.0.1.sh']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos-szemeredi-v1.0.1-draft
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'redlydi/Erdos-Sum-Product-Research' && github.ref == 'refs/heads/release/prepare-v1.0.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out draft preparation tooling
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check out licensed main and its proof baseline
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: aa6b7967ad4c7366e6460b9c78f31640902c10ce
+          fetch-depth: 0
+          path: licensed-tree
+          persist-credentials: false
+      - name: Install LaTeX for the standalone source archive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Prepare and verify a draft without publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAPER_RUN: '50350677166'
+          HYGIENE_RUN: '50350677282'
+        run: bash .github/release/prepare-release-v1.0.1.sh "$PWD/licensed-tree" "${RUNNER_TEMP}/scientific-v1.0.1"
