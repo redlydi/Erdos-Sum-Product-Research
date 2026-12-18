@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "To cite this research artifact, use the repository citation below and record the exact Git commit of the version examined."
+message: "To cite this research artifact, use the repository citation below and record the exact Git commit. See LICENSE for the separate Apache-2.0 software and CC BY 4.0 manuscript scopes and the excluded adapters."
 title: "A spectral affine-collision proof of the integer sum–product bound"
 type: software
+version: 1.0.1
 authors:
   - name: "redlydi/Erdos-Sum-Product-Research"
 repository-code: "https://github.com/redlydi/Erdos-Sum-Product-Research"

@@ -1,0 +1,23 @@
+Erdos-Sum-Product-Research
+
+Repository attribution: redlydi/Erdos-Sum-Product-Research contributors.
+For the distinct software, manuscript, and third-party scopes, see LICENSE.
+
+The Lean arithmetic argument uses named results of Xihe Qiu (v11,
+67a22bf6cdb6f6bd178eb767e6d0948750d474d6), which in turn builds on
+the OpenAI Math Lean development (0a7d702ba75db81ba09de7600adeefcd637588c1).
+The two local adapter files listed as exceptions in LICENSE contain passages
+matching V9.lean. That attribution does not confer redistribution permission.
+The pinned upstream's OPENAI-LICENSE.txt applies to its vendored OpenAI
+material; it is not asserted to license Qiu's own V9.lean.
+
+Lean, Mathlib and the other pinned packages retain their upstream notices.
+No upstream dependency is part of the Apache-scoped release asset as vendored
+code. See docs/dependencies.md and docs/licensing.md for provenance and links.
+
+Suggested manuscript attribution:
+"A spectral affine-collision proof of the integer sum–product bound",
+redlydi/Erdos-Sum-Product-Research, v1.0.1, CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/
+Include the source URL and indicate changes. The repository identifier is
+artifact attribution; it is not a determination of individual authorship.

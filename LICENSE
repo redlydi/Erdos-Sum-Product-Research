@@ -1,10 +1,39 @@
-Licensing status
-================
+Licensing scope
+===============
 
-No project-wide license grant is included in this repository. Public access
-does not by itself grant permission to redistribute or relicense material.
-For reuse that requires permission, consult the relevant rightsholders.
+The following grants apply only to material the project contributors have
+authority to license. They are separate grants, not a choice between two
+licenses for the entire repository.
 
-Dependencies are obtained separately. Their terms are determined by their
-respective upstream notices and do not apply automatically to this
-repository. See docs/dependencies.md for the pinned sources and attribution.
+Apache License, Version 2.0 (Apache-2.0)
+---------------------------------------
+
+The original Lean code in SumProduct.lean and SumProduct/, the original
+scripts in scripts/, and the original build and workflow code in lakefile.toml
+and .github/workflows/ are licensed under Apache-2.0, EXCEPT for:
+
+  SumProduct/Arithmetic/RelativeBlockSampling.lean
+  SumProduct/Arithmetic/RelativeDigits.lean
+
+No license is granted here for either excluded file as a whole. See NOTICE
+and docs/licensing.md for the pinned upstream and the outstanding rights check.
+
+Official text: LICENSES/Apache-2.0.txt
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+---------------------------------------------------------
+
+The original manuscript text, notation as expressed by the authors, and
+original typesetting sources in paper/main.tex and paper/sections/, and the
+original manuscript content in the corresponding v1.0.1 PDF, are licensed under
+CC BY 4.0. The grant does not cover third-party quotations, bibliographic
+materials, fonts or other third-party content. The bibliography and generated
+bibliographic records are included for citation and are not relicensed here.
+
+Official text: LICENSES/CC-BY-4.0.txt
+License link: https://creativecommons.org/licenses/by/4.0/
+
+Rights not otherwise granted remain with the respective rightsholders.
+Dependencies are fetched separately under their own terms. Citations, imports,
+and attribution are not permission to relicense third-party expression.
+The terms stated here do not modify the files or notices in release v1.0.0.

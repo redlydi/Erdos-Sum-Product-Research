@@ -50,6 +50,9 @@ The argument uses pinned arithmetic results from [Xihe Qiu’s Lean development]
 - [Reproducibility instructions](docs/reproducibility.md)
 - [Acknowledgments and AI disclosure](ACKNOWLEDGMENTS.md)
 - [Source history](docs/source-history.md)
-- [Repository rights notice](LICENSE)
+- [Licensing scope and exceptions](LICENSE)
+- [Upstream rights review and Zenodo metadata](docs/licensing.md)
+
+Original code is Apache-2.0, with two upstream-related adapter files excluded. Original manuscript content is CC BY 4.0. These are scoped grants, not a license for the repository as a whole.
 
 The project is AI-assisted. Machine verification is not a substitute for human peer review; no independent human peer review of this release has been verified. This release makes no priority claim.

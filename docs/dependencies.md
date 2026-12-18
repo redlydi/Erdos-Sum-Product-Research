@@ -102,7 +102,8 @@ checkout or of the manifest.
 
 ## 4. Licensing and redistribution
 
-The project records its licensing status in [LICENSE](../LICENSE). The
+The project records its scoped grants and two source exclusions in
+[LICENSE](../LICENSE) and [the rights review](licensing.md). The
 pinned Qiu Git snapshot has no project-level license grant that we could
 verify; its README explicitly scopes [`OPENAI-LICENSE.txt`][qiulicense]
 (Apache-2.0) to the vendored OpenAI material. The OpenAI, [Lean][leanlicense]
