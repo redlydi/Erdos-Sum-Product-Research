@@ -1,0 +1,65 @@
+name: Check release presentation and update GitHub About
+on:
+  push:
+    branches: [release/audit-v1.0.1]
+    paths: [.github/workflows/check-presentation-v1.0.1.yml]
+permissions:
+  contents: read
+jobs:
+  about:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Set only About description, URL and topics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          [ "$repo" = redlydi/Erdos-Sum-Product-Research ]
+          description='Lean 4 formalization of the integer Erdős–Szemerédi sum–product bound via rational affine collisions.'
+          website='https://doi.org/10.5281/zenodo.25394494'
+          topics='["additive-combinatorics","sum-product","erdos-szemeredi","lean4","mathlib","formal-verification","number-theory","formalized-mathematics"]'
+          if ! gh api --method PATCH "repos/$repo" -f description="$description" -f homepage="$website" --jq '{description,homepage}'; then
+            echo "ABOUT_DESCRIPTION_WRITE_NOT_AVAILABLE"
+            exit 1
+          fi
+          existing="$(gh api "repos/$repo/topics" --jq .names)"
+          combined="$(jq -cn --argjson old "$existing" --argjson new "$topics" '{names: ($old + $new | unique)}')"
+          gh api --method PUT "repos/$repo/topics" --input - <<<"$combined"
+          gh api "repos/$repo" | jq -e --arg d "$description" --arg url "$website" --argjson topics "$topics" '.description == $d and .homepage == $url and (.topics as $t | all($topics[]; . as $n | $t | index($n)))'
+  presentation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 527f8b702be99dc661107d20973d8868bd5bc506
+          persist-credentials: false
+      - run: python3 -m pip install --quiet --disable-pip-version-check cffconvert pymupdf
+      - name: Validate citation and inspect the published PDF without rebuilding
+        run: |
+          set -euo pipefail
+          cffconvert --validate
+          python3 - <<'PY'
+          import hashlib, pathlib, re
+          import fitz, yaml
+          md = pathlib.Path("README.md").read_text()
+          m = yaml.safe_load(pathlib.Path("CITATION.cff").read_text())
+          assert "https://doi.org/10.5281/zenodo.25394494" in md
+          assert m["preferred-citation"]["doi"] == "10.5281/zenodo.25394494" and "doi" not in m
+          assert len(m["authors"]) == 1 and m["authors"][0]["family-names"] == "Blondin"
+          path = pathlib.Path("paper/manuscript.pdf")
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == "e72f4e52b3a500a08abe72d64984198df56c84fe0f0ab717832f947be2b08ce6"
+          pdf = fitz.open(path)
+          assert pdf.metadata["author"] == "Ivan Blondin" and len(pdf) == 15
+          text = " ".join(page.get_text() for page in pdf)
+          assert "Independent Researcher" in pdf[0].get_text()
+          assert "References" in text and "Qiu" in text
+          assert all(page.get_text().strip() for page in pdf)
+          assert sum(1 for page in pdf for link in page.get_links() if link.get("uri", "").startswith(("https://", "mailto:"))) > 0
+          pages = [(page.number + 1, len(page.get_text()), len(page.get_links())) for page in pdf]
+          print("PDF_STRUCTURE_VERIFIED pages(chars,links)", pages)
+          PY
