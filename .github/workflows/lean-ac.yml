@@ -1,0 +1,44 @@
+name: Lean AC (checked modules)
+
+on:
+  push:
+    branches:
+      - research/dot3-slopes-extraction
+    paths:
+      - formal/ac/**
+      - .github/workflows/lean-ac.yml
+  pull_request:
+    paths:
+      - formal/ac/**
+      - .github/workflows/lean-ac.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-ac-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # pinned v1
+        with:
+          lake-package-directory: formal/ac
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'true'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Lake build (warnings are errors)
+        working-directory: formal/ac
+        run: lake build
+      - name: Rebuild sources and audit transitive axioms
+        working-directory: formal/ac
+        run: python3 check.py --jobs 3

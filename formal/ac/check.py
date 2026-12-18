@@ -4,11 +4,14 @@ import argparse
 import concurrent.futures
 import hashlib
 import pathlib
+import os
+import tomllib
 import re
 import subprocess
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
+CLEAN_ENV = {k: v for k, v in os.environ.items() if k != "LEAN_PATH"}
 MATHLIB_REV = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
 AUDIT = r"""
 open Lean Elab Command in
@@ -30,7 +33,7 @@ elab "#dot3_ac_audit" : command => do
 """
 
 def capture(args, cwd):
-    return subprocess.run(args, cwd=cwd, text=True, capture_output=True, check=True).stdout.strip()
+    return subprocess.run(args, cwd=cwd, env=CLEAN_ENV, text=True, capture_output=True, check=True).stdout.strip()
 
 def main():
     parser = argparse.ArgumentParser()
@@ -49,6 +52,16 @@ def main():
     paths = {p.stem: p for p in ROOT.glob("*.lean")}
     if not paths:
         raise SystemExit("No local modules")
+    # The explicit roots make Lake 4.19 build these flat namespaces.
+    # Fail closed if a new source is omitted from either list.
+    manifest = tomllib.loads((ROOT / "lakefile.toml").read_text())
+    libs = [cfg for cfg in manifest.get("lean_lib", []) if cfg.get("name") == "DOT3All"]
+    if len(libs) != 1 or sorted(libs[0].get("roots", [])) != sorted(paths):
+        raise SystemExit("DOT3All Lake roots do not match all local Lean files")
+    imports = re.findall(r"^import\s+([^\s]+)", paths["DOT3All"].read_text(), re.M)
+    if sorted(imports) != sorted(set(paths) - {"DOT3All"}):
+        raise SystemExit("DOT3All does not import all local Lean modules exactly once")
+
     deps = {n: set(re.findall(r"^import\s+([^\s]+)", p.read_text(), re.M)).intersection(paths)
             for n, p in paths.items()}
     todo, done = set(paths), set()
@@ -59,7 +72,7 @@ def main():
                 ["lake", "env", "bash", "-c",
                  'export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"; shift; exec lean "$@"',
                  "dot3-check", t, "--root=" + t, "-DwarningAsError=true", *flags, str(build / name)],
-                cwd=ws, text=True, capture_output=True,
+                cwd=ws, env=CLEAN_ENV, text=True, capture_output=True,
             )
             clean = (raw.stdout + raw.stderr).replace(t + "/", "")
             status = f"{name}: exit {raw.returncode}\n"
