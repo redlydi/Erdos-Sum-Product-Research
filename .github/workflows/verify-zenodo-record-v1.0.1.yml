@@ -1,0 +1,23 @@
+name: Verify the exact Zenodo record for v1.0.1
+on:
+  push:
+    branches: [release/publish-zenodo-v1.0.1]
+    paths: [.github/workflows/verify-zenodo-record-v1.0.1.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Confirm the version DOI and public preprint metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          doi=10.5281/zenodo.25394494
+          curl -fsSL --retry 2 --max-time 20 https://zenodo.org/api/records/25394494 -o record.json
+          jq -e --arg doi "$doi" '
+            (.doi // .pids.doi.identifier) == $doi and
+            .metadata.version == "1.0.1" and .metadata.creators[0].name == "Blondin, Ivan" and
+            (.metadata.resource_type.subtype == "preprint" or .metadata.resource_type.id == "publication-preprint")' record.json >/dev/null
+          jq -c '{id,doi,conceptdoi,links,metadata:{license:.metadata.license, rights:.metadata.rights, title:.metadata.title, version:.metadata.version, resource_type:.metadata.resource_type, creators:.metadata.creators},files:[.files[]? | {key,checksum}]}' record.json
+          curl -fsSL --max-time 20 -o /dev/null -w 'DOI resolved to %{url_effective} (HTTP %{http_code})\n' "https://doi.org/$doi"
