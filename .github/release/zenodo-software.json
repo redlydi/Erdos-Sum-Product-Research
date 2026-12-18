@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "creators": [
+      {
+        "name": "Blondin, Ivan",
+        "affiliation": "Independent Researcher"
+      }
+    ],
+    "version": "1.0.1",
+    "language": "eng",
+    "keywords": [
+      "Erdős–Szemerédi conjecture",
+      "Sum-product problem",
+      "Additive combinatorics",
+      "Affine collision",
+      "Number theory",
+      "Lean 4",
+      "Formal verification",
+      "AI-assisted mathematics"
+    ],
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/redlydi/Erdos-Sum-Product-Research",
+        "relation": "isDerivedFrom",
+        "scheme": "url"
+      }
+    ],
+    "title": "A spectral affine-collision proof of the integer sum–product bound: Lean formalization (Apache-licensed source subset)",
+    "upload_type": "software",
+    "license": "apache-2.0",
+    "description": "An Apache-2.0 source subset of the Lean 4 formalization of rational affine collision and the integer Erdős–Szemerédi sum–product bound. This deposit is not an autonomous build: RelativeBlockSampling.lean and RelativeDigits.lean are excluded from the licensed archive. For verification, use a full Git checkout at the exact linked revision, obtain the separately pinned Lean, Mathlib and Xihe Qiu dependencies as described in the reproduction instructions, and respect their respective terms. The verified proof source passed a clean Lean 4.34.1 build and literal theorem/dependency checks; only the standard axioms propext, Classical.choice and Quot.sound occur at the endpoints. The licensing and authorship update does not modify any Lean proof or dependency pin. This is not a claim of independent peer review or priority."
+  }
+}

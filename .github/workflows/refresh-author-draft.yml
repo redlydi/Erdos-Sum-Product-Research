@@ -1,0 +1,41 @@
+name: Build author-attributed v1.0.1 review draft
+
+on:
+  push:
+    branches: [release/rebuild-draft-v1.0.1]
+    paths: ['.github/workflows/refresh-author-draft.yml', '.github/release/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: erdos-szemeredi-v1.0.1-author-review
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'redlydi/Erdos-Sum-Product-Research' && github.ref == 'refs/heads/release/rebuild-draft-v1.0.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - name: Check out draft preparation tooling
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check out author-attributed source and proof baseline
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5643bfd8c13f40eacc0011bf9607d0afe95bf94d
+          fetch-depth: 0
+          path: author-tree
+          persist-credentials: false
+      - name: Install LaTeX and PDF inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Rebuild PDF and check the unpublished review assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/release/refresh-author-draft.sh "$PWD/author-tree" "${RUNNER_TEMP}/v1.0.1-review"
