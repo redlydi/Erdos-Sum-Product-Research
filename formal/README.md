@@ -12,6 +12,7 @@ The complete paper route is indexed in [proof dependencies](../docs/PROOF_DEPEND
 | [SlopesSpectralSelection.lean](SlopesSpectralSelection.lean) | Finite heavy/rare valuation-filter tree, rare-depth bound, weighted energy unrolling and extraction of a large leaf. Compiled and independently rerun under Lean 4.19.0; exit 0. | The one-step analytic norm inequality is a local premise; no Fourier layer construction or full Slopes proof is assumed. |
 | [SlopesRecordSelection.lean](SlopesRecordSelection.lean) | Finite orientation and common-high-cell selection, including actual triangular iteration and distinct cell addresses. Independently rerun under Lean 4.19.0; exit 0. | The near-ball and separating-record bounds are explicit local premises, not a proof of the arithmetic table. |
 | [SlopesValuationLayer.lean](SlopesValuationLayer.lean) | Signed rational p-adic least-layer repetition, finite collision cover, two-marked-slot Hölder and layer normalization. Independently rerun under Lean 4.19.0; exit 0. | The restricted character orthogonality identity and application to actual spectral frequencies remain to be connected. |
+| [SlopesIndexedOrthogonality.lean](SlopesIndexedOrthogonality.lean) | Orthogonality from normalized invariant measure and character separation; actual indexed signed-word integral/count identity and norm bound. Independently rerun under Lean 4.19.0; exit 0. | The actual dual/Haar construction and its character data are separate premises; not a full Slopes proof. |
 | [SlopesTriangularMass.lean (Astra, pinned)](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) | Finite decoding and collision cap; the source audit records exit 0. | The residue readings and their fiber bounds must still be constructed. |
 
 To check the new local finite module from a matching Lean/Mathlib workspace, run:
@@ -21,9 +22,12 @@ cd formal
 lake env lean SlopesSpectralSelection.lean
 lake env lean SlopesRecordSelection.lean
 lake env lean SlopesValuationLayer.lean
+lake env lean SlopesIndexedOrthogonality.lean
 ~~~
 
 The three reported theorems rare_depth, energy_from_leaves, and exists_large_leaf use only propext, Classical.choice, and Quot.sound. A root rerun against the same source confirmed exit code 0. The independent reruns of SlopesRecordSelection and SlopesValuationLayer likewise reported only these three standard axioms for all six printed theorems (exists_split, select, two_marked_holder, repeated_min, collision_cover, layer_square).
+
+The [combined local axiom-audit log](ac-local-audit-2026-12-18.log) records all 39 local theorem/axiom declarations from these four modules under the standard allowlist, not only the printed top-level results.
 
 The following sections document the separate external certificate and historical local modules. They are retained for reproducibility, not presented as the new AC-route proof.
 

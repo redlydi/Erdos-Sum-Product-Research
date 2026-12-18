@@ -1,0 +1,26 @@
+Lean 4.19.0 / Mathlib v4.19.0, combined local axiom audit, 18 December 2026.
+Command: python3 check-qiu.py --mathlib <matching mathlib workspace> SlopesSpectralSelection.lean SlopesRecordSelection.lean SlopesValuationLayer.lean SlopesIndexedOrthogonality.lean
+The four exact source blobs were downloaded from the project and run without source changes.
+--- SlopesSpectralSelection.lean
+'SlopesSpectralSelection.Tree.rare_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesSpectralSelection.Tree.energy_from_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesSpectralSelection.Tree.exists_large_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+QIU_AXIOM_AUDIT 25 local theorem/axiom declarations
+--- SlopesRecordSelection.lean
+'SlopesRecordSelection.exists_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesRecordSelection.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+QIU_AXIOM_AUDIT 4 local theorem/axiom declarations
+--- SlopesValuationLayer.lean
+'SlopesValuationLayer.two_marked_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesValuationLayer.repeated_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesValuationLayer.collision_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesValuationLayer.layer_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QIU_AXIOM_AUDIT 6 local theorem/axiom declarations
+--- SlopesIndexedOrthogonality.lean
+'SlopesIndexedOrthogonality.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesIndexedOrthogonality.integral_product_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesIndexedOrthogonality.count_le_norm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+QIU_AXIOM_AUDIT 4 local theorem/axiom declarations
+PASS: 4 files; only standard Lean axioms
+Process exit code: 0.
+Scope: checks explicit local theorems; no full AC/ES verification.
