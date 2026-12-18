@@ -4,10 +4,23 @@ title: "A spectral affine-collision proof of the integer sum–product bound"
 type: software
 version: 1.0.1
 authors:
-  - name: "redlydi/Erdos-Sum-Product-Research"
+  - family-names: Blondin
+    given-names: Ivan
+    affiliation: Independent Researcher
+    email: blondivan52@gmail.com
 repository-code: "https://github.com/redlydi/Erdos-Sum-Product-Research"
 keywords:
   - additive combinatorics
   - sum-product
   - affine collisions
   - Lean
+preferred-citation:
+  type: unpublished
+  title: "A spectral affine-collision proof of the integer sum–product bound"
+  authors:
+    - family-names: Blondin
+      given-names: Ivan
+      affiliation: Independent Researcher
+      email: blondivan52@gmail.com
+  year: 2026
+  version: 1.0.1

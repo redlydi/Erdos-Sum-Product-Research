@@ -1,5 +1,7 @@
 # A spectral affine-collision proof of the integer sum–product bound
 
+**Author:** Ivan Blondin (Independent Researcher). **Corresponding author:** [Ivan Blondin](mailto:blondivan52@gmail.com).
+
 This repository gives a Lean formalization of the two-fold Erdős–Szemerédi sum–product bound for positive integers. For every real $\varepsilon>0$, there is a constant $c_\varepsilon>0$, independent of the set, such that every nonempty finite $A\subset\mathbb Z_{>0}$ satisfies
 
 $$

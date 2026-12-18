@@ -31,7 +31,8 @@ licenses. Neither license applies by default to third-party material.
 - The restricted code archive is intentionally not a complete buildable
   distribution. The full verification checkout is described in
   [Reproducibility](reproducibility.md); do not infer a grant over that complete
-  checkout or submit the complete checkout as Apache-2.0.
+  checkout or submit the complete checkout as Apache-2.0. Git-generated source archives also omit both adapters through
+[.gitattributes](../.gitattributes); the Git verification checkout retains them.
 
 ## Suggested Zenodo records
 

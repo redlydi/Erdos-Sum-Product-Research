@@ -11,9 +11,9 @@ and its verification notes. Both snapshots retain their original commits,
 and the release branch descends from them. Other research refs were not
 modified.
 
-The repository identifier in [CITATION.cff](../CITATION.cff) attributes the
-artifact as a repository, not as a statement of individual scholarly
-authorship. Git metadata records the provenance of the changes. External
+The authorship and citation metadata for the scientific edition are in
+[CITATION.cff](../CITATION.cff). Git metadata records the provenance of
+the changes separately. External
 mathematical work is attributed separately in [Dependencies](dependencies.md)
 and in the [bibliography](../paper/references.bib). The project-wide licensing
 status is stated in [LICENSE](../LICENSE).

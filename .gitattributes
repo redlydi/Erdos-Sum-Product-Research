@@ -1,0 +1,4 @@
+# Keep unlicensed upstream-derived adapters out of generated release archives.
+# They remain in the Git verification checkout; see docs/licensing.md.
+/SumProduct/Arithmetic/RelativeBlockSampling.lean export-ignore
+/SumProduct/Arithmetic/RelativeDigits.lean export-ignore

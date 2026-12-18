@@ -14,8 +14,11 @@ elan toolchain install leanprover/lean4:v4.34.1
 bash scripts/verify.sh --cache --log-dir /tmp/sum-product-proof-evidence
 ```
 
-For a published release, check out its exact commit or use its source
-archive instead of the moving branch. Use a new or empty log directory
+For a published release, fetch and check out its exact commit or tag **in a
+Git clone** instead of using a moving branch. Git-generated source archives
+and the Apache-scoped distribution omit two rights-excluded adapters.
+These archives are not full verification checkouts; see
+[licensing and scopes](licensing.md). Use a new or empty log directory
 for each run. The script prints where it wrote the evidence. It
 materializes the committed Lake lockfile; there is no need to run
 `lake update`. The Mathlib prefetch is optional. Omitting `--cache` does
@@ -46,8 +49,8 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 The output is `paper/main.pdf` from the repository root.
 [Manuscript CI](../.github/workflows/manuscript.yml) checks the PDF
-separately and publishes a source archive, PDF, commit, and checksum list
-under the same revision. A successful PDF build is not proof verification;
+separately and preserves a source snapshot, PDF, exact commit and checksum
+list for that revision. The source snapshot has the same archive exclusions. A successful PDF build is not proof verification;
 consult the Lean workflow for that same commit.
 
 ## Release artifact
