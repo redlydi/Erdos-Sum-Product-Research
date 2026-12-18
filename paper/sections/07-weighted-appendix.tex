@@ -1,0 +1,236 @@
+\section{The weighted graph-to-board certificate}
+\label{app:weighted-certificate}
+
+This appendix records the finite witness bookkeeping behind
+Section~\ref{sec:reduction}. For a finite set \(A\subset\pos\), write \(n=|A|\).
+Throughout, a graph edge is an actual ordered pair of elements of \(A\), not a
+pair of independently chosen representatives of labels. We distinguish the
+scalar return sets \(T_0,Z_0\) from the graph's move palettes \(H,R\).
+
+\subsection{One common past, two actual edge partitions}
+
+Let \(\delta=1/b_0<\varepsilon\) for an integer \(b_0>1\), and set
+\(\lambda=\delta/16\) and \(\gamma=\delta^2/10^8\).
+The certificate uses natural logarithms, an integer \(s>32/\gamma\),
+\(J=2^s\), \(T_{\rm sm}=\gamma\log n\), and \(K=T_{\rm sm}/4\). For all
+sufficiently large \(n\),
+\[
+ \frac{4\log n}{s}\le \frac K2,\qquad K+1\le T_{\rm sm}/2,\qquad
+ 8\le e^{T_{\rm sm}},\qquad 8e^{T_{\rm sm}}\le n^\lambda.
+\]
+Use either the identity into the additive rationals or the identity into the
+group of positive rational units, written additively. For such an injection
+\(f\), let \(S_\ell=\sum_{j=1}^{\ell} f(a_j)\) and observe the list
+\(O_\ell=(f(a_j)+f(b_j))_{j\le\ell}\), where the \(a_j,b_j\) are
+independent uniform elements of \(A\). Write \(h_f(t)\) for
+the Shannon entropy \(H(S_{2^t})\), and \(c_f(\ell)=H(S_\ell\mid O_\ell)\).
+Coarsening \(O_\ell\) to \(S_\ell+\sum_j f(b_j)\) gives
+\[
+ c_f(2^t)\le 2h_f(t)-h_f(t+1).
+\]
+Here the right-hand side is the entropy of \((S_\ell,\sum_j f(b_j))\)
+minus that of their sum, with \(\ell=2^t\). Dividing by \(2^t\) telescopes
+in \(t\), and \(h_f(0)=\log n\). Summing for the two operations gives a common
+\(t<s\) for which the sum of the two conditional entropies divided by \(2^t\)
+is at most \(4\log n/s\).
+
+For each operation the increment \(c_f(i+1)-c_f(i)\) is the mean
+\(\KL(p_e\|Q_{o(e)})\), first over an actual length-\(i\) past and then over
+the independent current edge \(e=(a,b)\); \(o(e)=f(a)+f(b)\).
+Here \(p_e\) is the law of \(S_i\) given the observed past, translated by
+\(f(a)\), and \(Q_{o(e)}\) is the mixture of these laws over the full current
+output fiber. Telescoping the increments and averaging selects a common
+\(i<2^t\) and the very same physical past for both operations. The two
+nonnegative divergences have combined mean at most \(K/2\) over current
+edges. Thus the complement of
+\(E=\{e:\text{both divergences are at most }K\}\) has at most \(n^2/2\)
+edges. This is a finite mean-count bound; the two operations do not use
+separate favorable pasts.
+
+Within one output fiber, discard the portion of each \(p_e\) where
+\(\log(p_e/Q_{o(e)})>T_{\rm sm}\). The removed mass is at most
+\((\KL(p_e\|Q_{o(e)})+1)/T_{\rm sm}\): the negative part of the log-likelihood
+sum is bounded by the total mass of \(Q_{o(e)}\). Thus the retained
+subdistribution \(F_e\) has mass at least \(1/2\) and is bounded pointwise
+by \(e^{T_{\rm sm}}Q_{o(e)}\). Writing \(G=e^{T_{\rm sm}}\), there can be at
+most \(8G\) centers with pairwise overlaps \(\sum\min(p_e,p_{e'})\le G^{-2}\).
+Indeed \(\sum(\sum_e F_e)^2/Q\) is at least the square of the total mass
+and at most \(G\) per diagonal term and \(G^{-1}\) per ordered off-diagonal
+term, with sums restricted to \(Q>0\). A maximal packing yields actual
+centers in the fiber with overlap at least \(G^{-2}\) with every edge
+assigned to them. Label edges by the pair (output, center); both label
+budgets are at most \(8G\) times the corresponding output count.
+
+For the selected past, the law is the normalized integer multiplicity
+function of all matching past pairs. There are at most \(n^i\) such pairs:
+the first word and the list of outputs determine the second word.
+The two overlaps to a common center can be realized independently in
+the doubled count law for the difference of two past values, giving
+return fraction \(G^{-4}\) for the displacement between the original
+two edges. This is a single count law per operation, not a law fitted
+to each displacement. Copies of an atom \(z\) are encoded by
+\(z+jD\) in the additive case or by \(zD^j\) in the multiplicative case;
+one rational parameter \(D\) avoids all collisions among the finitely
+many encoded atoms, and equal indices carry the counted returns. Thus
+\(\card{T_0},\card{Z_0}\le n^{2i}\le n^J\). Keep as \(H\subset A-A\) and
+\(R\subset A/A\) all moves with return fraction at least \(p_0=n^{-6\gamma}\)
+in the corresponding scalar set. These contain all same-label moves
+because \(p_0\le G^{-4}\); \(R=R^{-1}\) and \(1\in R\) by reversing
+the return bijection. If both output counts are at most \(n^{2-\varepsilon}\),
+the numbers \(g_s,g_p\) of sum and product labels are at most
+\(n^{2-15\lambda}\).
+The Lean components are \texttt{SmoothingIIDWords},
+\texttt{SmoothingIIDGlue}, \texttt{SmoothingGroupMoves}, and
+\texttt{SmoothingRationalGraph}.
+
+\subsection{A retained bin and its genuinely weighted kernels}
+
+The full partner ball of \(y\in A\) is \(\mathcal B(y)=A\cap yR\).
+Put \(t_{\rm bin}=\lceil 1/\lambda\rceil\). Among its \(t_{\rm bin}+1\)
+power bins choose \(D\) meeting the most edges on the second coordinate.
+The bin has a common exponent \(\mu\) with
+\(n^\mu\le|\mathcal B(y)|\le n^{\mu+\lambda}\) for \(y\in D\).
+Delete whole first-coordinate rows below \(d=\lceil n^{1-\lambda}\rceil\).
+The remaining graph \(F\) satisfies
+\[
+ |E|\le(t_{\rm bin}+1)(|F|+nd),\qquad
+ |F|\ge c n^2,\quad c=\frac{1}{4(t_{\rm bin}+1)}
+\]
+for large \(n\), and its nonempty rows have degree at least \(d\).
+Maximal disjoint full balls with centers \(c_1,\ldots,c_g\in D\) have
+\(g\lceil n^\mu\rceil\le n\); every \(y\in D\) has one assigned center
+\(c_j\) with \(y/c_j\in RR\). Both assertions use the full balls in \(A\),
+not balls recomputed after taking the bin. In particular
+\(g\le n^{1-\mu}\) and \(g\le n\).
+
+Let \(U=\lfloor n^{\mu+\lambda}\rfloor\) and put
+\[
+ d_R(r)=\card{\{y\in D:y/r\in D\}},\qquad
+ d_H(h)=\card{\{y\in D:y-h\in D\}} .
+\]
+Then \(\sum_{r\in R}d_R(r)\le |D|U\), by counting ordered pairs in
+\(D\times D\) and bounding the choices of the second point inside each
+full ball. Use \(N=\lfloor n^{3\lambda}\rfloor\) and \(S=8gN^3\).
+If \(N\) nonzero \(h\in H\) have \(d_H(h)>S\), each chosen \(h\) gives
+\(gN^2\) pairs \((y-h,y)\) whose endpoints are globally distinct:
+before any choice fewer than \(2gN^3\) endpoints have been used, each
+forbidding at most two pairs in that row. The assigned centers are
+the Shifts gauges. Otherwise there are fewer than \(N\) such shifts;
+discard their transitions and the additive diagonal.
+
+On the first coordinates of \(F\), set \(\pi(x)=\deg_F(x)/|F|\).
+A step samples one incident edge uniformly, then another edge uniformly
+in its same sum or product class; it is deleted if the class has size
+below \(T=\lceil n^{14\lambda}\rceil\). The flow of each ordered
+pair of edges in a retained class of size \(L\) is \(1/(|F|L)\).
+This is symmetric under reversing the edge pair, also after the fixed
+additive deletions since \(d_H(h)=d_H(-h)\). Both resulting kernels
+satisfy detailed balance with the same \(\pi\), but are
+\emph{substochastic}. The discarded small classes carry \(\pi\)-mean
+row loss at most \(g_sT/|F|\) or \(g_pT/|F|\), respectively.
+The additive diagonal costs at most \(1/T\) per row: equal owners and
+equal sums force equal partners. For non-diagonal steps the edge-pair
+counts from \(x\) to \(x+h\) or \(rx\) are bounded by \(d_H(h)\) or
+\(d_R(r)\) respectively; the partner is uniquely determined by the
+conserved output and the first partner. Thus the retained additive
+kernel is bounded entrywise by \(P_* = S/(dT)\), and the multiplicative
+one at ratio \(r\) by \(w(r)=d_R(r)/(dT)\). In particular
+\[
+ w_{\max}=\frac{|D|}{dT},\qquad
+ \sum_{r\in R}w(r)\le \frac{|D|U}{dT}.
+\]
+The cost of deleting the fewer than \(N\) bad additive shifts is at
+most \(Nw_{\max}\) per row. These are counts of ordered physical edge
+pairs with their actual weights, not counts of label pairs.
+
+\subsection{Adaptive censorship and the two survival estimates}
+
+One round first multiplies by \(r\in R\) and then adds \(h\in H\).
+For a chronological multiplier prefix \(r_1,\ldots,r_j\), let
+\(V_0=\{0\}\) and \(V_\ell=r_\ell V_{\ell-1}+H\).
+At that prefix call \(r\) bad if for \emph{some} \(z\in\Q\) there are more
+than \(C_*=4N^3\) pairs \((v,h)\in V_j\times H\) with \(rv+h=z\).
+This tests all targets \(z\), not just the value at the current vertex.
+If a positively weighted prefix with \(j<k\) has at least \(N\) bad
+ratios, choose \(N\) such ratios and a target \(z\) for each. The corresponding
+points \((v,-h)\) are on \(y=rv-z\), with no repetition on either coordinate
+within any row. Greedily choose \(N^2\) per row, making each coordinate
+globally injective: the two coordinates of each previous point exclude
+at most two choices in the next row. This is the Slopes branch.
+
+If that branch does not occur, delete all bad multiplicative steps
+adaptively. For each positively weighted prefix there are fewer than
+\(N\) such ratios, hence an extra row loss at most \(Nw_{\max}\).
+Let \(K_\ell\) be the fixed balanced subkernel at half-step \(\ell\)
+and \(\nu_\ell\) the vertex marginal of the adaptively surviving histories
+started at \(\pi\). The adaptive rule only removes mass, so
+\[
+ \nu_{\ell+1}(y)\le \sum_x\nu_\ell(x)K_\ell(x,y)
+ \le \pi(y)\sum_x K_\ell(y,x)\le\pi(y).
+\]
+The middle inequality is inductive and uses detailed balance.
+As a result, the base row loss is paid in \(\pi\)-mean and additional
+uniform row loss is paid against surviving mass at most one. Nothing
+is renormalized and no stationary law is asserted for the adaptive
+process. The total \(2k\)-step survival mass is at least one minus the
+sum of the respective half-step losses
+\[
+ \frac{g_pT}{|F|}+Nw_{\max},\qquad
+ \frac{g_sT}{|F|}+\frac1T+Nw_{\max}.
+\]
+Each tends to zero, uniformly in the chosen bin: it is bounded by
+\((2/c)n^{-\lambda}+n^{-14\lambda}+2n^{-10\lambda}\).
+
+Conversely, fix the actual start, endpoint and the complete \(k\)-term
+ratio word. Subtract the initial point multiplied by the product of those
+ratios from the endpoint. Working backwards from the remaining residual,
+one has at most \(C_*\) predecessor-residual/shift choices at each round
+by the censorship test. The actual starting vertex and the recovered
+ratio/shift word determine all intermediate vertices. The conditional
+weight per resulting path is at most \(P_*^k\prod_{\ell=1}^k w(r_\ell)\).
+Summing over ratio words, over at most \(n\) endpoints, and over the starts
+with total initial mass one, bounds survival above by
+\[
+ n\biggl(C_*P_*\sum_{r\in R}w(r)\biggr)^k
+ \le 32^k n^{1-7k\lambda}.
+\]
+Indeed \(dT\ge n^{1+13\lambda}\) and
+\(32gN^6|D|U/(dT)^2\le32n^{-7\lambda}\): the bin exponent \(\mu\)
+cancels exactly. No factor for the number of starts or for naming
+history-specific bad sets appears. With \(k=4b_0\), \(7k\lambda=7/4\).
+The upper bound is less than \(1/2\) for large \(n\), whereas the lower bound
+is greater than \(1/2\). The certified finite implementation is in
+\texttt{GraphBinPrune}, \texttt{UniformGraphWalk},
+\texttt{AdaptiveSurvival}, \texttt{ActualWalkCensor},
+\texttt{ActualWalkMain}, and \texttt{BinnedMargin}.
+
+\subsection{Exact return budgets}
+
+A Shifts layout gives a board of size \(|T_0||Z_0|^4\) and return fraction
+at least \(p_0^5\): each of the two normalized endpoints factors in \(RR\),
+and the shift uses \(H\). A Slopes branch at a prefix of length \(j<k\)
+uses the same \(j\) scalar coefficients for all abscissae, obtained by
+expanding \(r_jV_{j-1}+H\) through \(V_0=\{0\}\). For each point choose
+one expansion; its ordinate lies in \(-H\) and its slope lies in \(R\).
+This yields a board of size \(|T_0|^{j+1}|Z_0|\) with fraction
+\(p_0^{j+2}\). In these product lifts one must preserve the full tuple
+count: the certificate uses injective finite noise encodings of the
+additive linear forms and the multiplicative product forms, preserving
+the stated returns on the same board. It does not substitute the set
+of scalar products or linear sums for the tuple domain.
+
+Both layouts therefore give \(|W|\le n^{(k+1)J}\) and
+\(p\ge n^{-6(k+1)\gamma}\), with \(g\le n\le N^B\) for \(B=8b_0\)
+eventually. The common-move collision estimate
+(Lemma~\ref{lem:returns}) gives energy at least \(p^{2m}/|W|\)
+for \emph{every} probability law on this layout. Choose the fixed AC moment
+after \(B,k,J\) but before letting \(n\) grow, requiring
+\(m\ge 4{,}000{,}000\,b_0(k+1)J\). For \(\rho=1/300000\),
+\[
+ 12(k+1)\gamma+(k+1)J/m <6\lambda\rho .
+\]
+The positive exponent margin absorbs the fixed loss from
+\(N\ge\tfrac12 n^{3\lambda}\). Hence this lower bound eventually
+exceeds the upper bound \(N^{-2\rho m}\) for the law supplied by AC.
+The final two comparisons are checked in \texttt{BinnedCalibration},
+\texttt{FixedMomentReal}, and \texttt{PhysicalReturn}.

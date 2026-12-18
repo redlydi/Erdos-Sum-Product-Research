@@ -1,0 +1,50 @@
+\section{Formal verification in Lean}\label{sec:verification}
+
+The layout arguments take the named arithmetic interfaces of
+Section~\ref{sec:arith} as inputs, and the integer reduction takes
+the affine-collision assertion as input. For the complete certificate
+these inputs are supplied by checked proofs. Qiu's prime-covering and
+Laurent-cancellation theorems supply the congruence bound; prime
+covering also supplies the monomial count. The sampling and
+digit-profile adapters are finite. The resulting Slopes and
+Shifts theorems are combined at a common fixed moment. No arithmetic
+interface, affine-collision hypothesis, or external sum--product
+conclusion is an assumption of the integer theorem.
+
+The comparison source is revision
+\href{https://github.com/redlydi/Erdos-Sum-Product-Research/tree/856869244f76ae1c922bcdc788384b4d623ff551}{\texttt{856869244f76}}
+\cite{affine-proof-baseline}. The replay configuration specifies Lean
+4.34.1 \cite{lean4-2021}, Mathlib
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b723b8}}
+\cite{mathlib-2020}, and Qiu v11 at
+\href{https://github.com/jxzd123452/erdos-52-lean/tree/67a22bf6cdb6f6bd178eb767e6d0948750d474d6}{\texttt{67a22bf6cdb6}}
+\cite{qiu-lean-v11}. In the reorganized repository, the root
+\texttt{lake-manifest.json} fixes the dependency revisions, and
+\texttt{SOURCE.sha256} records the Lean source inventory.
+
+The baseline workflow \cite{affine-proof-verification} records exact-type
+checks and a transitive proof audit. The corresponding declarations
+in the current interface are
+\begin{flushleft}
+\nolinkurl{AffineCollision.affineCollision_closed}\\
+\nolinkurl{SumProduct.erdos_szemeredi_integers}\\
+\nolinkurl{SumProduct.erdos_szemeredi_positive_integers}
+\end{flushleft}
+For these three conclusions the baseline traversed \(110\,482\), \(111\,163\),
+and \(111\,164\) declarations, respectively. The permitted axioms are
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound};
+the audit also verifies use of the required proof path and exclusion of
+finished external estimates. The current verification procedure is
+described in the repository's verification and reproducibility notes.
+These checks concern the precise formal types, not arbitrary variants
+of the layouts or the validity of every statement of exposition.
+
+\subsection{Acknowledgments and AI disclosure}
+The external mathematical and software inputs are attributed in
+Section~\ref{sec:arith} and in the bibliography. AI systems provided
+substantial assistance with mathematical exploration, proof
+development, formalization, technical verification, and preparation of
+this manuscript. No independent human peer review of this edition has
+been verified. A machine certificate does not establish research
+priority or certify the correspondence of every passage of prose to
+its formal counterpart.

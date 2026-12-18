@@ -1,0 +1,72 @@
+\section{Shifts from the monomial-record bound}\label{sec:shifts}
+
+We prove the Shifts assertion as an implication from the monomial-record
+bound of Section~\ref{sec:arith}. Fix a row of shift \(h\ne0\). On the
+uniform row law its additive coordinate is constant and does not affect a
+collision. Apply the two-coordinate convolution ratio calculation to the
+normalized endpoints. If the row fails, \(e_m\ge p^{2m}\) with
+\(p=N^{-\rho}\), at least \(p/2\) of its physical edges have pairing
+at least \(p/2\) for the same two normalized convolution vectors.
+The square-law projection yields overlap at least \(p^2/16\) for each
+endpoint move on the corresponding one-coordinate projected law.
+
+Let \(L=bN^2\le N^{B+2}\) be the number of row addresses. Exact counts
+give a denominator at most \(2L^{4m-2}\) for each projection. Form their
+product law, push it to the multiplicative group by \((u,v)\mapsto uv\),
+and lift integer counts as before. Acting in just one factor witnesses
+the same overlap before pushforward, so both types of good endpoints
+are \(\theta\)-popular on this one positive set \(Z\), where
+\(\theta=1/100000\) and \(\card Z\le N^{10(B+2)(m+1)}\) for large \(N\).
+
+Make a bipartite multigraph on the two copies of the \(b\) gauge indices,
+keeping the \(s\ge (p/2)bN^2\) good physical edges. Iteratively delete
+vertices of current degree below \(s/(4b)\). The deletion loses at most
+\(s/2\) edges, so a nonempty graph of minimum degree at least \(s/(4b)\)
+remains after ignoring inactive vertices. Starting at a fixed left
+vertex, walk \(q=B+2\) steps through this graph. In each traversal
+write \(u_i,v_i\) for the normalized departure and arrival endpoints,
+\(\epsilon_i=(-1)^{i+1}\), and \(C_i\) for the gauge of the current
+vertex divided by \(h\). The edge equation is
+\begin{equation}\label{eq:gaugerecur}
+ C_i=(u_i C_{i-1}+\epsilon_i)/v_i .
+\end{equation}
+This holds for either sign of \(h\), with nonzero \(C_i\).
+
+Expand the current \(C_i\) recursively as a sum, starting with the
+one term \(C_0\). Require no nonempty zero subsum. Given a valid history,
+the old terms at the next step are multiplied by \(u_i/v_i\); only
+a sum including the new term \(\epsilon_i/v_i\) can vanish.
+For each nonempty sum \(S\) of the old terms this prescribes
+\(u_i=-\epsilon_i/S\). There are at most \(2^i\) exclusions, and each
+removes at most one edge at the known gauge vertex: the raw endpoints
+are injective and division by a fixed gauge preserves injectivity.
+There are thus at least \(N^{2-\rho}/16\) valid continuations at
+each of the fixed \(q\) steps for large \(N\). At most \(b\) terminal
+vertices are possible, so fix one carrying
+\[
+ M\ \ge\ b^{-1}(N^{2-\rho}/16)^q
+\]
+walks, with scaled gauge \(C_q=D\) fixed. For the \(2q\)-vector
+of traversed normalized values use the Laurent record
+\[
+ U_0=\prod_i u_i/v_i,\qquad
+ U_i=v_i^{-1}\prod_{j>i}u_j/v_j\quad(1\le i\le q).
+\]
+Equation \eqref{eq:gaugerecur} gives
+\((C_0/D)U_0+\sum_i(\epsilon_i/D)U_i=1\).
+No nonempty proper subsum of these terms and \(-1\) vanishes:
+for a subsum without \(-1\) use the maintained condition, and for
+one with \(-1\) use its complement. Ordered records recover ordered
+walks: \(u_1=U_0/U_1\) and \(u_i=v_{i-1}U_{i-1}/U_i\) thereafter,
+and at the current vertex \(u_i\) determines the physical edge and
+\(v_i\). All record variables are popular on the one set \(Z\).
+Thus the monomial bound with \(t=2q\), \(\xi=1\), gives
+\(M\le N^{4q\theta+1}\), whereas
+\((2-\rho)q-B>4q\theta+1\). This contradicts large \(N\).
+
+The argument applies to a fixed row, with the size threshold uniform
+in the rational data and in \(b\le N^B\). For the original Shifts
+assertion one only needs a single eligible row. To use its law on all
+physical addresses, put zero mass off that row; no labels or sample
+multiplicities are changed. Under the named interfaces the maximum of
+the two layout thresholds then works for the very same fixed \(m\).
