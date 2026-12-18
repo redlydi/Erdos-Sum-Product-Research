@@ -81,6 +81,12 @@ import SlopesBlockSelection
 import SlopesFiberMargin
 import SlopesNormalizedCongruence
 import SlopesRecordSelection
+import SlopesSpectralBias
+import SlopesSpectralStop
+import SlopesSpectralUnion
+import SlopesStaticCatalogue
+import SlopesStopCalibration
 import SlopesTriangularMass
-
-/-! Build umbrella for all checked local modules. This import is not a proof of the open final theorem. -/
+import SlopesValuationPartition
+import SlopesValuationSplit
+import SlopesValuationTree
