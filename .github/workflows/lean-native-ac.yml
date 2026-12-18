@@ -1,0 +1,53 @@
+name: Native Lean rational AC and integer endpoint
+
+on:
+  push:
+    branches:
+      - research/dot3-slopes-extraction
+    paths:
+      - formal/ac/**
+      - formal/native-ac/**
+      - formal/qiu-interface-v11/**
+      - formal/qiu-v11/**
+      - .github/workflows/lean-native-ac.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dot3-native-ac-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Qiu arithmetic sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir qiu-v11-native
+          curl --fail --silent --show-error --location --retry 2 \
+            https://codeload.github.com/jxzd123452/erdos-52-lean/tar.gz/67a22bf6cdb6f6bd178eb767e6d0948750d474d6 \
+            | tar --extract --gzip --directory qiu-v11-native --strip-components=1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: qiu-v11-native
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Build and verify standalone arithmetic
+        shell: bash
+        run: bash formal/qiu-v11/replay-arithmetic.sh qiu-v11-native
+      - name: Clean native Lake build and exact proof audit
+        shell: bash
+        run: bash formal/native-ac/replay.sh qiu-v11-native
