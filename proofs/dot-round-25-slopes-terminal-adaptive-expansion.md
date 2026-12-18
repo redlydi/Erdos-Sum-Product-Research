@@ -28,7 +28,7 @@ Fix one such \(t\). Allow ANY retention \(0\le w\le1\) on the actual \(P_t\) wor
                   \le \beta^{-1}(\log N)^{1/2}N^{\rho_j k}
                                      \Pr_{\rm iid}(A)^{1/2}.             \tag{2}
 \]
-Here the hypothetical iid law uses \(k\) original uniform labels, with \(t,w\) treated as fixed parameters; there is no assertion that the retained law is iid. This holds uniformly over every retention, event and terminal-dependent prediction fixed before testing the sampled word. No union over adversaries is needed. A finite catalog of adaptive masks can be union bounded, as usual.
+When using complement-measurable forecast dependence in (3), count ALL slots it reads in the stated k-slot test (or charge a separate catalog): the other random slots of the positive word are not free. The hypothetical iid law uses \(k\) original uniform labels, with \(t,w\) treated as fixed parameters; there is no assertion that the retained law is iid. This holds uniformly over every retention, event and terminal-dependent prediction fixed before testing the sampled word. No union over adversaries is needed. A finite catalog of adaptive masks can be union bounded, as usual.
 
 In particular, given \(r\) exposed slots and \(k-r\) hidden slots, a rank \(d\) finite-catalog mixed linear prediction with joint address count \(N^\gamma\) on the hidden slots (including complement-measurable forecast dependence as in the companion note) has retained success probability at most
 \[
