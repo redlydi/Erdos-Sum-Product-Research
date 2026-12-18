@@ -1,0 +1,46 @@
+# Dependency map and source snapshot
+
+18 December 2026. **Conditional paper chain.** The conclusions below use a small number of very recent preprint statements. The distinction between proving an implication, accepting the stated inputs and independently verifying the arithmetic is essential. The new proof has not received an independent review.
+
+## Logical order
+
+1. **V** is the rational, degree-one truncated height inequality. For fixed smooth projective integral $X/\mathbb Q$, reduced simple normal crossings divisor $D$, big line bundle $A$, fixed proper model away from finitely many places and rational $\tau>0$, outside a proper closed subset containing $D$ it asserts
+$$
+ h_{K_X+D}(x)\le \sum_{p\notin S,\ x\bmod p\in D}\log_2 p+\tau h_A(x)+O(1).
+$$
+   The [OpenAI preprint, Theorem A](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L225-L298) states an unconditional theorem with this specialization. Set $K=F=\mathbb Q$, $r=1$, so $d(F)=0$. Projective implies proper, SNC gives geometric normal crossings. Projective height presentations come from twisting by an ample power, and any changes of model affect only finitely many good-prime tests. The contribution at a crossing is counted once. Divide natural-log heights and prime sums by $\log 2$. Neither an effective version nor uniformity over varieties is required. [MIT check at d8a83e95f278](https://math.mit.edu/~drew/vojta/) reports successful verification of the Lean challenge statements, and explicitly separates their interpretation from code verification. No part of AC is certified by that report.
+2. [Xihe Qiu, v1, DOI 10.5281/zenodo.25202122](https://zenodo.org/records/25202122/files/Qiu-Sum-Product-Vojta-v1.pdf) assumes V as (5.1). Sections 5–7 give the covering, linear-equation entropy and successive monomial records (Proposition 7.1). Sections 8–9 use cancellation of a fixed Laurent polynomial and the record estimate to obtain simultaneous congruences (Theorem 9.1). Both arithmetic inputs are **conditional on V as stated in that paper**. Theorem 10.1 (sampling, proved in §§10–12) and Corollary 13.2 (valuation patterns via digit comparison) are **unconditional finite lemmas**. See [Slopes](final-unrestricted-rational-slopes.md) and [AC](final-affine-collision-theorem.md) for precise versions used. The auxiliary results precede and do not require the intersection and fixed-difference estimates. The spectral selection and final Plancherel count replace the intersection conclusion. Neither Qiu (2.3), (2.4), his Theorem 1.1 nor an external ES result is a node here.
+3. **Slopes.** The original uniform joint moment gives one common spectral density and popular slope and translation sets. The table and digit lemmas control the primes on a retained set. The same density forces a lower moment for every secant subset. Theorem 9.1 then controls every relevant residue fiber at target zero. The signed block selection and triangular Fourier bound give incompatible estimates for spectral mass. Auxiliary lengths are fixed after the original moment. [Lean code](../formal/SlopesTriangularMass.lean) covers the finite decoding bound only.
+4. **Shifts.** Use the physical gauge walk from [DOT-1 XXVII](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/71eacbed46bcfa65181f1f30ee3bfdaaba9d90b1/proofs/dot-round-27-shifts-weighted-physical-restriction.md) with Proposition 7.1 on one block. It uses no Slopes statement, only the elementary norm-ratio construction common to both. The older weighted claim goes through [Goel v1, Corollary 4.5, §5.4](https://hexagonmath.org/pdf/2612.01634v1), conditional there on a truncated Vojta input. It is not required by the shorter proof. The two physical laws work at every fixed moment, hence give the same unbounded sequence for each $B$.
+5. **ES.** [The complete-pair proof](final-erdos-szemeredi-proof.md) proves the necessary smoothing and walk steps directly. Its source is the finite part of the [graph note](astra-cube-graph.md) together with the [original AC reduction](affine-collision-test.md). It does not import the graph note's arithmetic inputs or the converse section of the AC note. The implication AC to ES has no height premise of its own.
+
+Thus accepting the cited Theorem A and auxiliary preprint results as stated supplies all premises of the paper argument. The conservative status reflects the lack of independent review of the new deduction and of a full verification of those external steps here. There is no conjecture about Freiman ranks or hidden independence in the list of premises.
+
+## Earlier research and the route change
+
+The [DOT-3 rounds](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/d44f2d12e7cf8596d0db416b4d5fe15dca0553bb/proofs/dot3-global-extraction-status.md) give rooted shattering and conditional cofactor and determinant restrictions. [Round III](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/d44f2d12e7cf8596d0db416b4d5fe15dca0553bb/proofs/dot3-r3-global-extraction-status.md) obtains a true common direction space from backward counts in the exact deformation quotient. Two seeds can already realize maximal richness in a passing example. The quotient does not bound numerical heights. Prescribed copied terminals require Jensen losses and pinned supports. Triangular offsets charge dimension, physical ranks charge independent short repairs, and affine swaps can change noncommutative products within a single native terminal. None implies a short common offset schedule.
+
+[DOT-1 XXX](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/71eacbed46bcfa65181f1f30ee3bfdaaba9d90b1/proofs/dot-round-30-status.md) gives simultaneous row-disjoint banks under all-law failure. Their long codes need not identify cheap numerical products. The companion oracle needs actual rare priors, and formal secant classes can retain arbitrary scalar heights. The [simultaneous repair example](astra-simultaneous-flat-repair-barrier.md) rules out replacing pair concentration by availability of witnesses. No implication from the pencil and banks alone is asserted here. The alternative route keeps information about all the genuine input addresses through the same convolution vectors. The short-interval, geometric, hypercube, private-prime, numerical and raw-Shifts investigations are not used as unrestricted theorems.
+
+## GitHub snapshot
+
+All 16 pre-existing refs were enumerated. The three supplied reference heads agreed exactly. There was no later delta on those three refs when checked. The dedicated research branch starts at 17974561, which contains the original AC test. No other ref was modified.
+
+| Branch | Pinned commit |
+|---|---|
+| `cursor/ac-audit-synthesis-2446` | [3f737492](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/3f737492d6c85d4060d6e390112ee42235678dca) |
+| `cursor/ac-computational-lab-8173` | [4f3491b1](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/4f3491b1d8265f7a4e7cec968c2e43a72a28fe85) |
+| `cursor/direct-es-without-ac-fd3b` | [ef6bdff0](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/ef6bdff0ed2e1254ab48d79b1e4e6010b688a6d0) |
+| `cursor/direct-slopes-ag-incidences-878a` | [7ee3892d](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/7ee3892d3458419ba57094c8f54d0818e0144752) |
+| `cursor/integer-ac-rigidity-128d` | [8e77f792](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/8e77f792fc45cb0c58b921a1577bb5d0dd50e1fc) |
+| `cursor/joint-terminal-mass-18be` | [a02378e7](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/a02378e7e3b8c9805e111c1a9c86a77de0985d3f) |
+| `cursor/non-ac-sum-product-bcd1` | [b3487564](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/b3487564ac92ec4b859e8a13c94394599f589cee) |
+| `cursor/round-28-line-audit-5dce` | [c00c2caf](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/c00c2caff29cf0de8a592c81a7fd6262db9e80b4) |
+| `cursor/slopes-ac-barriers-0250` | [22a3fbd1](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/22a3fbd1b9ac600c302b1a9ada431651fe1c9959) |
+| `cursor/slopes-valuation-dichotomy-8b79` | [a7069ff4](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/a7069ff428ebfe0e5af34dd5039eb64c92681ffd) |
+| `main` | [3d28d6e9](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/3d28d6e9fb0539e7bfc2b1b1bb48cbbc235f663d) |
+| `research/astra-breakthrough` | [17974561](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/1797456148919e17e7836134fda51b8727096a0b) |
+| `research/dot2-algebraic-spectral` | [cfa8c2ab](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/cfa8c2ab8243278fbded0776f522eebb19176dbd) |
+| `research/dot3-slopes-extraction` | [d44f2d12](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/d44f2d12e7cf8596d0db416b4d5fe15dca0553bb) |
+| `research/grok-independent` | [17974561](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/1797456148919e17e7836134fda51b8727096a0b) |
+| `research/sum-product-investigation` | [71eacbed](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/71eacbed46bcfa65181f1f30ee3bfdaaba9d90b1) |
