@@ -1,0 +1,42 @@
+# Slopes XXIV: universal single-record repairs do not imply high collision energy
+
+**Proved counterexample to a support-only converse, not to Slopes.** The signed one-target conclusion in pin-free quadrature admits a strikingly strong geometric mimic. Fix $D=150000=1/(2\rho)$, take any fixed integer $T\ge10D$, put $m=D+1+8T$, $c=2m-1$. There are arbitrarily large full rational instances on $N=M^D$ slopes, $Q=N^2$ points per row, admitting
+\[
+ L=\lceil N^{2\rho}(\log N)^6\rceil,\qquad
+ K=\left\lfloor N/(cL\log N)\right\rfloor
+\]
+rounds of $c$ disjoint $L$-row books (one true point per row, all rows across all rounds and slots distinct), in which **every actual physical record, in every round**, is the signed aggregate of one entry per slot with $m$ plus and $m-1$ minus signs. Nevertheless
+\[
+ E_j(U)\le (j!)^D N^{-j}\qquad(j\ge1)
+\]
+for the uniform law and every fixed $j$. For any fixed positive $j$-word terminal, at most $j^D$ distinct original row names can occur in *any* positive $j$-representation. Thus common **positive** terminal recovery in $K\to\infty$ disjoint rounds is impossible here, and relative multiplicity on randomly sampled dictionaries is not asserted. Arbitrarily large fixed $m$ occur.
+
+## Numeric rows and disjoint address lines
+
+Use a distinct prime $p_{j,i}$ for every $1\le j\le D$, $1\le i\le M$, all $\le M^2$ for sufficiently large $M$ by the elementary Chebyshev bound. The rows have slopes $r_{\boldsymbol i}=\prod_j p_{j,i_j}\le N^2$. Distinct words of row names are counted in their honest numerical product group, not a surrogate. Given the left $j$-tuple of a collision, for each coordinate the multiset of right prime indices must be the same; there are at most $j!$ ordered choices per coordinate. This proves the claimed energy bound even without the planar conditions. Every row that could occur on the right chooses one of at most $j$ values per coordinate, proving the positive-terminal obstruction.
+
+A coordinate line of orientation $j$ in $[M]^D$ has all coordinates other than $j$ frozen, and all $M$ choices on $j$. We need only a constant (depending on $D,T$) number of line families, and one line from each family in every round. Partition a portion of the alphabet into this many disjoint chunks of size $\asymp_{D,T}M$, plus a disjoint center chunk. For a family of fixed orientation, choose its frozen coordinates from its own chunk: it has $\gg_{D,T}M^{D-1}$ pairwise disjoint lines. Lines from distinct families are disjoint even if their orientations differ, since $D\ge3$ leaves a coordinate frozen in both; there their chunks differ. Choose a new line in each family in each round; $K=o(M^{D-1})$. From the center chunk to the power $D$, take $D+1$ new center rows $\boldsymbol t^u$ per round, coordinatewise distinct **in that round**. There are enough: previously used centers delete $O_D(K)$ candidates and already selected centers in the current round delete $O_D(M^{D-1})$, out of $\gg_D M^D$ (constants may also depend on $T$). Centers are disjoint from all line families.
+
+## The true signed words
+
+*Slope part, $2D+1$ slots.* For each center $u$ allocate one axis line in each orientation $j$ (separate families). Use the center once positively. On each of its $D$ lines choose the target index $i_j$ positively and the baseline $t^u_j$ negatively. Since at most $D$ centers share any coordinate with a specified target, choose a center $u$ for which every $i_j\ne t^u_j$. The positive and negative slot books are disjoint: the positive one contains the line except its baseline; the negative one contains only the baseline. Union the corresponding slot books over $u$, and put the centers in one common positive slot. For each selected word its product is exactly $r_{\boldsymbol t^u}\prod_j(p_{j,i_j}/p_{j,t^u_j})=r_{\boldsymbol i}$. For now prescribe raw $x$ and $y$ on each slope line by the same function $d\mapsto d$ of the running index, and raw $x=y=0$ at the centers. Constant tags on entire lines can be added independently to either coordinate: they cancel in the slope-line differences. After tagging the resulting planar output $(x_*,y_*)$ is bounded in absolute value by $O_D(N^2+DM)$.
+
+*Independent planar digits, $16T$ slots.* Write $B=M-1$, $H=B^T-1$. A product-neutral rectangle uses two fresh parallel lines $A,B'$ of orientation $1$, in separate families. Use index $M$ as common baseline; variable $d=1,\ldots,M-1$ addresses digit $a=d-1\in[0,B-1]$. The four-term signed word
+\[
+     A(d)+B'(M)-B'(d)-A(M)
+\]
+has identity numeric slope product regardless of the frozen coordinates. Place each of its four roles in a separate book; a baseline is excluded from that line's variable book. For an $x$-digit of place $t$ set raw abscissae for $d<M$ to $d+aB^t$ on $A$ and $d$ on $B'$, raw ordinate to $d$ on both, and raw coordinates at $M$ to zero. This word reads precisely $(aB^t,0,1)$, regardless of subsequently added line tags. Swap the two coordinates for a $y$-digit, and reverse all four signs for a negative digit. The coordinate lists within each individual line are injective, including its baseline. For each of $x$ and $y$ allocate one positive and one negative rectangle at every place $0,\ldots,T-1$, using $4T$ rectangles. Independently these slots encode every pair of integer displacements in $[-H,H]^2$. The overall sign imbalance is $+1$ and the word length is $2D+1+16T=2m-1$, so there are exactly $m$ positive slots.
+
+## Physical distinctness, self-coverage and full row padding
+
+Prescribe one marked point on every source line and center row as above. Treat a whole line as one finite set of at most $M$ values in each coordinate, and a center as a singleton. Add a separate positive integer tag to the abscissae of each line or singleton, and another to the ordinates, so these lists are disjoint in each coordinate. This can be done with tags at most $NM+2$: fewer than $N$ values have been used, so at most $NM$ translations cause a clash. Distinct ordinate tags need not equal abscissa tags. Give every as yet unmarked original row a singleton of raw values $(0,0)$ and tag it the same way. On each row of numeric slope $r$ the marked pair $(x_0,y_0)$ determines the actual intercept $y_0-rx_0$.
+
+Append $Q-1$ integer points to every row as $(x_0+u,y_0+r u)$, greedily choosing $1\le u\le3N^3$ each time. At each step fewer than $2N^3$ values are forbidden by either an existing abscissa or ordinate, since $r\ne0$. All actual $N^3$ records have globally distinct abscissae and globally distinct ordinates. Each coordinate of every record is positive and at most
+\[
+       B^T-B^{T-1}+O_D(NM+M+N^5).
+\]
+Indeed the maximum place contribution is $(B-1)B^{T-1}$ and $r\le N^2$. On the slope-word portion, tags cancel except one small center tag, so $|x_*|,|y_*|\le NM+2+DM$. As $T\ge10D$ the margin $B^{T-1}$ exceeds all these polynomial errors for large $M$. Consequently the **full set of records, including the digit carriers' own marked points and all their padding**, satisfies $|x-x_*|,|y-y_*|\le H$ in every round. The neutral digit slots finish the exact true signed recovery of every record.
+
+Each role uses $O_D(M)\le L$ rows. Pad each slot book to size $L$ using marked points of globally unused rows; $KcL\le N/\log N$ and all designated variable/baseline rows or centers are included in some role, so this is possible without touching any row twice. Assigned words remain valid. One can give every target at least $M-1$ different words, if desired, by adjoining a further fresh four-slot neutral rectangle with identical raw coordinate functions on the two lines; choosing $d$ freely adds $(0,0,1)$ and increases the tested $m$ by two. Any fixed number of such rectangles gives the corresponding power multiplicity without threatening the energy estimate.
+
+**Interpretation.** Exact one-record mixed signed recovery is possible everywhere at nearly optimal book scale and with many globally disjoint books, even under the genuine probability law of any posterior restricted to these records. This rules out deducing a contradiction from this support property or from a fixed polynomial-in-$M$ lower bound on representation counts alone. It does not imitate the relative pointwise **weight** of the original completion laws, their derivation for randomly sampled books, or the positive common-terminal/puncture property. In fact the $j^D$ bound explains exactly why the positive conclusion fails in this real rational example.

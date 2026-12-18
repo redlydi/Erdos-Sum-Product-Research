@@ -1,0 +1,52 @@
+# True mixed collisions force high-entropy carry defects in row-dependent digital presentations
+
+**Full uniform theorem for faithful and bounded-ambiguity digital presentations; universal inverse for the actual mixed posterior whenever a digital presentation is supplied. Not unrestricted Slopes.** The [two-source min-rich contour](dot-round-23-slopes-permanent-anchor-contour.md) can be digit/Følner-rich for any fixed list of target slopes. Here the SAME physical configuration must account for genuinely random row tuples and true balanced products. The digit support may change at EVERY row; we allow many generators, arbitrary multiplicative relations, shifts, large heights, and arbitrary non-product subsets of digit vectors within each bank. A fixed-list Følner construction cannot underlie the uniform failure without generating almost full entropy in the carry data on actual completions.
+
+## 1. Presentations, with or without carries
+
+Write H=N², p=2m fixed, signs σ_i, and E for the original uniform physical probability that both planar sums are zero and the numerical signed slope product is one. The rows have distinct positive rational slopes r. Take any multiplicatively written abelian group Γ with distinct representatives e_r and evaluation homomorphism v:Γ→Q_+^× such that v(e_r)=r. One can always take the actual numerical slope group enlarged by any necessary digit names. For each row choose an arbitrary finite support S_r⊂Γ, |S_r|≤d. Its H records are distinct coefficient vectors c=(c_s)_{s∈S_r}, giving actual coordinates
+```
+ x=x_r^0+Σ_s c_s v(s),     y=y_r^0+Σ_s c_s v(e_r s).
+```
+Coefficients may be arbitrary rationals, with no smallness unless separately stated; x_r^0,y_r^0 absorb arbitrary row translations. The coefficient vector must determine the record, as in the actual per-row point bank; choose one presentation per point. After fixing the row names of a p-tuple and optionally any subset of its physical records, the formal signed total T of its remaining slots is the pair of coefficient lists indexed, respectively, by s and by e_r s (zeros extended). Given the names and frozen data, a true mixed terminal fixes the *evaluations* of both lists, but it need not fix these lists themselves. Several possible T are called different carry states. All probabilities in the inverse below remain on the actual original mixed terminal, not the formal one.
+
+The forcing argument needs only a common bipartite graph of digit coordinates: a row's coordinates form a matching between its input and output labels, and each ordered edge determines at most one row. The displayed group model guarantees both conditions, since e_r=(e_r s)/s and the names e_r are distinct. Its incidences are on separate left and right copies of Γ.
+
+## 2. A low-degree endpoint test on the actual random row tuple
+
+Assume d≤N^{δ+o(1)}, 0≤δ<1/4. Put t=(3+3δ)/5 and κ=(1−4δ)/5. In the union graph of all N row matchings there are ≤Nd edges. On each side call a vertex high if its degree exceeds D=N^t. At most Nd/D vertices on each side are high. At most (Nd/D)^2 **row names** contain even a single high-high edge: every such ordered endpoint pair determines a unique name. Call them exceptional. A row is low-adjacent to another row (including the same name sampled in a different slot) if they share an incident low endpoint. Each row has at most 2dD choices for a low-adjacent name. A tuple slot is unsafe if it is exceptional or is low-adjacent to another sampled slot. All other slots are safe. Each edge of a safe slot has a low endpoint, and no other edge of the entire sampled tuple, even within its own matching, uses that endpoint. At such an endpoint the signed formal total is simply that edge's own signed digit. Hence the formal total determines the complete coefficient vector of EVERY safe slot, simultaneously. This is purely combinatorial, with arbitrary dependence among the digits of a single physical record.
+
+Under independent uniform row names, for every integer u≥0,
+```
+             Pr[at least u unsafe slots] ≤ C_p N^{−κu+o_p(1)}.       (1)
+```
+To check the counting, form the undirected graph on the unsafe slots joining pairs that actually share a low endpoint. Every nonexceptional unsafe slot has an edge to another unsafe slot. Components with no exceptional vertex have size j≥2. For each such component pay no cost at one root and follow any spanning tree, with a choice among ≤2dD/N=N^{−2κ+o(1)} fractions at each new vertex, so the cost exponent is ≥2κ(j−1)≥κj. For a component with an exceptional vertex use it as root: its probability is ≤(Nd/D)^2/N=N^{−κ+o(1)}. Its root and j−1 tree edges likewise cost ≥κj. Union over the O_p(1) forests, marked roots and vertex sets certifying the entire unsafe set. Other slots remain arbitrary. The stated slack covers constant factors and the o(1) in d.
+
+## 3. Supplied carry models: full uniform estimate
+
+If on each product-balanced row tuple the true zero terminal admits at most M possible formal totals, then
+```
+                     E ≤ C_p M N^{−κ p+o_p(1)}.                     (2)
+```
+For a fixed actual row tuple with u unsafe slots, each formal total allows at most H^u of the H^p physical words: the safe digits are recoverable as above. Sum the conditional bound M H^{−(p−u)} against (1), over the possible u, ignoring unbalanced tuples. Since H=N² and 2≥κ, (2) follows. In particular at d=N^{o(1)} a coefficientwise faithful (no-carry on same-row-tuple differences) presentation of the true zero terminal gives E≤N^{−2m/5+o_m(1)}; short carry lists M≤N^{(κ−ρ−η)p} suffice for strict AC at ρ=1/300000 with any fixed η>0. The coefficientwise lifting condition only compares actual fillings on the SAME fixed row tuple and at the same actual terminal. Arbitrary point translations cancel in these differences. Distinct formal presentations need not be numerically distinguishable on unrelated row words. In a finite digit-box example one can arrange no carries by sufficiently separated powers or generic specialization avoiding the finitely many relevant Laurent polynomial zeros with the permitted coefficients. The theorem does not impose that specialization on a general rational input.
+
+## 4. A genuine same-product, frozen-packet inverse **without** any faithfulness premise
+
+Suppose E≥N^{−ρp}. Pick a full word under its true mixed collision probability P. For any fixed γ>0, with probability 1−O_p(N^{−γ+o_p(1)}) the word has all the following properties simultaneously.
+
+* The number U of unsafe slots is less than (ρp+γ)/κ, up to rounding (equivalently all U with κU≥ρp+γ are excluded). Indeed prior event probabilities inflate by at most 1/E in the true collision; apply (1).
+* Fix **any** mask of frozen records, and always fix all original row names. Write J for the remaining slots. Among fresh independent uniform alternatives on these exact remaining rows let q be the probability of completion to the actual mixed terminal with the frozen records. Then q≥E N^{−γ}. For one freeze, the unconditional probability of the collision and q<E N^{−γ} is at most E N^{−γ} by first drawing the frozen data and row names. Divide by E and union over the 2^p choices. Every stated q concerns the genuine product fiber (the product is preserved by these replacements).
+* In that same conditional completion fiber the formal total T_J of the remaining slots has
+```
+     max_z Pr[T_J=z | rows, frozen records, true mixed collision]
+              ≤ min{1, N^{ρp+γ} H^{−(|J|−U)_+}}.                  (3)
+```
+Indeed the full-tuple safe rows in J still have unique endpoints among these remaining records. Under the independent uniform prior on their actual banks the probability of any given formal value is therefore at most H^{−(|J|−U)_+}; divide by the genuine q. The bound holds across ALL the masks at the same word, even if a mask is chosen from the realized word. For an adaptively chosen mask this means the bound in its plain frozen-data fiber, not after conditioning additionally on the mask-selection rule. In particular a list of M arbitrary carry predictions trained on all the actual row names and the frozen records captures conditional probability at most M times (3). One can freeze the entirety of each of the XXII/XXIII genuine source anchors separately, or their union, without mistaking multiple marginal probabilities for a product. For fixed γ and a positive-probability anchor event their high-probability intersection with this conclusion is still genuine.
+
+Thus for |J| comparable to p the live carries must have nearly full point entropy, not just exist at a single exceptional row word. More precisely, if all coefficients are integers in [−B,B] and v_J is the rational dimension of the span of pairwise differences of the ACTUALLY occupied formal totals in that true conditional fiber, then
+```
+ v_J log(4pB+1) ≥ (2(|J|−U)_+−ρp−γ) log N .
+```
+Select v_J coordinate functionals separating the affine span; all coordinates of a true formal total lie in [−pB,pB]. Thus there are at most (4pB+1)^{v_J} distinct totals, whereas (3) bounds each conditional atom. Each difference is an actual pair of additive carry identities in the kernel of the two evaluations, realized by two mixed completions with identical active row names and identical frozen points. For B=1 this forces Ω_m(p log N) independent carry directions when |J|≥p/2 and κ is bounded well above ρ (for example δ=0, m sufficiently large). This concerns the *shared physical mixed fiber and the same support presentation*, not rational height of the numerical slopes.
+
+**Scope and unresolved step.** At a single fixed list of h directions, Følner digit supports of fixed size can still produce rich genuine contours; (1) explains why that test misses the iid mass and (3) quantifies the necessary failure of such a lift on the typical true product fiber. Not every physical configuration has a short carry list, or a low-rank actual carry lattice, for a useful sparse-coefficient representation. A trivial one-digit presentation with arbitrary rational coefficient makes the limitation explicit: numerical evaluation itself can absorb arbitrary high-entropy carries between distinct slope names. No unrestricted AC proof or external full-theorem input is claimed.
