@@ -14,6 +14,7 @@ The complete paper route is indexed in [proof dependencies](../docs/PROOF_DEPEND
 | [SlopesValuationLayer.lean](SlopesValuationLayer.lean) | Signed rational p-adic least-layer repetition, finite collision cover, two-marked-slot Hölder and layer normalization. Independently rerun under Lean 4.19.0; exit 0. | The restricted character orthogonality identity and application to actual spectral frequencies remain to be connected. |
 | [SlopesIndexedOrthogonality.lean](SlopesIndexedOrthogonality.lean) | Orthogonality from normalized invariant measure and character separation; actual indexed signed-word integral/count identity and norm bound. Independently rerun under Lean 4.19.0; exit 0. | The actual dual/Haar construction and its character data are separate premises; not a full Slopes proof. |
 | [SlopesOriginalLawBridge.lean](SlopesOriginalLawBridge.lean) | Actual iid ordered-word mass and Hilbert norm identity in an arbitrary discrete abelian group, common normalized original-law vectors, many rows and genuine distinct same-row secants, support bound and slope cancellation. Independently rerun under Lean 4.19.0, exact source blob, exit 0. | The corresponding Fourier/spectral measure and arithmetic popularity lift are not yet assembled here. |
+| [SlopesCommonSpectrum.lean](SlopesCommonSpectrum.lean) | From actual original word mass, construct one normalized spectral measure, bound its density by realized endpoint support, and lower-bound every subsequent subset's even moment using the same actual selected secants. Independently rerun under Lean 4.19.0; exit 0. | Ordinary measurable unit character and Haar orthogonality data are explicit premises; their canonical full rational-group instantiation and arithmetic popularity lift are not yet assembled here. |
 | [SlopesTriangularMass.lean (Astra, pinned)](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) | Finite decoding and collision cap; the source audit records exit 0. | The residue readings and their fiber bounds must still be constructed. |
 
 To check the new local finite module from a matching Lean/Mathlib workspace, run:
@@ -25,11 +26,15 @@ lake env lean SlopesRecordSelection.lean
 lake env lean SlopesValuationLayer.lean
 lake env lean SlopesIndexedOrthogonality.lean
 lake env lean SlopesOriginalLawBridge.lean
+lake env lean -o SlopesOriginalLawBridge.olean SlopesOriginalLawBridge.lean
+lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean SlopesCommonSpectrum.lean'
 ~~~
 
 The three reported theorems rare_depth, energy_from_leaves, and exists_large_leaf use only propext, Classical.choice, and Quot.sound. A root rerun against the same source confirmed exit code 0. The independent reruns of SlopesRecordSelection and SlopesValuationLayer likewise reported only these three standard axioms for all six printed theorems (exists_split, select, two_marked_holder, repeated_min, collision_cover, layer_square).
 
 The [combined local axiom-audit log](ac-local-audit-2026-12-18.log) records all 39 local theorem/axiom declarations from these four modules under the standard allowlist, not only the printed top-level results. The [original-law bridge replay](ac-original-law-replay-2026-12-18.log) separately records the exact source SHA-256, standard axiom reports, and successful local run using a complete Mathlib workspace.
+
+The [common spectrum replay](ac-common-spectrum-replay-2026-12-18.log) separately records the independently verified exact Git source and four printed theorem axiom reports.
 
 The following sections document the separate external certificate and historical local modules. They are retained for reproducibility, not presented as the new AC-route proof.
 

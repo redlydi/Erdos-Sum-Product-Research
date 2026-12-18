@@ -1,0 +1,13 @@
+Common original spectrum, independent root exact-source replay, 18 December 2026.
+Lean 4.19.0 / Mathlib v4.19.0.
+Source Git blob: 73c4b65037850ee6e2c1fd91c689877a4cbf4560
+Source SHA-256: a01ba2e8e491cf1aaa779488f908093401e50514563419db57ee7c7470da29b0
+Dependency: SlopesOriginalLawBridge.lean, Git blob 02d09e4087343f3d6675211498144a034da666bd (independent exact source replay separately recorded).
+Runtime: complete matching Mathlib workspace; locally compiled missing standard Mathlib modules for Lp, l2Space and integral-Jensen dependencies in an overlay of cached modules, with the original-law bridge compiled in that same overlay.
+The exact source SHA-256 and Git blob were checked before the independent execution.
+'SlopesSpectrumBridge.weighted_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesSpectrumBridge.law_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesSpectrumBridge.subset_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlopesSpectrumBridge.actual_word_mass_to_all_subset_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Process exit code: 0.
+Scope: original-law to common-frequency probability and lower even moments given an explicit ordinary character frame, not end-to-end Slopes or AC.
