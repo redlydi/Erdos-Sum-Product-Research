@@ -1,6 +1,0 @@
-'Dot3AC.QiuV11.monomialCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Dot3AC.QiuV11.signedWeightedCongruenceCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Dot3AC.QiuV11.oneRecordCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-Dot3AC.QiuV11.monomialCount: 29011 transitive constants; no final Estimate/ES dependencies or nonstandard axioms
-Dot3AC.QiuV11.oneRecordCount: 29016 transitive constants; no final Estimate/ES dependencies or nonstandard axioms
-Dot3AC.QiuV11.signedWeightedCongruenceCount: 33174 transitive constants; no final Estimate/ES dependencies or nonstandard axioms

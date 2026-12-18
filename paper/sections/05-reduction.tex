@@ -1,0 +1,232 @@
+\section{From affine collisions to the integer bound}\label{sec:reduction}
+
+This section is an elementary implication from the original affine-collision
+premise. In particular it uses no congruence, fixed-difference or
+intersection estimate. We work first with a finite \(A\subset\pos\).
+
+\begin{lemma}[Common returns]\label{lem:returns}
+Suppose every label in a layout translates or multiplies at least a
+fraction \(u\) of one finite nonempty set \(W\) in its label group back
+into \(W\). For every law on the layout, \(e_m\ge u^{2m}/\card W\).
+\end{lemma}
+\begin{proof}
+For a move, restrict its translation matrix to \(W\), and average these
+matrices with the address law to obtain \(K\). Pairing \(K\) with the
+constant unit vector gives at least \(u\); hence
+\(\Tr((KK^\mathsf{T})^m)\ge u^{2m}\) by singular values.
+On expansion each trace counts starting vertices of an alternating closed
+walk for a fixed pair of independently sampled words. In the abelian
+label group closure implies equality of their labels, and there are at
+most \(\card W\) possible starts. This gives the inequality.
+\end{proof}
+
+When multiplying return fractions for simultaneous moves we may take
+Cartesian products, push the uniform law along the indicated sum or
+product homomorphism, and lift its integer counts. In the projection,
+every surviving source tuple has a distinct destination tuple under
+the move, so minimum-count overlap retains the same lower bound.
+This construction works for all moves with that same fixed homomorphism.
+
+\subsection{One retained graph for both operations}\label{sec:reduction-smoothing}
+
+Put \(n=\card A\) and fix \(0<\delta<\min(1,\varepsilon)\), taking
+\(\delta\) to be the reciprocal of an integer if desired. Set
+\[
+ \lambda=\delta/16,\quad \gamma=\delta^2/10^8,\quad
+ s=\lceil1024/\gamma\rceil,\quad J=2^{s+1},\quad
+ k=\lceil4/\delta\rceil,\quad B=\lceil8/\delta\rceil,\quad
+ N=\lfloor n^{3\lambda}\rfloor .
+\]
+Suppose both \(\card{A+A},\card{AA}\le n^{2-\delta}\).
+We first retain at least \(n^2/2\) of the physical ordered pairs
+\(A^2\), and group separately for the two operations.
+
+For either operation \(\circ\), take \(M=2^t\) independent uniform
+ordered pairs \((U_i,V_i)\) and outputs \(S_i=U_i\circ V_i\). Let \(h_t\)
+be the entropy of the aggregate of \(2^t\) independent uniform elements.
+Let \(b_i\) be the entropy of the first-coordinate aggregate conditional
+on \(S_1,\ldots,S_i\), with \(b_0=0\). The two half aggregates determine
+one another given their combined aggregate. Independence of the halves
+gives \(b_M\le2h_t-h_{t+1}\). Summing after division by \(2^t\)
+telescopes to at most \(2\log n\) for each operation. Choose a common
+\(t<s\) with \((b_M^++b_M^\times)/M\le4\log n/s\).
+At step \(i\) let \(R=(S_1,\ldots,S_{i-1})\), let \(W\) be the previous
+first-coordinate aggregate, \(e=(U_i,V_i)\), and \(Y=U_i\circ W\).
+Independence of \(e\) from the past gives
+\[
+ \Info(e;Y\mid R,S_i)
+ =H(Y\mid R,S_i)-H(Y\mid R,S_i,e)=b_i-b_{i-1}.
+\]
+Thus choose one index with sum of the two informations at most
+\(4\log n/s\). Each information is an expectation of the divergence
+between the conditional laws of \(Y\) given \(R,e\) and given \(R,S_i\).
+Average over the same list of past actual pairs for both operations
+and fix a realization for which the sum of those conditional mean
+divergences is at most \(4\log n/s\). Only the respective past output
+lists are substituted into the conditional laws, and the current edge
+still ranges uniformly over \(A^2\). By Markov, at least half the edges
+have both divergences at most \(\gamma\log n/8\); keep these as \(E\).
+
+For a fixed output and operation the first law is the translate by
+\(u=U_i\) of one common past conditional law, written \(P_u\);
+the second law is one common \(Q\). Remove from \(P_u\) the atoms
+where \(P_u>n^\gamma Q\). The expected positive log ratio under \(P_u\)
+is at most its divergence plus one bit, since
+\(x\log(1/x)\le1\) for \(0<x\le1\). The remaining submeasure \(F_e\)
+has mass at least \(1/2\) for large \(n\), and \(F_e\le P_u,n^\gamma Q\).
+
+Lift the past conditional law using counts of possible past pairs.
+Its total denominator is at most \(n^{2(i-1)}\). Join edges within
+one output if their first-coordinate difference or ratio returns at least
+fraction \(n^{-3\gamma}\) on this lifted set. For an independent family
+of \(q\) edges its \(P_u\) laws have pairwise overlap below
+\(n^{-3\gamma}\), by the lift. Cauchy--Schwarz gives
+\[
+ \frac{q^2}{4}\le
+ \sum_{Q>0}\frac{(\sum_e F_e)^2}{Q}
+ \le q n^\gamma+q^2 n^{-\gamma}.
+\]
+The diagonal uses \(F_e^2/Q\le n^\gamma F_e\); off the diagonal
+\(F_e F_{e'}/Q\le n^{2\gamma}\min(P_u,P_{u'})\) suffices.
+Hence \(q\le8n^\gamma\le n^\lambda\) for large \(n\).
+Assign each edge to a neighboring center of a maximal independent
+family or to itself. Two moves through its center give cost \(6\gamma\)
+on the lifted two-factor sum or product law. Consequently for
+each sum and separately for each product there are at most \(n^\lambda\)
+groups on \(E\), with first-coordinate moves popular at cost
+\(6\gamma\) on common sets \(T,Z\) respectively of size at most \(n^J\).
+Indeed the doubled denominator is at most \(n^{4(i-1)}\le n^J\).
+No requirement that the two groupings coincide has been imposed.
+
+\subsection{Gauges, pruning, and the stationary comparison}
+
+Let \(H,R\) denote all such moves on \(T,Z\) restricted to \(A-A,A/A\)
+respectively. They are inverse closed and contain the identity
+of the appropriate group. Use balls \(B(y)=A\cap yR\) for \(y\in A\).
+Partition partners into \(O_\delta(1)\) bins
+\(n^\mu\le\card{B(y)}\le n^{\mu+\lambda}\) with \(\mu\) a
+nonnegative multiple of \(\lambda\). Keep a bin \(D\) meeting the most
+edges of \(E\) in the second coordinate. Delete first-coordinate
+rows with fewer than \(n^{1-\lambda}\) edges. The remaining graph \(F\)
+has \(\card F\gg_\delta n^2\) since the deletion loses at most
+\(n^{2-\lambda}\) edges. A maximal family of disjoint full balls
+centered in \(D\) has \(b\le n^{1-\mu}\) positive centers \(c_j\).
+Assign each partner \(y\in D\) a center with which its ball meets,
+giving \(y/c_{j(y)}\in RR\). Also
+\[
+ d_R(r)=\card{\{y\in D:y/r\in D\}},\qquad
+ \sum_{r\in R}d_R(r)\le n^{1+\mu+\lambda}.
+\]
+The latter inequality counts partners of each \(y\) inside its ball.
+The floor in \(N\) permits \(b\le n\le N^B\) for large \(n\), since
+\(3\lambda B\ge3/2\).
+
+Call \(h\in H\setminus\{0\}\) bad if
+\(\card{D\cap(D+h)}>8bN^3\). If at least \(N\) are bad, choose
+\(N\) of them and \(bN^2\) pairs per shift greedily. Fewer than
+\(2bN^3\) previously used endpoints exclude fewer than \(4bN^3\)
+pairs of a given shift. This gives the Shifts layout with all endpoints
+positive and distinct, and the assigned gauges just constructed.
+Otherwise delete all bad shifts in the walk below.
+
+From a row \(x\) of positive degree choose a uniform \(F\)-edge incident
+to it, then choose a uniform edge in its restricted sum or product
+group. Move to that edge's first coordinate. Fail when the group
+has size below \(n^{\delta-2\lambda}\); on sum steps also fail on
+self-transitions and the deleted shifts. Write \(P,M\) for the resulting
+sum and product steps. The unpruned kernels are reversible for
+\(\pi(x)=\deg_F(x)/\card F\): an ordered pair of edges of a common group
+has stationary weight \(1/(\card F\,\text{group size})\), symmetric in
+the two edges. From \(\pi\), the loss in small groups is at most
+\(n^{2-\delta}n^\lambda n^{\delta-2\lambda}/\card F=o(1)\).
+A given partner determines at most one edge in a fixed output for a
+specified new first coordinate. Thus sum self-transitions cost at most
+\(n^{-\delta+2\lambda}\) after removing small groups. Any specified
+shift costs at most \(n^{-\delta+3\lambda}\) per row, from at most
+\(n\) partners and the lower bounds on degree and group size. Removing
+fewer than \(N\) bad shifts costs \(o(1)\) per step.
+
+On surviving transitions a displacement \(h\) determines the next
+partner \(y-h\), and a ratio \(r\) determines \(y/r\). Counting only
+the eligible partners gives
+\begin{equation}\label{eq:walkrates}
+ \begin{split}
+ P(x,x+h)&\le 8N^3 n^{-\delta-\mu+3\lambda},\\
+ M(x,rx)&\le w(r):=d_R(r)n^{-1-\delta+3\lambda},\\
+ \max_r w(r)&\le n^{-\delta+3\lambda},\qquad
+ \sum_r w(r)\le n^{\mu-\delta+4\lambda}.
+ \end{split}
+\end{equation}
+
+\subsection{History-dependent censoring and layout extraction}
+
+Take \(k\) rounds, each consisting of product then sum. At a multiplier
+history define \(V_0=\{0\}\), \(V_i=r_iV_{i-1}+H\).
+Before step \(i\) call \(r\in R\) bad if some \(z\) has more than
+\(4N^3\) representations \(rv+h=z\) on \(V_{i-1}\times H\).
+If at least \(N\) are bad at a surviving history, choose \(N\)
+distinct slopes with one target \(z\) each. The corresponding pairs
+\((v,-h)\) are on \(y=rv-z\). Greedily choose \(N^2\) points per
+line with separate global injectivity: each earlier choice forbids
+at most two points on any of these lines because \(r>0\).
+Fewer than \(2N^3\) exclusions occur at any selection. This is the
+original Slopes layout, and it comes from the same common move sets.
+
+Otherwise at each history delete fewer than \(N\) bad multipliers
+at cost at most \(N\max w=o(1)\) per product step. Starting from \(\pi\),
+the surviving marginal remains dominated by \(\pi\) at every time.
+Indeed applying an uncensored stationary kernel preserves domination,
+and even history-dependent deletion can only decrease each destination
+marginal. Hence the stationary-average small-group losses remain
+valid at all times. All losses together over the fixed \(2k\) steps
+are \(o(1)\), and the walk survives with probability \(1-o(1)\).
+
+For a fixed start, end and multiplier list subtract the dilated
+start from the end. At each backward residual step there are at most
+\(4N^3\) predecessor/shift pairs. This costs at most \((4N^3)^k\)
+paths; a residual choice together with the start and multiplier list
+determines the first-coordinate path. Sum their probabilities with
+\eqref{eq:walkrates}, first over all multiplier lists, then over at
+most \(n\) possible endpoints. The survival probability is at most
+\[
+ n\bigl(32N^6 n^{-2\delta+7\lambda}\bigr)^k
+ \le 32^k n^{1-7k\lambda}=o(1),
+\]
+since \(k\lambda\ge1/4\). This contradicts the lower bound. Therefore
+a genuine physical layout of one of the two kinds exists.
+
+\subsection{One fixed moment and the integer conclusion}
+
+In Slopes each first coordinate comes from \(V_{i-1}\), hence is a
+linear combination of \(i-1\) elements of \(H\) with fixed history
+coefficients. Use the count lift of that linear form on \(T^{i-1}\)
+(a singleton if \(i=1\)), together with \(T\) for \(-h\) and \(Z\)
+for \(r\). In Shifts use \(T\) for the shift and two copies of the
+product lift of \(Z^2\) for the normalized endpoints in \(RR\).
+These choices give one common set of size at most \(n^{(k+1)J}\)
+with return fraction at least \(n^{-6(k+1)\gamma}\) for every label
+of the extracted layout, since \(k+1\ge5\).
+For \(0<\delta<1\) we have
+\(6(k+1)\gamma\le36\delta/10^8<3\lambda\rho\).
+The original AC premise therefore lets us fix a moment \(m\) obeying
+\begin{equation}\label{eq:board-margin}
+ 12(k+1)\gamma+(k+1)J/m<6\lambda\rho .
+\end{equation}
+Only now let \(n\) tend to infinity. By Lemma~\ref{lem:returns} every
+law in either extracted layout has collision
+at least \(n^{-12m(k+1)\gamma-(k+1)J}>N^{-2\rho m}\) for large
+\(n\), since \(\log N/\log n\to3\lambda\). This violates the strict
+AC bound at the chosen moment and excludes the simultaneous deficits.
+
+For finite positive sets, this gives the desired bound for large
+\(n\) since \(\delta<\varepsilon\), and a smaller positive constant
+absorbs bounded cardinalities. For signed integers and \(n\ge2\),
+some positive or negative part has cardinality \(k'\ge n/3\).
+Negating the latter part if needed preserves the cardinality of both
+two-fold images. Those cardinalities do not exceed the corresponding
+cardinalities for \(A\). For \(0<\varepsilon<1\) the loss is at most
+\(3^{2-\varepsilon}\le9\), and \(n=1\) is immediate.
+For \(\varepsilon\ge1\) a fixed translate already gives
+\(\card{A+A}\ge n\). This proves the claimed integer bound
+\emph{from the original AC premise}. The mathematical inputs
+for that premise have been isolated in Sections~\ref{sec:arith}--\ref{sec:shifts}.

@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A spectral affine-collision proof of the integer sum-product bound},
+  pdfsubject={Rational affine collision and the integer sum-product theorem},
+  pdfkeywords={additive combinatorics, sum-product, affine collision, Lean}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pos}{\Q_{>0}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\Info}{I}
+\DeclareMathOperator{\KL}{D}
+\newcommand{\shift}[1]{\tau_{#1}}
+\title{A spectral affine-collision proof of the integer sum--product bound}
+\author{}
+\date{18 December 2026\\[2pt]\small Research manuscript; not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a proof of the integer sum--product bound through rational
+affine collisions, together with a Lean formalization.
+On Slopes, a failed physical collision estimate supplies one bounded-density
+Fourier measure and genuine secants on many lines. Auxiliary arithmetic
+bounds constrain residue fibers of those same secants. An absolute-value
+stopping rule and triangular residue count then contradict the Fourier mass.
+On Shifts, a walk on physical pairs produces injectively decodable Laurent
+monomial records in a nondegenerate equation. We give the reduction from
+both layouts to the integer bound, including the common-moment and cardinality
+estimates. The arithmetic inputs are the standalone covering and Laurent
+cancellation theorems used in Qiu's work, not his final affine estimates.
+\end{abstract}
+\input{sections/01-statements}
+\input{sections/02-arithmetic}
+\input{sections/03-slopes}
+\input{sections/04-shifts}
+\input{sections/05-reduction}
+\input{sections/06-verification}
+\appendix\input{sections/07-weighted-appendix}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

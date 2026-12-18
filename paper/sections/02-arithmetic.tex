@@ -1,0 +1,102 @@
+\section{Arithmetic inputs and the sampled table}\label{sec:arith}
+
+For a finite nonempty subset \(Z\) of an abelian group, a move \(g\)
+is \emph{\(\theta\)-popular at scale \(N\)} if at least
+\(N^{-\theta}\card Z\) elements of \(Z\) remain in \(Z\) under \(g\).
+Popularity is unchanged under inversion. Use \(v_p(0)=+\infty\)
+in all congruence conditions.
+
+We use the following two arithmetic bounds. These forms correspond to the
+pinned v11 \texttt{monomial\_count} and \texttt{UniformCount} interfaces
+\cite{qiu-2026-v3,qiu-lean-v11}.
+\begin{enumerate}
+\item \textbf{Monomial records.} Fix \(J,t\), \(\theta\ge0\), \(\xi>0\),
+and the number of terms in one nondegenerate equation. Let \(Z\subset\pos\)
+be nonempty with \(\card Z\le N^J\). Consider a finite family of vectors
+\(u\in\pos^t\) whose entries, after division by fixed positive normalizers
+(one per slot), are \(\theta\)-popular on \(Z\).
+Suppose a fixed record of Laurent monomials \(U_i(u)\) obeys
+\(\sum_i a_iU_i(u)=1\) with fixed nonzero rational coefficients and
+with no nonempty proper zero subsum of the terms and \(-1\).
+Then there are at most \(N^{2t\theta+\xi}\) different records, for
+all sufficiently large \(N\). The threshold is uniform in coefficients
+and normalizers.
+\item \textbf{Congruence count.} Fix \(J,t,\theta,\xi\) and positive \(C,c\).
+Let \(Z\subset\pos\) be nonempty with \(\card Z\le N^J\). In a family of
+positive rational vectors \(g\) of length \(t\), each slot has at most
+\(M\ge1\) choices; after fixed positive normalizations per slot, all choices
+are \(\theta\)-popular on \(Z\). A modulus has a finite prime support,
+positive integer precisions \(d_p\) and weight \(W=\sum_p d_p\log p\).
+Each \(g_j\) is supported on that prime set and
+\(\sum_p |v_p(g_j)|\log p\le CW\).
+For a fixed signed expression \(\sum_j\epsilon_jg_j-y\), with
+\(\epsilon_j=\pm1\), count the vectors for which, on at least fraction
+\(c\) of the weight, every entry is a unit and the expression has
+valuation at least \(d_p\). The count is at most
+\(M^{\lfloor t/2\rfloor}N^{2t\theta+\xi}\).
+The exponent is independent of \(c\); the threshold need not be.
+\end{enumerate}
+Qiu's Proposition~7.1 and Theorem~9.1 give the respective mathematical
+bounds. We use the v3 arithmetic route, in which the standalone
+degree-one arithmetic-Jacobian input yields the common-prime-support
+cover and Laurent cancellation \cite{qiu-2026-v3,openai-math-0a7d702}.
+The Lean endpoint uses these two named auxiliary theorems from the pinned
+v11 release rather than assuming a conjectural height input.
+
+Here is the table form used below. Fix \(a=1/100\), \(\theta=1/100000\),
+\(\eta=1/20000\), and a size exponent \(J\). Let \(E\) consist of at most
+\(N\) distinct positive slopes, each \(\theta\)-popular on \(Z\subset\pos\),
+with attached vectors \(\Delta(r)=(r u_r,u_r)\), \(u_r\ne0\).
+The coordinates are respectively \(\eta\)-popular on nonempty rational sets
+\(T,U\), and \(\card Z,\card T,\card U\le N^J\).
+The relative table and digit-profile construction
+\cite{qiu-2026-v3,qiu-lean-v11,affine-proof-baseline} gives constants
+\(B_0,K\) \emph{before} the choice of a block count \(d\), test arity \(t\),
+and small \(\beta>0\). After these are fixed, it gives \(C,c>0\) and
+a uniform eventual threshold. The retained set \(E'\subseteq E\)
+has size at least \(\card E\,N^{-4a-4\theta}\).
+\begin{enumerate}
+\item There are \(d\) blocks, each of at most \((B_0/d)\log N\)
+rows and at most \(N^{a/4}\) rows. Row \(\ell\) specifies a modulus
+\(P_\ell\) and a selected prime \(p_\ell\) in its support with positive
+width \(w_\ell=d_{\ell,p_\ell}\). A positive integer \(q\le\beta\log N\)
+controls the tests below.
+\item The initial key is constant and the final key is injective.
+Within a fixed starting key of block \(j\), two slopes have the same next
+key if \(\abs{v_{p_\ell}(r)-v_{p_\ell}(r')}\le4(w_\ell-1)\) at
+each row of the block. If all slope entries are equal, at every row in
+the block their ratio is supported on that modulus and has weighted
+valuation sum at most \(CW_\ell\).
+\item There are at most \(K\) pairs of exact coordinate valuations
+\((v_{p_\ell}(\Delta_1(r)),v_{p_\ell}(\Delta_2(r)))\) on \(E'\)
+at each selected prime. These pairs determine the slope entries by
+subtraction.
+\item For every block, \(I\) a set of at least \(q\) rows in it, a
+coordinate \(z\), and slopes \(e,b,r_1,\ldots,r_t\) in \(E'\), suppose
+the test
+\begin{equation}\label{eq:test}
+ v_p(r_j)=v_p(e),\qquad
+ v_p(z_{r_j}-z_b)\ge v_p(z_b)+d_{\ell,p}\quad(1\le j\le t)
+\end{equation}
+holds at each selected prime of \(I\). Then for some \(\ell\in I\)
+it holds on a fraction at least \(c\) of that modulus's weight.
+\end{enumerate}
+
+The relative retention keeps the initial cloud potential in Qiu's
+local sampling construction. The cloud has potential at least
+\(\log\card E-(a+4\theta)\log N\) with penalty parameter \(a/(J+1)\);
+the trace retains at least the exponential of this potential. The
+coordinate digit profile, applied to the list of sampled primes,
+costs at most \(N^{3a}\). These two quantitative inputs give the
+combined loss without a finished affine estimate. In the online
+transfer, the at most \(2\card E^{\,t+2}\le N^{t+3}\) test rules are
+defined on the original labels. Multiply each rule's current weight
+by \(L_0\) when it hits in a set of relative weight below \(L_0^{-1}\).
+At each row the average incremental weight, over the row's modulus
+measure, is at most the previous total. Select a prime with total
+growth at most two. After at most \(B_0\log N\) rows, no rule has \(q\)
+such hits when \(L_0^q>2^{B_0\log N}N^{t+3}\). Taking \(q\) of order
+\(\beta\log N\) and sufficiently large fixed \(L_0\) gives the transfer
+with \(c=L_0^{-1}\). In particular, its tests cover choices made after
+sampling without enumerating the subsets themselves. All table
+properties persist on subsets of \(E'\).

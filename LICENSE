@@ -1,0 +1,10 @@
+Licensing status
+================
+
+No project-wide license grant is included in this repository. Public access
+does not by itself grant permission to redistribute or relicense material.
+For reuse that requires permission, consult the relevant rightsholders.
+
+Dependencies are obtained separately. Their terms are determined by their
+respective upstream notices and do not apply automatically to this
+repository. See docs/dependencies.md for the pinned sources and attribution.

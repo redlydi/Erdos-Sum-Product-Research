@@ -1,3 +1,0 @@
-Lean 4.19.0, mathlib v4.19.0, lean --stdin, exit 0.
-'SlopeTree.leaf_product' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SlopeTree.exists_color' depends on axioms: [propext, Classical.choice, Quot.sound]

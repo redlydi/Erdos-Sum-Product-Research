@@ -1,0 +1,73 @@
+\section{Statements and scope}\label{sec:statements}
+
+For a finite set \(A\) write \(A+A=\{a+a':a,a'\in A\}\) and
+\(AA=\{aa':a,a'\in A\}\). The integer two-fold problem goes back to
+Erd\H{o}s and Szemer\'edi \cite{erdos-szemeredi-1983}. Here is the
+exact endpoint of the pinned native certificate
+\cite{affine-proof-baseline}, whose verification is described in
+Section~\ref{sec:verification}.
+
+\begin{theorem}[Integer sum--product bound]\label{thm:es}
+For every real \(\varepsilon>0\) there is a constant \(c_\varepsilon>0\)
+such that, for every nonempty finite \(A\subseteq\Z\),
+\[
+ \max\{\card{A+A},\card{AA}\}\ge c_\varepsilon\card A^{\,2-\varepsilon}.
+\]
+\end{theorem}
+
+Throughout, \(\rho=1/300000\). Physical addresses are indexed objects, not
+sets of their numerical label values. In an abelian group \(G\), written
+additively regardless of the native operation in its coordinates, the
+collision of a law \(\mu\) on addresses \(a\) with labels \(L(a)\in G\) is
+\[
+ e_m(\mu)=\Prb\!\left[\sum_{i=1}^{m}L(a_i)=\sum_{i=1}^{m}L(a_i')\right],
+\]
+where the two ordered lists are independent and every address is sampled
+independently from \(\mu\). With \(\nu=L_*\mu\) this is
+\(\norm{\nu^{*m}}_2^2\). Coincident image labels retain their full mass.
+Logarithms are binary unless indicated otherwise.
+
+\begin{definition}[The physical layouts]\label{def:layouts}\leavevmode
+\begin{enumerate}
+\item In \emph{Slopes} there are \(N\) distinct positive rational numbers
+\(r\). Each \(r\) has \(N^2\) indexed rational points \(P=(x,y)\) on
+\(y=rx+t_r\), with arbitrary \(t_r\in\Q\). The address maps to \(x\) and to
+\(y\) are separately injective. The label is \((x,y,r)\), with two additive
+coordinates and one multiplicative coordinate.
+\item In \emph{Shifts} there are \(N\) distinct nonzero rational shifts \(h\)
+and \(bN^2\) indexed positive rational pairs \((x,y)\) on each row,
+with \(y=x+h\). The left and right endpoints together are injectively
+indexed. There are \(1\le b\le N^B\) indexed positive rational gauges
+\(c_1,\ldots,c_b\); each endpoint has one assigned gauge. The label is
+\((h,x/c_{j(x)},y/c_{j(y)})\), with one additive coordinate and two
+multiplicative coordinates.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Fixed-moment affine collisions]\label{thm:ac}
+For every pair of integers \(B,m\ge1\) there is \(N_0(B,m)\) such
+that every \(N\ge N_0(B,m)\) and each layout in
+Definition~\ref{def:layouts} admits an address law \(\mu\) satisfying
+\(e_m(\mu)<N^{-2\rho m}\). In Slopes the law is the uniform law on all
+physical addresses; in Shifts a uniform law on a single row suffices.
+\end{theorem}
+
+The original affine-collision premise asks, for each \(B\ge1\), for
+arbitrarily large \emph{fixed} \(m\) satisfying the assertion, with a
+common threshold for both layouts. Theorem~\ref{thm:ac} gives every
+\(m\ge1\). Neither theorem limits heights, prime supports, or multiplicative
+ranks. The distinctness conditions remain as stated.
+
+\paragraph{Relation to earlier work.}
+Qiu gives an earlier argument via two affine estimates
+\cite{qiu-2026-v3}. Our dependency graph uses his standalone prime
+sampling, digit profiling, congruence and monomial-count tools, not
+either final affine estimate. His cumulative keys, valuation-gap codes
+and low/high refinement are antecedents of the corresponding parts of
+Section~\ref{sec:slopes}. The argument here changes the Slopes endgame:
+it starts from the actual joint moment, keeps one common Fourier measure,
+and pays for the union of frequency-dependent choices of cells before
+applying orthogonality. The separate proof of Alp\"oge and an anonymous
+collaborator is not an ingredient
+\cite{alpoge-anonymous-2026-certificate,sutherland-2026-verification}.
+No claim of priority for the integer bound is made.

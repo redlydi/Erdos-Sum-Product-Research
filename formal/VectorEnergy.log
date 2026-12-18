@@ -1,4 +1,0 @@
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-'SumProduct.network_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SumProduct.signed_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SumProduct.vector_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,76 @@
+name: Package verified release candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      fresh_kernel:
+        description: Replay dependency proof objects as well as the terminal module
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scientific-release-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/release/scientific-repository'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    env:
+      FRESH_KERNEL: ${{ inputs.fresh_kernel }}
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Inspect exact release tree
+        run: |
+          python3 scripts/check-release-tree.py
+          python3 scripts/test-verify-driver.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+      - name: Verify proof and guard regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/test-lean-guards.py
+          args=(--cache --log-dir "${RUNNER_TEMP}/release-candidate/verification")
+          if [[ "$FRESH_KERNEL" == true ]]; then args+=(--fresh); fi
+          bash scripts/verify.sh "${args[@]}"
+          grep -Fxq SUM_PRODUCT_VERIFIED "${RUNNER_TEMP}/release-candidate/verification/summary.txt"
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Build and verify the release manuscript
+        working-directory: paper
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          test -s main.pdf
+      - name: Assemble release candidate (no publication)
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="${RUNNER_TEMP}/release-candidate"
+          git archive --format=tar --prefix=erdos-szemeredi/ "$GITHUB_SHA" | gzip -n >"$out/source.tar.gz"
+          cp paper/main.pdf "$out/manuscript.pdf"
+          printf '%s\n' "$GITHUB_SHA" >"$out/COMMIT"
+          cd "$out"
+          sha256sum source.tar.gz manuscript.pdf COMMIT verification/summary.txt >SHA256SUMS
+          sha256sum --strict --check SHA256SUMS
+      - name: Upload source, PDF, verification evidence and checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verified-scientific-release-${{ github.sha }}
+          path: ${{ runner.temp }}/release-candidate
+          if-no-files-found: error
