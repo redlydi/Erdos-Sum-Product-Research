@@ -388,9 +388,11 @@ full canonical-law proof does not choose a favorite block.
 **Cross-row variant.** Suppose instead
 \(u=t_h\lambda_i d,\ v=t_h\eta_j d'\) with row scales \(t_h>0\)
 in one group of rank \(o(\log N)\), fixed gauge bases \(\lambda_i,\eta_j\),
-and residuals of the same polynomial height. For any prime put
-\(K_p=\max_s\#\{h:v_p(h/t_h)=s\}\). Then the full law has
-\(E_m(U)\le (K_p/N^3)^m N^{o_m(1)}\).
+and residuals of the same polynomial height. For a prime write
+\(k_s=\#\{h:v_p(h/t_h)=s\}\), \(K_{\rm eff}=\sum_s k_s^2/N\)
+and \(K_p=\max_s k_s\). Then
+\(E_m(U)\le (K_{\rm eff}/N^3)^m N^{o_m(1)}\); one can use
+the weaker \(K_p\) in its place.
 Indeed build a single \(p\)-adic cluster tree on all aligned
 endpoint values \(x/t_h=c_i\lambda_i d,\ y/t_h=c_j\eta_j d'\).
 The edge is split at depth \(v_p(h/t_h)\). Orient its incidence
