@@ -66,6 +66,8 @@ Start with the three proof documents in the table above. For precise external st
 
 The [Dot-1 independent candidate review and updated dependency comparison](proofs/dot-astra63-spectral-candidate-initial-audit.md) records the source limitations and internal checks. No claim of scientific priority or journal acceptance is made.
 
+An additional [source-level v11 adapter](proofs/dot-r30-slopes-qiu-v11-block-interface.md) gives a paper derivation using the actual upstream formal block-sampling, congruence, and monomial-count declarations. The adapter is not yet a Lean implementation.
+
 ## 5. Formalization and reproducibility
 
 Two distinct tracks are deliberately separated:

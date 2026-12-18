@@ -32,6 +32,8 @@ Start from the proved declarations `Erdos52.Cover.bounded_degree` (ArithmeticBou
 
 Do not use upstream `Answer`, `Review`, a completed ES-to-target adapter, Qiu Estimates I/II or the Alpöge comparator as a shortcut. Some arithmetic modules share files/imports with conditional reductions: inspect the **actual proof dependency graph**, not just filenames.
 
+**Source-level adaptation now available:** the [v11 block and one-block adapter](../proofs/dot-r30-slopes-qiu-v11-block-interface.md) gives the paper replacement of the sampling interface and identifies the formal monomial-count statement for Shifts. Implement this route directly against the pinned declarations rather than inventing a paper-only axiom. No Lean replay of the adapter is claimed.
+
 ## What already checks, and what will count as finished
 
 * The [local inventory and check script](../formal/README.md) target Lean/Mathlib **4.19.0**. Its recorded audit covers 23 files and 406 declarations; `QiuWalkToES.lean` still takes `WalkExtraction` as a premise. The finite entropy, counting and walk lemmas can be ported individually. `QiuESReal.lean` supplies the finite-size adjustment, not the large-set bound. Never mix 4.19 and 4.34 compiled objects.
