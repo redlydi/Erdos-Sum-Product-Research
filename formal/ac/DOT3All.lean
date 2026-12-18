@@ -2,6 +2,8 @@ import ACAdaptiveSurvival
 import ACCollisionGroup
 import ACConvolutionRatio
 import ACDefinitions
+import ACDependencyGuard
+import ACFiniteProbe
 import ACGroupedKernel
 import ACJoin
 import ACLawTransport
@@ -15,8 +17,10 @@ import ACReturnBoards
 import ACShiftMargin
 import ACShiftNormalization
 import ACShiftRow
+import ACUniformGraphWalk
 import ACUniformNoise
 import ACWalkMargin
+import ACWalkMonomialization
 import ACWordConvolution
 import ActualWalkAdapter
 import ActualWalkCensor
@@ -27,6 +31,7 @@ import CommonMovesAtom
 import CommonMovesKernel
 import CommonMovesPath
 import CommonMovesWord
+import DefinitionBoundary
 import Dot3ACAdapter
 import Dot3ACParameters
 import Dot3ACScale
@@ -36,7 +41,9 @@ import Dot3GaugeBudget
 import Dot3PhysicalReturn
 import Dot3RoundV
 import Dot3SmoothingActual
+import Dot3SmoothingFiniteIncrement
 import Dot3SmoothingGlue
+import Dot3SmoothingIIDWords
 import Dot3SmoothingPosterior
 import Dot3SmoothingUniform
 import ESStatement
@@ -46,5 +53,8 @@ import PhysicalShiftWalk
 import QiuFixedDifference
 import RationalWalkConstraints
 import RealWalkBounds
+import SlopesBlockNear
+import SlopesBlockQuotients
+import SlopesBlockRecords
 
 /-! Build umbrella for all checked local modules. This import is not a proof of the open final theorem. -/
