@@ -1,0 +1,18 @@
+# Research index
+
+## Read the paper argument in order
+
+1. **[The affine collision test](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/proofs/affine-collision-test.md).** This defines the two rational configurations, Slopes and Shifts, the allowable probability laws, and the order of quantifiers: fix the moment before taking the configuration size to infinity.
+2. **[Unrestricted rational Slopes](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/proofs/final-unrestricted-rational-slopes.md).** A large collision moment for the uniform law would give actual secants on many rows that share one Fourier measure. The proof combines simultaneous Fourier sums with arithmetic sampling and congruence bounds. Read the [Dot‑3 valuation filter](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/95792593998b640203f936cb54300b46b080e013/proofs/dot3-r4-spectral-valuation-filter.md) alongside it: the filter replaces Qiu's Corollary 13.2, but not Theorems 9.1 and 10.1.
+3. **[Shifts and the full affine collision theorem](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/proofs/final-affine-collision-theorem.md).** The short proof uses one genuine shift row and Qiu's Proposition 7.1. The [Dot‑1 weighted Shifts proof](../proofs/dot-round-27-shifts-weighted-physical-restriction.md) is a separate argument giving a stronger weighted conclusion under its stated arithmetic input.
+4. **[From affine collisions to sum–product](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/proofs/final-erdos-szemeredi-proof.md).** The finite reduction gives the near-quadratic bound for every finite nonempty set of positive rationals, in particular positive integers. This implication introduces no additional arithmetic assumption.
+
+## Dependencies and verification
+
+The [independent team audit](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/95792593998b640203f936cb54300b46b080e013/proofs/dot3-r4-full-ac-dependency-audit.md) checks the source statements, quantifiers and proof interfaces. Its preferred route uses [Qiu v3](https://zenodo.org/records/25204808) and the arithmetic-Jacobian theorem, not an unproved Vojta conjecture, Qiu's completed Estimates I/II or a finished sum–product theorem. The [updated Dot‑1 review](../proofs/dot-astra63-spectral-candidate-initial-audit.md) distinguishes those checks from external verification logs. The result is a **complete paper deduction from cited auxiliary theorems**, not a claim of priority, peer review or end-to-end formalization.
+
+The [Lean triangular counting lemma](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) checks decoding once the requisite fibers are given; it does not construct those fibers. The [formal verification guide](../formal/README.md) distinguishes this project's work from the separate external certificate.
+
+## Earlier research and experiments
+
+The [mixed-prime inverse theorem](../proofs/mixed-prime-inverse.md) gives a separate sum–product result for sets with few distinct prime factors on average. The [all-moduli example](../proofs/all-moduli-residue-obstruction.md) and [crossed-repair bounds](../proofs/dot-round-30-slopes-crossed-projective-repairs.md) explain why two earlier approaches did not close the general case. They are not dependencies of the spectral proof. See the [experiment guide](../experiments/README.md) for executable checks; finite examples test intermediate claims, not asymptotic theorems.

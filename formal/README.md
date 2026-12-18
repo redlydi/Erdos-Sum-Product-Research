@@ -2,6 +2,27 @@
 
 This directory separates a published complete Lean certificate from the project's own independent formalization work. A checked implication is not a proof of its assumptions.
 
+
+## Current AC-route development (18 December 2026)
+
+The complete paper route is indexed in [proof dependencies](../docs/PROOF_DEPENDENCIES.md) and its formal obligations in the [roadmap](../docs/FORMALIZATION.md). Our end-to-end AC and ES theorems are **not yet kernel-certified**.
+
+| Module | What is checked | Explicit boundary |
+|---|---|---|
+| [SlopesSpectralSelection.lean](SlopesSpectralSelection.lean) | Finite heavy/rare valuation-filter tree, rare-depth bound, weighted energy unrolling and extraction of a large leaf. Compiled and independently rerun under Lean 4.19.0; exit 0. | The one-step analytic norm inequality is a local premise; no Fourier layer construction or full Slopes proof is assumed. |
+| [SlopesTriangularMass.lean (Astra, pinned)](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) | Finite decoding and collision cap; the source audit records exit 0. | The residue readings and their fiber bounds must still be constructed. |
+
+To check the new local finite module from a matching Lean/Mathlib workspace, run:
+
+~~~bash
+cd formal
+lake env lean SlopesSpectralSelection.lean
+~~~
+
+The three reported theorems rare_depth, energy_from_leaves, and exists_large_leaf use only propext, Classical.choice, and Quot.sound. A root rerun against the same source confirmed exit code 0.
+
+The following sections document the separate external certificate and historical local modules. They are retained for reproducibility, not presented as the new AC-route proof.
+
 ## 1. Complete published theorem
 
 The direct Alpöge–anonymous proof of Erdős–Szemerédi was checked by [Sutherland's December 16 independent audit](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html). Its verified target is `ErdosSzemerediProof.theoremProved : ErdosSzemeredi.Statement`. It includes a many-fold bound over number fields. No additional conjectural hypothesis is needed to deduce the integer case.

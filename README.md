@@ -26,6 +26,8 @@ The new paper argument has **not** been formalized end-to-end in Lean or indepen
 | **Spectral refinement and source audit** | Paper audit; finite local Lean checks | [Valuation filter](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/95792593998b640203f936cb54300b46b080e013/proofs/dot3-r4-spectral-valuation-filter.md), [source and dependency audit](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/95792593998b640203f936cb54300b46b080e013/proofs/dot3-r4-full-ac-dependency-audit.md) |
 | Full Lean formalization **of this new AC route** | In progress; not yet complete | [Formal development](formal/README.md) |
 
+**Reading guide:** [research index](docs/RESEARCH_INDEX.md) · [proof dependencies](docs/PROOF_DEPENDENCIES.md) · [Lean formalization roadmap](docs/FORMALIZATION.md)
+
 ## 2. Affine Collision principle
 
 The [original definition and finite reduction](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/1797456148919e17e7836134fda51b8727096a0b/proofs/affine-collision-test.md) use the fixed constant \(\rho=1/300000\).
@@ -68,7 +70,7 @@ The [Dot-1 independent candidate review and updated dependency comparison](proof
 
 Two distinct tracks are deliberately separated:
 
-**Our AC route.** Astra's [SlopesTriangularMass.lean](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) checks finite triangular decoding and collision counting. The independent audit reports a successful Lean 4.19 replay with only standard axioms. The analytic spectral steps, arithmetic theorem interfaces, physical layouts and final reduction still require a connected full formalization.
+**Our AC route.** Astra's [SlopesTriangularMass.lean](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/c244458c0505916c423fe8b08de74fb1d5147192/formal/SlopesTriangularMass.lean) checks finite triangular decoding and collision counting. The independent audit reports a successful Lean 4.19 replay with only standard axioms. The new local [SlopesSpectralSelection.lean](formal/SlopesSpectralSelection.lean) checks the finite weighted valuation-filter tree and extraction of a large leaf, with the local analytic norm inequality kept explicit; independently recompiled in Lean 4.19.0 (exit 0, standard axioms only). The analytic inequality, arithmetic interfaces, physical layouts and final reduction still require a connected full formalization.
 
 **External certificates and earlier local modules.** See [formal/README.md](formal/README.md) for precise scope and the separate certificate replay. Our older modules use the pinned Lean and Mathlib versions in that directory.
 
