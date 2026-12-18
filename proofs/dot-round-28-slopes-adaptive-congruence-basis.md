@@ -1,0 +1,26 @@
+# Conditional basis sampling sharpens the polynomial congruence conductor
+
+This strengthens the companion polynomial-congruence conductor ad527804. Its square-frequency estimate holds with a dimension-independent denominator 3 in the allowable N-exponent; it also applies after moving projective chart normalization at correctly charged bad primes. The proof is entirely elementary up to the application of the companion's fixed Vojta exceptional list.
+
+**Adaptive-basis theorem.** Retain k,D,L,M,H,π_p and τ_L from the companion. If τ_L≤1/2, then
+\[
+  \sum_{\pi_p\ge\max(2\tau_L,16kD/L)} \pi_p^2\log p
+                  \ \ll\ kD(H+(\log M)/L).                         \tag{1}
+\]
+In particular no condition of the form Mτ_L≪1 and no 1/M cutoff is needed.
+
+Draw the M degree-L monomial rows in order. At each step condition the draw on lying outside the span of the previous rows. This discards probability at most τ_L, by choosing any nonzero rational polynomial in the annihilator of that proper rational span (the first row is always nonzero). Therefore the procedure is well-defined and produces Δ≠0 with probability one. Conditional expected row height is at most H/(1−τ_L), whatever the preceding rows. Fix a prime p and choose a degree≤D equation achieving π_p. Regardless of the history, the next row hits its reduction with probability at least π_p−τ_L. Let n be its random total hit count, so E n≥M(π_p−τ_L)≥Mπ_p/2 in the range of (1). The integer divisibility lemma of the companion gives v_p(Δ)≥f(n), where
+\[
+ f(x)=\sum_{t=1}^{\lfloor L/d\rfloor}(x-M+M_{L-td})_+
+\]
+is increasing and convex on the real line. Jensen therefore gives E v_p(Δ)≥f(Mπ_p/2)≥Mπ_p²L/(32kD) by the same column calculation: for each positive t≤π_p L/(4kd) the summand is at least π_p M/4, and there are at least π_p L/(8kd) such t. The condition π_p≥16kD/L suffices. Sum over p, and pay E log |Δ|≤M(log M+LH/(1−τ_L)). The constructed rows are not independent; all estimates above use conditional expectations or Jensen, not a binomial tail. The observed rational terminal word also never needs independent slots.
+
+**Improved scale.** In the actual retained k-slot application τ_L≤N^{σk+κ+o(1)} sqrt(L/N), with κ the mass-retention loss. For any fixed
+\[
+               c<(1-2\sigma k-2\kappa)/3,\qquad c>0
+\]
+take L=ceil(64kD N^c), which gives τ_L=o(N^{-c}). This proves (1) throughout π_p≥N^{-c}, even for k large fixed. The same convex-basis proof is available with any sharper independent bound on τ_L.
+
+**Projective coordinate variant.** Replace Z^k by (P^1(Q))^k and use k primitive integral coordinate pairs, with row height H=E sum_i h(z_i). Use the full Segre--Veronese evaluation matrix of multidegree (L,...,L); M=(L+1)^k. Define π_p using nonzero multihomogeneous polynomials of multidegree (d_1,...,d_k), 0≤d_i≤D, on projective reductions. The coefficient is still a nonzero polynomial rather than a zero global section. For a fixed leading monomial of F_p the number of degree-(L,...,L) basis monomials divisible by its t-th power is precisely product_{i}(L−td_i+1) for tD≤L. Replacing maximal leading powers by F^a times the complementary monomial preserves the multidegree and is again a unitriangular basis change over Z. Consequently the complement fraction is at most k tD/(L+1) and the same convex expectation proof gives (1) for this H and τ_L (now for multidegree at most L separately). Prior probability of a nonzero rational multihomogeneous equation on the product of k iid N-element projective palettes is at most kL/N by fiberwise root counting; moving a palette by a projective automorphism preserves distinctness. This proves the same exponent c. A sample at infinity or infinity reduction needs no special exclusion.
+
+For a positive terminal t, normalize all true slopes to positive divisors of T with fixed clearing factor, and in each slot choose any three distinct actual normalized slope anchors determining a rational projective calibration to 0,1,infinity. The primitive matrix and its determinant have logarithmic heights O(log T+1), uniformly: for primitive positive integers bounded by T the two cross-ratio linear forms use products of at most two such integers or differences up to T; clearing an overall gcd only improves bounds. Thus the logradical of primes of bad reduction for any such fixed k maps is O_k(log T+1). At all other primes, a projective change induces a bijection on each bounded-multidegree space of equations over F_p. If z denotes the calibrated tuple and H its retained mean projective height, one may therefore ban bad-reduction primes and ALL original primes whose maximal degree-D hit probability on that k-slot source law exceeds γ, at cost O_k(log T+1)+O_{k,D}((H+1)/γ²) for γ≥N^{-c}. Whenever H+1≤O(N^{-2b}log T) for some fixed 0<b≤c this is O(log T) even at γ=N^{-b}. The companion's fixed-conductor list then puts polynomially escaping primes on almost the full simple shifted logweight of all but O(1) distinct uncalibrated target divisors (error η max(1,log T)). One can use the separate-exception-list union bound in the companion for a catalog. There is NO proof that every terminal has such a small-height source law. Hence neither the basic determinant bound nor this sharpening proves Slopes.
