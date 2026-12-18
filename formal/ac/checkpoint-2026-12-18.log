@@ -1,0 +1,121 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+--- ACDefinitions.lean SHA256 2b7c6758bb508f2eebd5b5b879c06f5055ddab830f0cec43edf1f0294815b077
+'Dot3AC.Law.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.Law.pushMass_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_eq_pushMass_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.affineCollision_of_allFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACDefinitions.lean: exit 0
+'Dot3AC.Law.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.Law.pushMass_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_eq_pushMass_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.affineCollision_of_allFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 88 local declarations
+Audit_ACDefinitions.lean: exit 0
+--- ACMultiplicityLift.lean SHA256 aa5f20c0f3b3cb3072281d1901f22286c122aae8e5dc390b6fabf83647b7a6ce
+'Dot3AC.MultiplicityLift.packed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_return_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.add_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.mul_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACMultiplicityLift.lean: exit 0
+'Dot3AC.MultiplicityLift.packed_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.encode_return_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.add_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.mul_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_add_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.MultiplicityLift.exists_mul_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 25 local declarations
+Audit_ACMultiplicityLift.lean: exit 0
+--- Dot3FixedMoment.lean SHA256 f00b8b80f8f83ae7cb454c1abfd3cfa88f83cee90c6cd288019084c96d7f57bd
+'Dot3FixedMoment.rounds_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.walk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.fixed_m_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.shift_entropy_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.congruence_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.haar_union_margin' depends on axioms: [propext, Quot.sound]
+Dot3FixedMoment.lean: exit 0
+'Dot3FixedMoment.rounds_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.walk_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.fixed_m_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3FixedMoment.shift_entropy_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.congruence_margin' depends on axioms: [propext, Quot.sound]
+'Dot3FixedMoment.haar_union_margin' depends on axioms: [propext, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 17 local declarations
+Audit_Dot3FixedMoment.lean: exit 0
+--- ESStatement.lean SHA256 d53d0d8c3fb43def380e89248e271165d9460dbf7aa60873f582e1b92ba147f9
+'Dot3ES.IntegerTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.PositiveRationalTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalLarge_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalTarget_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_positiveRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ESStatement.lean: exit 0
+'Dot3ES.IntegerTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.PositiveRationalTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalLarge_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.positiveRationalTarget_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_positiveRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3ES.integerTarget_of_noJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 23 local declarations
+Audit_ESStatement.lean: exit 0
+--- LayoutExtraction.lean SHA256 d4c19dcccc634cc222c02a92d4cb30975b84f0ddc841baef5ce36fd68a4495a7
+'Dot3Layout.exists_fresh_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.retained_slope_pair' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.partner_fiber_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.mem_recon_iff' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.recon_length_le' depends on axioms: [propext]
+'Dot3Layout.walk_mass_upper' depends on axioms: [propext, Quot.sound]
+LayoutExtraction.lean: exit 0
+'Dot3Layout.exists_fresh_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.choose_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.extract_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.retained_slope_pair' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.partner_fiber_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3Layout.mem_recon_iff' depends on axioms: [propext, Quot.sound]
+'Dot3Layout.recon_length_le' depends on axioms: [propext]
+'Dot3Layout.walk_mass_upper' depends on axioms: [propext, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 187 local declarations
+Audit_LayoutExtraction.lean: exit 0
+--- ACCollisionGroup.lean SHA256 d1f2ee9e3a0529699eb75502b4558d8d12d464d52826a333bba4592e823e50a4
+'Dot3AC.physicalSlope_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalShift_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.product_return_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACCollisionGroup.lean: exit 0
+'Dot3AC.physicalSlope_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.physicalShift_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.product_return_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 32 local declarations
+Audit_ACCollisionGroup.lean: exit 0
+--- ACLawTransport.lean SHA256 2b38969a044149ac74a8c51366e3cabd052957ee5e98931bb18f845c827d7829
+'Dot3AC.Law.pushMass_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_uniformShiftRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.fixedMomentAC_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ACLawTransport.lean: exit 0
+'Dot3AC.Law.pushMass_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.wordWeight_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_pushFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.collision_uniformShiftRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dot3AC.fixedMomentAC_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOT3_AC_AXIOM_AUDIT 24 local declarations
+Audit_ACLawTransport.lean: exit 0
+PASS: 7 checked source modules; only standard Lean axioms
