@@ -24,7 +24,7 @@ The [DOT-3 rounds](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/d4
 
 ## GitHub snapshot
 
-All 16 pre-existing refs were enumerated. The three supplied reference heads agreed exactly. There was no later delta on those three refs when checked. The dedicated research branch starts at 17974561, which contains the original AC test. No other ref was modified.
+All 16 pre-existing refs were enumerated. The three supplied reference heads agreed exactly. These were the initial heads. The second check found one change, recorded below. The dedicated research branch starts at 17974561, which contains the original AC test. No other ref was modified.
 
 | Branch | Pinned commit |
 |---|---|
@@ -44,3 +44,7 @@ All 16 pre-existing refs were enumerated. The three supplied reference heads agr
 | `research/dot3-slopes-extraction` | [d44f2d12](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/d44f2d12e7cf8596d0db416b4d5fe15dca0553bb) |
 | `research/grok-independent` | [17974561](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/1797456148919e17e7836134fda51b8727096a0b) |
 | `research/sum-product-investigation` | [71eacbed](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/71eacbed46bcfa65181f1f30ee3bfdaaba9d90b1) |
+
+## Second synchronization
+
+DOT-1 moved to [d5fc7441](https://github.com/redlydi/Erdos-Sum-Product-Research/commit/d5fc7441ebf291638b15f0a9189e1c42c048cee7). The delta comprises the [crossed projective repairs](https://github.com/redlydi/Erdos-Sum-Product-Research/blob/d5fc7441ebf291638b15f0a9189e1c42c048cee7/proofs/dot-round-30-slopes-crossed-projective-repairs.md) and its status and audit update. It controls independent calibrated abscissa, ordinate and row-word draws at one retained terminal or common exterior, under relative unit restriction. A matched diagonal supplies no comparable lower bound for independent draws. The spectral proof uses no such crossing. The audit there covers earlier DOT results, not this new argument. The other 15 pre-existing heads were unchanged.
