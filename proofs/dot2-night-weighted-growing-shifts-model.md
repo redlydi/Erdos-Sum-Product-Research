@@ -1,0 +1,32 @@
+# Weighted Shifts model criterion with growing algebraic degree
+
+This strengthens the [true moving-gauge specialization](dot2-night-global-shifts-specialization.md) in two ways. It uses a second-moment load rather than a maximum load, and allows a slowly growing physical curve degree. No such model is forced for an arbitrary Shifts input.
+
+**PROVEN.** Keep the actual setup and proper curve–line intersections of the previous result. Write \(d\) for the maximum curve degree, \(a\) for the total degree of the rational chart functions for \(h,c,d_i\) and curve coefficients, and \(r\) for the common parameter dimension. Allow each chart coefficient independently to have polynomial rational height; no common-denominator hypothesis is necessary. For a fixed \(m\), suppose
+\[
+  d\log(2+d)+(r+1)\log(2+ad)=o(\log\log\log N).
+\]
+For arbitrary nonnegative masses on the true edges in a single such model, let \(\mu(z)\) be their total mass at the actual normalized pair \(z=(u,v)\). Then
+\[
+ E_m\ \le\ N^{o(1)}\Big(\sum_z\mu(z)^2\Big)^m .
+\]
+For uniform mass on \(E\) actual edges, with loads \(L_z\), this uses the effective diversity \(E^2/\sum_z L_z^2\), instead of \(E/\max L_z\). It applies even when a few normalized pairs have noticeably heavier loads. In particular effective diversity \(N^{2\rho+\epsilon}\) suffices for every fixed \(m\), with the original physical law.
+
+## One simultaneous algebraic model
+
+Choose one physical representative per distinct ordered normalized pair with its summed mass. Substitute \(v=(h+c u)/d_i\) in its curve. Clear denominators, record the polynomial is nonzero and both gauges positive and nonzero, and select the original positive root \(u\) by its complete derivative sign vector (Thom encoding). This identifies a distinct root even at non-simple roots, and one admits only the chosen \(u\) with \(v>0\). Record pairwise distinctness and every actual collision in the two products among the chosen representatives. The polynomials in one predicate have \(r\) shared variables and at most \(2m\) local roots. The tests each eliminate one block of at most \(2m\) existential root variables; all derivative signs can be recorded in the same fixed-size variable block. They are not quantified simultaneously for all actual edges.
+
+There are at most \((a+1)^r\) monomials per chart function. Clearing their rational coefficient denominators, and next those of the \(O(d^2)\) substituted coefficients per curve, makes chart polynomial degree \((2+ad)^{O(1)}\) and bits at most \((2+ad)^{O(r+1)}\log N\); derivative signs do not require new variables. The fixed-quantified-dimension real elimination estimates (see [Basu's survey, Heintz–Roy–Solernó–Renegar style one-block quantifier bounds](https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf)) thus give unquantified polynomial sign conditions of degree \((2+ad)^{O_m(1)}\) and coefficient bits \((2+ad)^{O_m(r+1)}\log N\). The root tests include nonvanishing denominators. Take one quantitative real sample in the corresponding sign condition of all these polynomials, as in the previous proof. Common real sampled field \(K\) has degree \(\exp(O_m((r+1)\log(2+ad)))\), with analogous height multiplier on \(\log N\). Sampled normalized pairs preserve positivity, distinctness and the evaluated true joint product equalities, and each pair has joint relative degree at most \(d\) because its right coordinate is in \(K(u)\). Fixed degree and chart dimension are included. These estimates do not require representing all roots in one field of absolute degree \(d\).
+
+## Uniform \(\ell^2\) accounting through relative orbit and ideal cells
+
+In the ordinary rational Galois representation on the classes in \((\mathscr L^\times)^2\otimes\mathbb Q\) over the joint splitting field of all sampled pairs above \(K\), each pair has an orbit of size at most \(d\). Within one fixed isotypic support cell, the common kernel of its at most \(d\) active irreducible types has index **at most \(d!\)**: choose one pair of that cell, and all its active types are constituents of that one permutation module on its orbit. Thus the permutation kernel lies in all their kernels. Its fixed field \(F\) is normal over real \(K\), of relative degree at most \(d!\), and is stable under complex conjugation. For one coordinate \(x>0\), its conjugates over \(F\) differ by roots of unity; its norm \(w=x^k\zeta\) has \(k\le d\), so \(w\overline w=x^{2k}\in F\). The injective common power \(2\operatorname{lcm}(1,\ldots,d)\) places both coordinates of the entire cell in \(F\). This need not place every cell in one absolute field.
+
+Writing \(D_F=[F:\mathbb Q]\) and \(H_F\) for the logarithmic height of powered coordinates, the stated budget ensures \(D_F=(\log\log N)^{o(1)}\) and \(H_F=\log N\,(\log\log N)^{o(1)}\). Consequently the ideal orientation, divisor and unit packing bounds in the previous proof cost \(N^{o(1)}\), since their logarithmic costs can be bounded by \(O_m(D_F^2H_F/\log(2+D_F H_F)+D_F\log(2+D_F H_F)+D_F^3)\). In each oriented cell a product has at most \(R=N^{o(1)}\) tuples. Cauchy–Schwarz **at each product** then gives for its weighted measure \(\sigma\)
+\[
+ \sum_p\left(\sum_{\prod z_i=p}\prod_i \sigma(z_i)\right)^2
+ \le R\left(\sum_z\sigma(z)^2\right)^m .
+\]
+Minkowski and Cauchy–Schwarz over the \(N^{o(1)}\) orientation classes keep exactly this \(\ell^2\) bound with subpower losses. In a balanced \(2m\)-word every isotypic name appears at least twice. For each equality pattern of the local name lists, sum the Fourier Hölder bounds for the cells using weighted Shearer with capacities \(M_S=\sum_{z\in S}\mu(z)^2\): the entropy variational proof in the earlier result yields \((\sum_S M_S)^m\), and does not require the capacities to be integer counts. There are only \(\exp(O_m(d\log(2+d)))=N^{o(1)}\) patterns. This proves the claimed total; projecting away the shift-sum part of the actual collision can only increase the counted energy. The proof does not invoke truncated-simplex mixing, which would retain a maximum-load penalty.
+
+A fractional cover by many individually small models and Minkowski alone cannot in general force extra decay: if each chart carries at most \(M\) distinct pairs, every nonnegative decomposition \(w=\sum_i w_i\) of total mass 1 has \(\sum_i\|w_i\|_2\ge M^{-1/2}\). Thus the weighted estimate helps when **one** coherent chart has useful diffuse mass, or when one can prove true cross-chart cancellation. It does not fix a missing extraction theorem.
