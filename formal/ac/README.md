@@ -28,6 +28,15 @@ See [the replay log](verification-2026-12-18.log) for module SHA-256, commands'
 outcomes and axiom lists. A local no-axiom theorem with an explicit input is
 not evidence that the input has been discharged.
 
+## Round VI endpoint
+
+`ACToInteger` checks `Dot3AC.integerTarget_of_affineCollision :
+Dot3AC.AffineCollision → Dot3ES.IntegerTarget` on Lean 4.19.0. The premise
+is the original physical rational AC, not a smoothed-graph assumption.
+`ACToIntegerBoundary` audits the literal theorem type. See the [Round VI
+dependency map](../../proofs/dot3-r6-lean-status.md). AC itself has not yet
+been checked unconditionally.
+
 ## Interfaces
 
 * `ACDefinitions` and `ACLawTransport`: exact physical addresses, independent

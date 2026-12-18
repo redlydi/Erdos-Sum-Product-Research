@@ -36,6 +36,9 @@ jobs:
           build: 'false'
           test: 'false'
           lint: 'false'
+      - name: Negative tests for the proof boundary
+        working-directory: formal/ac
+        run: python3 test-guard.py
       - name: Lake build (warnings are errors)
         working-directory: formal/ac
         run: lake build

@@ -6,6 +6,7 @@ on:
       - research/dot3-slopes-extraction
     paths:
       - formal/qiu-v11/**
+      - formal/qiu-interface-v11/**
       - .github/workflows/lean-qiu-v11.yml
 
 permissions:
@@ -45,3 +46,6 @@ jobs:
       - name: Check only the arithmetic prerequisites on Lean 4.34.1
         shell: bash
         run: bash formal/qiu-v11/replay-arithmetic.sh qiu-v11-work
+      - name: Discharge the recorded covering premise of physical Shifts
+        shell: bash
+        run: bash formal/qiu-interface-v11/replay-shifts.sh qiu-v11-work formal/qiu-interface-v11/shifts-434
