@@ -1,0 +1,42 @@
+# The full physical two-word posterior can have a product-balanced generic sector with no redundant direction graph
+
+**Counterexample to a support/matching shortcut, not to uniform Slopes AC.** For any fixed m≥4, there are genuine original configurations with E_m(U)=N^(−m−5+o(1)) where an N^(−o(1)) fraction of the actual full-uniform mixed collision posterior has 2m distinct slope slots and realizes NO direction graph on any of its distinct slots with k>2v−3, v vertices and k edges, by any choice of auxiliary real or complex planar points. In particular no six of these slots realize the K4 cubic. This is stronger than inability to reuse a particular assigned chart terminal; it still does not satisfy the near-base failed-moment premise. The proof does not treat the slope-only posterior as the actual physical law.
+
+### Genuine Slopes and a sharp exponent for the full energy
+
+Take N=n², two disjoint pools P,Q of n ordinary primes ≤C n log(2n) (the prime number theorem suffices), and all rows r=pq, (p,q)∈P×Q. They are distinct integers ≤K=O(N(log N)²). Each has H=N² points indexed by a common set of H consecutive centered integer digits j (containing [−floor(H/4),floor(H/4)]), with physical coordinates
+```
+                   (φ(r)+j, ψ(r)+r j).
+```
+Here φ,ψ are additive-valued homomorphisms on the finite-rank multiplicative group of slopes (one may first define them on all prime generators). Generic rational choices avoid coordinate coincidences between all different rows on each axis: nonidentical rows have different prime exponent vectors. Within a row both coordinates are injective. The prescribed rows have distinct positive rational slopes, and common further translations can make all coordinates positive if desired. On any two m-words with equal slope product the φ,ψ terms cancel identically. Thus conditional on a product-balanced row tuple the planar success probability b is precisely that its 2m independent uniform digits solve the two signed sums Σσ_i j_i=Σσ_i r_i j_i=0.
+
+For EVERY such row tuple b ≥ c_m/(H² K). Indeed draw 2m independent small positive digits k_i in [1,floor(H/4)] and take their signed planar total. It has O_m(H² K) possible values. Two independent digit vectors have equal such totals with probability ≥1/O_m(H² K) by Cauchy. Their componentwise differences lie in the true centered digit set, and each particular difference vector can arise in at most floor(H/4)^(2m) ways. This yields the claimed probability for the independent uniform centered digits, with a fixed m-dependent constant. No unverified distributional analogy is used.
+
+For an upper bound fix the first m row names s_1,...,s_m. If not all equal, put W=max s−min s>0, g=gcd(s_2−s_1,...,s_m−s_1)>0. Use the slots of smallest and largest slope as pivots. Their two columns (1,s_min),(1,s_max) span the index-W lattice y−s_min x=0 mod W. Once all nonpivot digits are fixed, at most one pivot pair works, costing H^(−2), and their combined residue must be null. The residues of the remaining first-word digit increments generate the subgroup of order W/g in Z/W (the pivots have zero residue; adding other-shore residues cannot shrink that subgroup). Each uniform H-digit variable mod W is dominated by twice uniform since H≥W. Convolving independent uniform subgroup measures gives exactly the uniform measure on their sum; domination costs at most 2^(2m). Thus b≤C_m H^(−2) g/W. If all first-word rows agree, use b≤1/H instead.
+
+For uniform independent first-word row names from the N distinct integers, E[1_(W>0)g/W]≤N^(−1+o(1)). On dyadic W∈[T,2T], bound g≤Σ_(a|g) a. Conditional on the first name, all others must in particular be in that same residue mod a and within 2T of it. Their probability is ≤((1+4T/a)/N)^(m−1). Only a≤2T can divide positive g≤W. Therefore the dyadic contribution is at most
+```
+ C_m T^(−1) Σ_(a≤2T) a ((1+4T/a)/N)^(m−1)
+       ≪_m T^(m−2)/N^(m−1)      (m≥4).
+```
+Sum T≤K=N^(1+o(1)). All first rows equal has probability N^(1−m). Given any first m rows, unique factorization gives at most (m!)² ordered product-matching second lists: independently permute the two prime token lists. Each costs N^(−m) in true row sampling. Altogether
+```
+ E_m(U) ≪_m N^(−m)[H^(−2)N^(−1+o(1))+N^(1−m)/H]
+        ≤ N^(−m−5+o(1)).
+```
+
+### The numerical directions on a long prime-token cycle
+
+Take independent p_i∈P,q_i∈Q, i=1,...,m. First word rows are p_i q_i and the second word is exactly p_i q_(i+1) in that order, cyclically. The row product always matches and this specified second list costs N^(−m) in the original experiment. Over symbolic nonzero parameters p_i,q_i the image is the full product hypersurface
+```
+       T:    X_1 ... X_m = Y_1 ... Y_m       in (C*)^(2m).
+```
+Indeed the Y_i/X_i ratios determine successive q_(i+1)/q_i, consistently exactly on T; after choosing one q one recovers every p_i. Positive parameters are not required for this algebraic identity; all final actual directions are positive. All 2m numerical rows are distinct when the p's and the q's separately have no repeats, an event of probability 1−O_m(1/n).
+
+For any given finite simple graph on v vertices with k designated edges, its realizable direction tuples lie in a variety of dimension at most 2v−3: on the open set of distinct relevant point pairs normalize one vertex by translation and one nonzero coordinate difference by scaling (finite charts), then take the closure of the rational direction map to (P¹)^k. Degenerate pairs do not have a direction and are excluded. The closure is invariant under the diagonal action of PGL₂ on directions, from invertible linear changes of the plane. Isolated vertices only weaken the bound. If k>2v−3 it is proper. At fixed m there are only finitely many relevant such graphs and identifications of chosen slots; one may remove isolated vertices first. Multiedges cannot encode distinct slopes on the same pair.
+
+No such variety contains the full toric image of the associated slot projection on the long cycle. If any slot is omitted, the projection of T onto the chosen slots is already all of the smaller torus. If all slots are used, any PGL₂-invariant closed subset containing T must be the full space. To see it fix a generic tuple of distinct nonzero finite directions z_1,...,z_(2m) and let f(s)=∏_(i≤m)(s−z_i)/∏_(i>m)(s−z_i). Its degree is m≥2; a generic complex value has at least two distinct finite inverse images a,b outside the listed directions. Applying s↦(s−a)/(s−b) to every direction gives a nonzero finite tuple satisfying the product identity, since f(a)=f(b). Thus the invariant subset contains a dense set of direction tuples. This argument concerns ordinary complex direction varieties; one does not mistakenly treat numerical product as a projectively invariant relation.
+
+For each of those finitely many proper graph constraints select a polynomial vanishing there but nonzero on the parameterized image of our prime-token cycle. Its substitution X_i=p_i q_i,Y_i=p_i q_(i+1) is a nonzero polynomial of degree bounded solely by m and the chosen graph. Schwartz–Zippel on the independent n-element prime pools shows the violation set (zeros of at least one such polynomial) has probability O_m(1/n). In particular 1−O_m(1/n) of the first row tuples in this long-cycle experiment avoid *every* redundant graph, even if its type and auxiliary points would have been chosen after seeing all numerical slopes. For K4 on six slots in particular, no projective argument is needed when 2m>6: those coordinates range densely and the standard nonzero K4 direction polynomial is excluded.
+
+Use the earlier planar lower bound on every one of these true row words. The resulting complete graph-avoiding mixed-collision event has unconditional mass ≥c_m(1−O_m(1/n))N^(−m)/(H²K)=N^(−m−5−o(1)). This gives the matching full-energy exponent and, on dividing by the proved full-energy upper bound, ≥N^(−o(1)) genuine full collision posterior mass in the specified graph-avoiding sector. The auxiliary digit coordinates on collisions here solve BOTH exact planar equations, and the long-cycle numerical directions already solve the product equation. This is not a near-base counterexample: its canonical full energy is very small, and a positive universal Slopes proof may crucially exploit failure to supply new graph relations.
