@@ -1,0 +1,23 @@
+name: Stop the superseded Lean verification run
+on:
+  push:
+    branches: [release/audit-v1.0.1]
+    paths: [.github/workflows/stop-audit-v1.0.1.yml]
+permissions:
+  actions: write
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Cancel only the requested Lean run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/50359421897"
+          run="$(gh api "$endpoint")"
+          jq -e '.head_sha == "71026d0b20a21f53a61982ebce4d8c31a87eb265" and .name == "Verify the exact v1.0.1 release"' <<<"$run" >/dev/null
+          if ! jq -e '.status == "completed"' <<<"$run" >/dev/null; then
+            gh api -X POST "$endpoint/cancel" || gh api -X POST "$endpoint/force-cancel"
+          fi
