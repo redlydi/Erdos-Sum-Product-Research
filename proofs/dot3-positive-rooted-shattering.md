@@ -1,0 +1,33 @@
+# DOT-3: linearly many independent physical choices in a closed positive core
+
+**PROVEN.** Positive Core worker; fixed-original-moment statement independently audited. Uses the original iid uniform mixed law and the positive-core quadrature of [XXIII](dot-round-23-slopes-positive-prefix-circuits.md) and [XXV](dot-round-25-slopes-closed-positive-terminal-cores.md). No Vojta, Goel, or Qiu Estimates I/II enters this deduction. This is projection shattering: completions are genuine positive words, but their repair coordinates are not asserted independent.
+
+Fix m, N tending to infinity, Q=N², rho=1/300000. Let p_h be the actual h-fold terminal mass, e_m=sum_t p_m(t)^2 >= N^(-2rho m), and let t be sampled with true collision-terminal probability p_m(t)^2/e_m. Except for o(1) mass, p_m(t)>=e_m/log N and the XXV simultaneous relative quadrature hypotheses hold. Let the retention floor beta_* be N^(-o(1)), and take any symmetric deletion retaining conditional mass beta>=beta_*. All words are original physical words, each containing at most one label per row after the known repeated-row pruning.
+
+## Finite counting on disjoint genuine books
+
+For F in [L]^h, call d positions pair-shattered if there are two distinct symbols in each such position and every one of the 2^d assignments is the projection of a word in F. If no (d+1)-coordinate pair system is shattered, then
+$$ |F|\le\sum_{b=0}^d {h\choose b}{L\choose2}^b\le 2^h L^{2d}. $$
+Proof: split into fibers F_a on the final coordinate. The union has dimension at most d. Each F_a intersection F_b for a!=b has dimension at most d-1: a shattered system there adds the pair a,b in the last slot. The multiplicity k of a prefix satisfies k<=1+choose(k,2), so the sum of fiber cardinalities is bounded by the union cardinality plus the cardinalities of the pairwise intersections. The recurrence and base cases give the claim.
+
+In one unplanted whole-word book, each role contains L=N^(ell+o(1)) distinct rows, one genuine random point per row, chosen disjointly across roles, with ell=4rho. If H has true relative terminal mass theta then the number of retained words, divided by p_m(t)L^m, has expectation theta N^m/(N)_m>=theta. It is bounded by the original unpruned relative density F_t. When the expected |F_t-1| is at most theta/4, one gets probability at least theta/4 that the actual word count is at least theta p_m(t)L^m/2: below threshold contributes at most theta/2 to the mean and above threshold at most 1+|F_t-1|. For beta_* subpower the XXV quadrature bounds this error on typical terminals uniformly over admissible H. Thus for an unplanted book at that probability there are at least m/4-o(1) independently pair-shattered slots, on distinct genuine rows, with all completions using only the other roles' sampled records. This is linear in the original moment.
+
+## Uniform rooted extension: every surviving record, every bundle
+
+Before XXV's pruning also discard words through any record z with p_(m-1)(t-z)<epsilon p_m(t), with epsilon=beta_*/(m log N)^2. The actual one-slot probability of those records is at most epsilon, by the true marginal U(z)p_(m-1)(t-z)/p_m(t). This costs at most m epsilon=o(beta_*). Now use the genuine XXV low-error and incidence pruning, with a=beta_*/(m log N), to get H of relative mass beta-o(beta_*) and
+$$P_t(H\mid Z_1=z)\ge a$$
+for every active z, with its unpruned puncture relative-error mean at most a/4. The retained root also has p_(m-1)(t-z)>=epsilon p_m(t). The XXV moment estimates hold on the same good set; the new deletion is covered by the same uniform pruning argument.
+
+At a fixed active z, let G_z be the actual count of retained puncture words per random puncture microbook system divided by p_(m-1)(t-z)L^(m-1). The root is fixed, other roles use genuine unplanted disjoint random row books. E G_z>=a by the distinct-row sampling identity, and G_z<=F_z<=1+|F_z-1| for the full puncture family. Therefore Pr(G_z>=a/2)>=a/4. Just as in XXV, use O(log N/a) independent micro-rounds per bundle, condition within a bundle on row disjointness (size N^(4rho+o(1)) is o(sqrt N)), and split a global permutation into disjoint bundles with the same marginal law. A union bound over the at most N³ roots and all bundles gives N^(1-4rho-o(1)) disjoint bundles; in each of them, each active root has some good puncture system (the micro-round may depend on the root). Every such puncture system has
+$$ \#H_z\ \ge\ (a/2)p_{m-1}(t-z)L^{m-1}\ \ge\ N^{4\rho(m-1)-2\rho m-o(1)}. $$
+By the finite bound, each active root has at least m/4-1/2-o(1) pair-shattered genuine repair slots in each bundle, and **every** assignment extends to an actual same-terminal word in H with the root held fixed. This is integer-valued and interpreted with slack; it is nontrivial for large fixed m. The existing active-support conclusion remains |S|>=N^(3-2rho-o(1)). The source catalog is shared, but witness completions need not use one common choice of repair slots or donor lines.
+
+## Honest rooted planting alternative
+
+If a whole word x of a fixed positive H is supplied, use the book law explicitly conditioned on containing x, not the unplanted law. Each distinct-row word has the same inclusion probability L^m/((N)_m Q^m). In any book the H-words that are not corners of any d-dimensional pair-projection cube form a family of shattering dimension <d: any cube within that subfamily would certify its corner witnesses in H. Double counting pairs of an H-word and a containing book gives failure probability at most
+$$ 2^m L^{2(d-1)}/(\theta p_m(t)L^m) $$
+when x is drawn from the true H-word law and the book is then planted around x. In particular with any fixed slack in d vs m/4 this loss is polynomially small. This is not a zero-cost forecast for hidden records.
+
+## REFUTED as a consequence of shattering alone
+
+In an abstract m-partite hypergraph with L choices per role, retain edges independently with probability L^(-delta m), delta=1/2 for the book scale above. For d+1<(1-delta)m, every assignment on a fixed root and d further roles extends with high probability simultaneously for all roots/assignments: the number of completion trials is L^(m-d-1) and the failure probability is exp(-L^c) for c>0. Nevertheless a fixed incidence pattern on v distinct role labels with e distinct full words is typically absent if delta m e>v, by the expectation O(L^(v-delta m e)). This gives an explicit counting obstruction to inferring bounded dense reuse purely from shattering (even full polynomial choices with the same role books). The random hypergraph is not claimed realizable as a rational terminal or a counterexample to Slopes. Exploiting the extra physical arithmetic is **OPEN**.
