@@ -1,0 +1,22 @@
+# Genuine simultaneous-terminal siblings have long indecomposable mixed packets
+
+**An actual high-mass consequence of the trained gate count, not a local chart hypothesis.** Use the notation of `dot-round-30-slopes-trained-mixed-gate-capture.md`: \(q\) point draws per slope, \(M=N^2\), word length \(j\) fixed. Take a retained set \(H\) of original probability \(p_H>0\) on one fixed positive mixed terminal (one multiplicative product and the planar sums on all \(q\) sheets). Assume all names within a retained word distinct. Draw a causal reveal \(Z\) of some complete common roles with its true marginal under \(H\), then two conditionally independent true \(H\)-completions sharing exactly the data exposed by that experiment. Other coincident roles need not be excluded. There are \(k\) still unread complete roles per sibling; the argument allows \(k\) determined by the reveal. Delete the commonly exposed roles on each side.
+
+The entire remaining signed pair is now a zero relation in \(\mathbb Q_+^\times\times(\mathbb Q^2)^q\) (use inverse products and negative sums on the first sibling). Hence it has at least one partition into nonempty minimal zero submultisets, i.e. *indecomposable mixed packets*. Keep each original occurrence as a labeled slot, even if its value is repeated. The estimate below holds simultaneously for EVERY partition into zero packets, not only the minimal ones. Empty restrictions to one side are allowed.
+
+In any partition let \(u\) be the number of packets containing at least two fresh second-sibling slots and \(v\) the number containing exactly one. For each fixed \(\delta>0\), with genuine probability \(1-O_{j,q}(N^{-\delta})\), simultaneously for every partition,
+\[
+                 (4q+1)u+(2q+1)v
+                    \le \log_N(1/p_H)+\delta .                 \tag{1}
+\]
+The same conclusion holds simultaneously when interchanging the siblings. Here and below \(j,q\) are fixed before \(N\) grows.
+
+Indeed enumerate the partitions of the at most \(2j\) labeled slots. After training on the first true completion, each proposed packet with any second-sibling slot predicts the entire product and the \(q\) planar pairs contributed by precisely its still fresh slots: they must equal the corresponding trained values, or the identity if the first side is empty. The disjoint block monomials have rank \(u+v\) on the unknown names. Once names are frozen, one fresh slot has linear rank one on each sheet and two or more slots have rank two since the retained names within the test are distinct, and the coefficient columns are \((1,r)\). Thus the physical rank on the successful distinct-name locus is \(q(2u+v)\), also across all disjoint blocks. Fixed offsets, including nonzero intercepts, do not change it. The prior bound is \(O_{j,q}(N^{-(u+v)}M^{-q(2u+v)})\) by first counting the names and then the points. The true two-sibling test costs a SINGLE \(1/p_H\) after integrating the true reveal marginal; the first entire completion may serve as training. Union over at most \({\rm Bell}(2j)\) partitions and the two choices of orientation. This accounts for a decomposition picked AFTER inspecting both complete numerical siblings. One cannot instead prespecify who coincides after looking at both siblings and condition that coincidence for free.
+
+Write \(a=\log_N(1/p_H)+\delta\). It follows for every decomposition that at most
+\[
+             a\,\max\{(2q+1)^{-1},\,L/(4q+1)\}
+\]
+second-sibling roles are in packets having at most \(L\) second-sibling slots. Indeed singleton packets pay \(2q+1\) and the other short packets pay \(4q+1\) for at most \(L\) roles each. The same holds for first-sibling roles on their own side. Thus when \(p_H\ge N^{-2\sigma j-o(1)}\), there are \(k=\kappa j\) fresh roles, and \(L\ge2\) obeys \(L<(4q+1)\kappa/(4\sigma)\), more than half of the fresh slots on each side (allow the fixed slack in (1), e.g. choose \(\delta\) sufficiently small) must be in packets with MORE THAN \(L\) slots on that side, in every minimal mixed-packet decomposition. This asserts neither that the same half of packets works for both sides nor that any bounded-format cofactor is shared by the remaining long packets.
+
+This separates a high observed rate from merely manufacturing arbitrarily many specially matched repairs of selected gates. It is an obstruction, not a proof of universal Slopes: one large irreducible relation spanning essentially the whole word is consistent with (1).
